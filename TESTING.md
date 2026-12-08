@@ -1,41 +1,34 @@
-# SENG 4110 - Software Testing Project
+# Testing Documentation
 
-## 1. Introduction
+This document describes the testing plan for the Physics Simulator.
 
-## 2. Test Plan
+## 1. Black Box Testing
 
-## 3. Black Box Testing
+- [Boundary Value Testing](testing/black_box/boundary_value.md)
+- [Equivalence Class Testing](testing/black_box/equivalence_class.md)
+- [Decision Table-Based Testing](testing/black_box/decision_table.md)
 
-### 3.1 Boundary Value Testing
+## 2. White Box Testing
 
-### 3.2 Equivalence Class Testing
+- [Path Testing](testing/white_box/path_testing.md)
+- [Dataflow Testing](testing/white_box/dataflow_testing.md)
+- [Slice Testing](testing/white_box/slice_testing.md)
 
-### 3.3 Decision Table-Based Testing
+## 3. Integration Testing
 
-## 4. White Box Testing
+- [Integration Testing](testing/integration/integration_testing.md)
 
-### 4.1 Path Testing
+## 4. System Testing
 
-### 4.2 Dataflow Testing
+- [System Testing](testing/system/system_testing.md)
 
-### 4.3 Slice Testing
+## 5. Object-Oriented Testing
 
-## 5. Integration Testing
+- [Composition](testing/oop/composition.md)
+- [Encapsulation](testing/oop/encapsulation.md)
+- [Inheritance](testing/oop/inheritance.md)
+- [Polymorphism](testing/oop/polymorphism.md)
 
-## 6. System Testing
+## 6. Test Results
 
-### 6.1 Use Cases
-
-### 6.2 System Test Cases
-
-## 7. Object-Oriented Testing
-
-### 7.1 Composition and Encapsulation
-
-### 7.2 Inheritance
-
-### 7.3 Polymorphism
-
-## 8. Test Results
-
-## 9. Conclusion
+To be completed.
