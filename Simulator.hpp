@@ -64,12 +64,45 @@ class Cannonball {
     double radius_;
 };
 
+
+/**
+ * @struct MotionStepResult
+ * @brief Stores the result of one physics simulation step.
+ */
+struct MotionStepResult {
+    double position;
+    double velocity;
+    double acceleration;
+    double drag;
+};
+
 /**
  * @class Simulator
  * @brief Performs cannonball physics calculations.
  */
 class Simulator {
  public:
+
+    /**
+     * @brief Calculates one integrated motion step.
+     * @param position Current vertical position in metres.
+     * @param velocity Current vertical velocity in m/s.
+     * @param force External force in newtons.
+     * @param coefficient Aerodynamic drag coefficient.
+     * @param density Fluid density in kg/m^3.
+     * @param dt Time step in seconds, within (0, 1].
+     * @return Updated position, velocity, acceleration and drag.
+     * @throws std::invalid_argument If inputs or calculated
+     *         drag are outside the supported ranges.
+     */
+    MotionStepResult calculateMotionStep(
+        double position,
+        double velocity,
+        double force,
+        double coefficient,
+        double density,
+        double dt) const;
+
     /**
      * @brief Constructs a simulator containing a cannonball.
      * @param mass Cannonball mass in kilograms.

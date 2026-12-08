@@ -1,0 +1,29 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT01_AreaAndDrag
+[       OK ] IntegrationTesting.IT01_AreaAndDrag (0 ms)
+[ RUN      ] IntegrationTesting.IT02_RadiusAndDragScaling
+[       OK ] IntegrationTesting.IT02_RadiusAndDragScaling (0 ms)
+[ RUN      ] IntegrationTesting.IT03_DragAndAcceleration
+[       OK ] IntegrationTesting.IT03_DragAndAcceleration (0 ms)
+[ RUN      ] IntegrationTesting.IT04_GravityOnlyMotion
+[       OK ] IntegrationTesting.IT04_GravityOnlyMotion (0 ms)
+[ RUN      ] IntegrationTesting.IT05_UpwardMotionWithDrag
+[       OK ] IntegrationTesting.IT05_UpwardMotionWithDrag (0 ms)
+[ RUN      ] IntegrationTesting.IT06_DownwardMotionWithDrag
+[       OK ] IntegrationTesting.IT06_DownwardMotionWithDrag (0 ms)
+[ RUN      ] IntegrationTesting.IT07_InvalidForcePropagation
+[       OK ] IntegrationTesting.IT07_InvalidForcePropagation (0 ms)
+[ RUN      ] IntegrationTesting.IT08_ExcessiveDragPropagation
+[       OK ] IntegrationTesting.IT08_ExcessiveDragPropagation (0 ms)
+[ RUN      ] IntegrationTesting.IT09_InvalidTimeStep
+[       OK ] IntegrationTesting.IT09_InvalidTimeStep (0 ms)
+[ RUN      ] IntegrationTesting.IT10_MotionAndLanding
+[       OK ] IntegrationTesting.IT10_MotionAndLanding (0 ms)
+[----------] 10 tests from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 10 tests.

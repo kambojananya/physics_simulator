@@ -178,3 +178,55 @@ LandingResult Simulator::simulateLanding(
         ++steps;
     }
 }
+
+/**
+ * @brief Integrates physics components for one motion step.
+ *
+ * @details Combines cannonball properties, aerodynamic
+ * drag, acceleration and kinematic equations. Acceleration
+ * is assumed constant over the selected time interval.
+ */
+MotionStepResult Simulator::calculateMotionStep(
+    double position,
+    double velocity,
+    double force,
+    double coefficient,
+    double density,
+    double dt) const {
+
+    // Validate the current position.
+    if (!std::isfinite(position)) {
+        throw std::invalid_argument("Invalid position");
+    }
+
+    // Validate the simulation time step.
+    if (!std::isfinite(dt) || dt <= 0.0 || dt > 1.0) {
+        throw std::invalid_argument("Invalid time step");
+    }
+
+    // Integration 1: Cannonball area and drag calculation.
+    const double drag =
+        calculateDrag(coefficient, density, velocity);
+
+    // Integration 2: Cannonball mass, drag and acceleration.
+    const double acceleration =
+        calculateAcceleration(
+            cannonball_.getMass(),
+            force,
+            drag);
+
+    // Integration 3: Acceleration and motion calculations.
+    const double nextVelocity =
+        velocity + acceleration * dt;
+
+    const double nextPosition =
+        position + velocity * dt
+        + 0.5 * acceleration * dt * dt;
+
+    return {
+        nextPosition,
+        nextVelocity,
+        acceleration,
+        drag
+    };
+}
