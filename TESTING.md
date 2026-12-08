@@ -281,3 +281,22 @@ from the 167 automated CTest regression cases.
 - [Package Inspection](packaging/reports/package_inspection.txt)
 - [Installation Results](packaging/reports/installation_results.txt)
 - [Regression Results](packaging/reports/regression_results.txt)
+
+## Continuous Integration and Continuous Delivery
+
+The GitLab CI/CD pipeline automatically verifies
+compilation, regression testing, coding standards,
+static analysis, coverage and documentation.
+
+Successful builds proceed to software packaging
+and distribution verification.
+
+The regression suite contains 167 CTest cases,
+with 10 additional package verification checks.
+
+JUnit XML reports provide individual test results
+through the GitLab pipeline interface.
+
+- [CI/CD Documentation](testing/ci_cd/ci_cd.md)
+- [Regression Results](testing/ci_cd/regression_results.txt)
+- [JUnit Report](testing/ci_cd/junit.xml)

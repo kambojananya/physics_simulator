@@ -1,0 +1,142 @@
+# Project: Physics Simulator
+# Course: SENG 4110 - Software Testing
+# Author: Ananya
+# Description: Automated build, testing and software distribution.
+
+stages:
+  - build
+  - test
+  - quality
+  - coverage
+  - documentation
+  - package
+
+default:
+  image: ubuntu:24.04
+
+  before_script:
+    - export DEBIAN_FRONTEND=noninteractive
+    - apt-get update -qq
+    - xargs -r apt-get install -y --no-install-recommends < testing/dependency/dependencies.txt
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+
+# ==================================================
+# Stage 1: Dependency verification and compilation
+# ==================================================
+
+build_project:
+  stage: build
+
+  script:
+    - mkdir -p testing/ci_cd
+    - bash -o pipefail -c 'bash testing/dependency/check_dependencies.sh 2>&1 | tee testing/ci_cd/dependency_results.txt'
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_COVERAGE=OFF
+    - cmake --build build -j2
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - testing/ci_cd/dependency_results.txt
+
+# ==================================================
+# Stage 2: Automated regression testing
+# ==================================================
+
+regression_tests:
+  stage: test
+
+  script:
+    - mkdir -p testing/ci_cd
+    - cmake -S . -B build -DENABLE_COVERAGE=OFF
+    - cmake --build build -j2
+    - bash -o pipefail -c 'ctest --test-dir build --no-tests=error --output-on-failure --output-junit "$CI_PROJECT_DIR/testing/ci_cd/junit.xml" 2>&1 | tee testing/ci_cd/regression_results.txt'
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+    reports:
+      junit: testing/ci_cd/junit.xml
+    paths:
+      - testing/ci_cd/regression_results.txt
+      - testing/ci_cd/junit.xml
+
+# ==================================================
+# Stage 3: Coding standards and static analysis
+# ==================================================
+
+code_quality:
+  stage: quality
+
+  script:
+    - bash testing/lint/run_lint.sh
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - testing/lint/
+
+# ==================================================
+# Stage 4: Production code coverage
+# ==================================================
+
+code_coverage:
+  stage: coverage
+
+  script:
+    - bash testing/coverage/run_coverage.sh
+
+  coverage: '/lines:\s+([0-9.]+)%/'
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - testing/coverage/
+
+# ==================================================
+# Stage 5: Software documentation
+# ==================================================
+
+generate_documentation:
+  stage: documentation
+
+  script:
+    - bash docs/generate_docs.sh
+    - test -s docs/generated/html/index.html
+    - test ! -s docs/reports/doxygen_warnings.txt
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - docs/generated/html/
+      - docs/images/
+      - docs/reports/
+
+# ==================================================
+# Stage 6: Packaging and installation verification
+# ==================================================
+
+software_package:
+  stage: package
+
+  script:
+    - mkdir -p packaging/reports
+    - rm -f packaging/dist/*.deb packaging/dist/*.tar.gz packaging/dist/*.sha256
+    - bash packaging/build_package.sh
+    - bash -o pipefail -c 'bash packaging/test_package.sh 2>&1 | tee packaging/reports/installation_results.txt'
+
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - packaging/dist/*.deb
+      - packaging/dist/*.tar.gz
+      - packaging/dist/*.sha256
+      - packaging/reports/

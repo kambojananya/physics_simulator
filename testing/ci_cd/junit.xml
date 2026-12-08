@@ -1,0 +1,2849 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="167"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-08T19:15:38"
+	>
+	<testcase name="CannonballTest.ValidMass" classname="CannonballTest.ValidMass" time="0.00360865" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CannonballTest.ValidMass
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CannonballTest
+[ RUN      ] CannonballTest.ValidMass
+[       OK ] CannonballTest.ValidMass (0 ms)
+[----------] 1 test from CannonballTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CannonballTest.ValidRadius" classname="CannonballTest.ValidRadius" time="0.00353664" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CannonballTest.ValidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CannonballTest
+[ RUN      ] CannonballTest.ValidRadius
+[       OK ] CannonballTest.ValidRadius (0 ms)
+[----------] 1 test from CannonballTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CannonballTest.CalculateArea" classname="CannonballTest.CalculateArea" time="0.00327881" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CannonballTest.CalculateArea
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CannonballTest
+[ RUN      ] CannonballTest.CalculateArea
+[       OK ] CannonballTest.CalculateArea (0 ms)
+[----------] 1 test from CannonballTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CannonballTest.InvalidMass" classname="CannonballTest.InvalidMass" time="0.00278905" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CannonballTest.InvalidMass
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CannonballTest
+[ RUN      ] CannonballTest.InvalidMass
+[       OK ] CannonballTest.InvalidMass (0 ms)
+[----------] 1 test from CannonballTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CannonballTest.InvalidRadius" classname="CannonballTest.InvalidRadius" time="0.00269844" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CannonballTest.InvalidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CannonballTest
+[ RUN      ] CannonballTest.InvalidRadius
+[       OK ] CannonballTest.InvalidRadius (0 ms)
+[----------] 1 test from CannonballTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="AccelerationTest.GravityOnly" classname="AccelerationTest.GravityOnly" time="0.00369626" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = AccelerationTest.GravityOnly
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AccelerationTest
+[ RUN      ] AccelerationTest.GravityOnly
+[       OK ] AccelerationTest.GravityOnly (0 ms)
+[----------] 1 test from AccelerationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="AccelerationTest.AppliedForce" classname="AccelerationTest.AppliedForce" time="0.00304758" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = AccelerationTest.AppliedForce
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AccelerationTest
+[ RUN      ] AccelerationTest.AppliedForce
+[       OK ] AccelerationTest.AppliedForce (0 ms)
+[----------] 1 test from AccelerationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="AccelerationTest.AppliedForceAndDrag" classname="AccelerationTest.AppliedForceAndDrag" time="0.00351104" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = AccelerationTest.AppliedForceAndDrag
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AccelerationTest
+[ RUN      ] AccelerationTest.AppliedForceAndDrag
+[       OK ] AccelerationTest.AppliedForceAndDrag (0 ms)
+[----------] 1 test from AccelerationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DragTest.ZeroVelocity" classname="DragTest.ZeroVelocity" time="0.00308619" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DragTest.ZeroVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DragTest
+[ RUN      ] DragTest.ZeroVelocity
+[       OK ] DragTest.ZeroVelocity (0 ms)
+[----------] 1 test from DragTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DragTest.PositiveVelocity" classname="DragTest.PositiveVelocity" time="0.00297777" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DragTest.PositiveVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DragTest
+[ RUN      ] DragTest.PositiveVelocity
+[       OK ] DragTest.PositiveVelocity (0 ms)
+[----------] 1 test from DragTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DragTest.NegativeVelocity" classname="DragTest.NegativeVelocity" time="0.00366856" status="run">
+		<properties/>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DragTest.NegativeVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DragTest
+[ RUN      ] DragTest.NegativeVelocity
+[       OK ] DragTest.NegativeVelocity (0 ms)
+[----------] 1 test from DragTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B01  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 31-30 2E-31 39-00 ..." classname="Boundary/RobustBVT.Acceleration/B01  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 31-30 2E-31 39-00 ..." time="0.00369126" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B01
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B01
+[       OK ] Boundary/RobustBVT.Acceleration/B01 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B02  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 10-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Boundary/RobustBVT.Acceleration/B02  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 10-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00308579" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B02
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B02
+[       OK ] Boundary/RobustBVT.Acceleration/B02 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B03  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 14-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 39-30 2E-31 39-00 ..." classname="Boundary/RobustBVT.Acceleration/B03  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 14-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 39-30 2E-31 39-00 ..." time="0.00328981" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B03
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B03
+[       OK ] Boundary/RobustBVT.Acceleration/B03 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B04  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 18-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 0F-00 00-00 00-00 00-00 37-33 2E-35 32-33 ..." classname="Boundary/RobustBVT.Acceleration/B04  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 18-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 0F-00 00-00 00-00 00-00 37-33 2E-35 32-33 ..." time="0.00347863" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B04
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B04
+[       OK ] Boundary/RobustBVT.Acceleration/B04 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B05  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-80 48-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 0E-00 00-00 00-00 00-00 30-2E 33-39 34-30 ..." classname="Boundary/RobustBVT.Acceleration/B05  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-80 48-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 0E-00 00-00 00-00 00-00 30-2E 33-39 34-30 ..." time="0.00356094" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B05
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B05
+[       OK ] Boundary/RobustBVT.Acceleration/B05 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B06  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 49-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 04-00 00-00 00-00 00-00 30-2E 31-39 00-30 ..." classname="Boundary/RobustBVT.Acceleration/B06  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 49-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 04-00 00-00 00-00 00-00 30-2E 31-39 00-30 ..." time="0.00340722" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B06
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B06
+[       OK ] Boundary/RobustBVT.Acceleration/B06 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B07  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-80 49-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Boundary/RobustBVT.Acceleration/B07  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-80 49-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00304218" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B07
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B07
+[       OK ] Boundary/RobustBVT.Acceleration/B07 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B08  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-00 F0-BF 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Boundary/RobustBVT.Acceleration/B08  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-00 F0-BF 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.0032328" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B08
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B08
+[       OK ] Boundary/RobustBVT.Acceleration/B08 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B09  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 2D-39 2E-38 31-00 ..." classname="Boundary/RobustBVT.Acceleration/B09  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-30 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 2D-39 2E-38 31-00 ..." time="0.00512504" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B09
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B09
+[       OK ] Boundary/RobustBVT.Acceleration/B09 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B10  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 30-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-00 F0-3F 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 2D-39 2E-37 37-00 ..." classname="Boundary/RobustBVT.Acceleration/B10  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 30-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-00 F0-3F 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 2D-39 2E-37 37-00 ..." time="0.00340333" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B10
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B10
+[       OK ] Boundary/RobustBVT.Acceleration/B10 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B11  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-38 8F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 33-30 2E-31 35-00 ..." classname="Boundary/RobustBVT.Acceleration/B11  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-38 8F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 33-30 2E-31 35-00 ..." time="0.00299947" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B11
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B11
+[       OK ] Boundary/RobustBVT.Acceleration/B11 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B12  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 8F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 33-30 2E-31 39-00 ..." classname="Boundary/RobustBVT.Acceleration/B12  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 8F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 33-30 2E-31 39-00 ..." time="0.00305738" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B12
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B12
+[       OK ] Boundary/RobustBVT.Acceleration/B12 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B13  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-48 8F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Boundary/RobustBVT.Acceleration/B13  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-48 8F-40 00-00 00-00 00-00 00-00 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00440505" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B13
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B13
+[       OK ] Boundary/RobustBVT.Acceleration/B13 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B14  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-40 59-C0 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Boundary/RobustBVT.Acceleration/B14  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-40 59-C0 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00325441" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B14
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B14
+[       OK ] Boundary/RobustBVT.Acceleration/B14 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B15  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 59-C0 78-8E 6D-EE 9B-59 00-00 04-00 00-00 00-00 00-00 36-2E 31-39 00-49 ..." classname="Boundary/RobustBVT.Acceleration/B15  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 59-C0 78-8E 6D-EE 9B-59 00-00 04-00 00-00 00-00 00-00 36-2E 31-39 00-49 ..." time="0.00307158" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B15
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B15
+[       OK ] Boundary/RobustBVT.Acceleration/B15 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B16  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-C0 58-C0 78-8E 6D-EE 9B-59 00-00 04-00 00-00 00-00 00-00 36-2E 32-33 00-49 ..." classname="Boundary/RobustBVT.Acceleration/B16  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-C0 58-C0 78-8E 6D-EE 9B-59 00-00 04-00 00-00 00-00 00-00 36-2E 32-33 00-49 ..." time="0.00299057" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B16
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B16
+[       OK ] Boundary/RobustBVT.Acceleration/B16 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B17  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-C0 58-40 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 31-34 2E-31 35-00 ..." classname="Boundary/RobustBVT.Acceleration/B17  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-C0 58-40 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 31-34 2E-31 35-00 ..." time="0.00389799" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B17
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B17
+[       OK ] Boundary/RobustBVT.Acceleration/B17 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B18  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 59-40 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 31-34 2E-31 39-00 ..." classname="Boundary/RobustBVT.Acceleration/B18  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-00 59-40 78-8E 6D-EE 9B-59 00-00 05-00 00-00 00-00 00-00 31-34 2E-31 39-00 ..." time="0.00380538" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B18
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B18
+[       OK ] Boundary/RobustBVT.Acceleration/B18 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Boundary/RobustBVT.Acceleration/B19  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-40 59-40 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Boundary/RobustBVT.Acceleration/B19  # GetParam() = 88-byte object &lt;40-8E 6D-EE 9B-59 00-00 03-00 00-00 00-00 00-00 42-31 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 39-40 00-00 00-00 00-40 7F-40 00-00 00-00 00-40 59-40 78-8E 6D-EE 9B-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00338132" status="run">
+		<properties>
+			<property name="cmake_labels" value="bvt"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundary/RobustBVT.Acceleration/B19
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B19
+[       OK ] Boundary/RobustBVT.Acceleration/B19 (0 ms)
+[----------] 1 test from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E01  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E01  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00348083" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E01
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E01
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E01 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E02  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E02  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00339392" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E02
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E02
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E02 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E03  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E03  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00436164" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E03
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E03
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E03 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E04  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E04  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00355044" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E04
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E04
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E04 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E05  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E05  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00327821" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E05
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E05
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E05 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E06  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E06  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00361455" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E06
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E06
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E06 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E07  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E07  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00491541" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E07
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E07
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E07 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E08  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-70 97-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E08  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-70 97-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00355824" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E08
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E08
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E08 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E09  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E09  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-30 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00346743" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E09
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E09
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E09 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E10  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 30-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E10  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 30-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00353434" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E10
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E10
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E10 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E11  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E11  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00457327" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E11
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E11
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E11 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E12  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E12  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00358935" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E12
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E12
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E12 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E13  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E13  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00348373" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E13
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E13
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E13 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E14  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 0E-00 00-00 00-00 00-00 39-2E 35-32 33-33 ..." classname="Equivalence/StrongRobustECT.Acceleration/E14  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 0E-00 00-00 00-00 00-00 39-2E 35-32 33-33 ..." time="0.00368426" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E14
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E14
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E14 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E15  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E15  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00515884" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E15
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E15
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E15 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E16  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E16  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00372456" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E16
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E16
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E16 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E17  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-70 97-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E17  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-70 97-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00326381" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E17
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E17
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E17 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E18  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E18  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 38-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 3E-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00353684" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E18
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E18
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E18 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E19  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E19  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-31 39-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00461828" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E19
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E19
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E19 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E20  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 30-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E20  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 30-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00365906" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E20
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E20
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E20 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E21  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E21  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00340083" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E21
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E21
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E21 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E22  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E22  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00352074" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E22
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E22
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E22 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E23  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E23  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00434294" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E23
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E23
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E23 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E24  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E24  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-C0 82-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00371446" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E24
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E24
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E24 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E25  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E25  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 35-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00347943" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E25
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E25
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E25 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E26  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-70 97-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E26  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 36-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-70 97-40 00-00 00-00 00-00 34-C0 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00361205" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E26
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E26
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E26 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Equivalence/StrongRobustECT.Acceleration/E27  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Equivalence/StrongRobustECT.Acceleration/E27  # GetParam() = 88-byte object &lt;40-8E 5A-0D C1-5B 00-00 03-00 00-00 00-00 00-00 45-32 37-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-C0 52-40 00-00 00-00 00-70 97-40 00-00 00-00 00-C0 62-40 78-8E 5A-0D C1-5B 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00498682" status="run">
+		<properties>
+			<property name="cmake_labels" value="ect"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Equivalence/StrongRobustECT.Acceleration/E27
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E27
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E27 (0 ms)
+[----------] 1 test from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Decision/ReducedDecisionTable.Acceleration/D01  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 34-40 00-00 00-00 00-00 79-40 00-00 00-00 00-00 24-C0 B8-CE BF-B8 C6-59 00-00 04-00 00-00 00-00 00-00 39-2E 36-39 00-00 ..." classname="Decision/ReducedDecisionTable.Acceleration/D01  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 31-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 34-40 00-00 00-00 00-00 79-40 00-00 00-00 00-00 24-C0 B8-CE BF-B8 C6-59 00-00 04-00 00-00 00-00 00-00 39-2E 36-39 00-00 ..." time="0.0032113" status="run">
+		<properties>
+			<property name="cmake_labels" value="decision-table"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Decision/ReducedDecisionTable.Acceleration/D01
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Decision/ReducedDecisionTable
+[ RUN      ] Decision/ReducedDecisionTable.Acceleration/D01
+[       OK ] Decision/ReducedDecisionTable.Acceleration/D01 (0 ms)
+[----------] 1 test from Decision/ReducedDecisionTable (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Decision/ReducedDecisionTable.Acceleration/D02  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 79-40 00-00 00-00 00-00 24-C0 B8-CE BF-B8 C6-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Decision/ReducedDecisionTable.Acceleration/D02  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 32-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 00-40 00-00 00-00 00-00 79-40 00-00 00-00 00-00 24-C0 B8-CE BF-B8 C6-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00304708" status="run">
+		<properties>
+			<property name="cmake_labels" value="decision-table"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Decision/ReducedDecisionTable.Acceleration/D02
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Decision/ReducedDecisionTable
+[ RUN      ] Decision/ReducedDecisionTable.Acceleration/D02
+[       OK ] Decision/ReducedDecisionTable.Acceleration/D02 (0 ms)
+[----------] 1 test from Decision/ReducedDecisionTable (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Decision/ReducedDecisionTable.Acceleration/D03  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 34-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 24-C0 B8-CE BF-B8 C6-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Decision/ReducedDecisionTable.Acceleration/D03  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 33-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 34-40 00-00 00-00 00-00 49-C0 00-00 00-00 00-00 24-C0 B8-CE BF-B8 C6-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00302098" status="run">
+		<properties>
+			<property name="cmake_labels" value="decision-table"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Decision/ReducedDecisionTable.Acceleration/D03
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Decision/ReducedDecisionTable
+[ RUN      ] Decision/ReducedDecisionTable.Acceleration/D03
+[       OK ] Decision/ReducedDecisionTable.Acceleration/D03 (0 ms)
+[----------] 1 test from Decision/ReducedDecisionTable (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Decision/ReducedDecisionTable.Acceleration/D04  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 34-40 00-00 00-00 00-00 79-40 00-00 00-00 00-C0 62-40 B8-CE BF-B8 C6-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." classname="Decision/ReducedDecisionTable.Acceleration/D04  # GetParam() = 88-byte object &lt;80-CE BF-B8 C6-59 00-00 03-00 00-00 00-00 00-00 44-30 34-00 63-6B 5F-62 6F-78 2F-74 65-73 74-5F 00-00 00-00 00-00 34-40 00-00 00-00 00-00 79-40 00-00 00-00 00-C0 62-40 B8-CE BF-B8 C6-59 00-00 07-00 00-00 00-00 00-00 49-4E 56-41 4C-49 ..." time="0.00356645" status="run">
+		<properties>
+			<property name="cmake_labels" value="decision-table"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Decision/ReducedDecisionTable.Acceleration/D04
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Decision/ReducedDecisionTable
+[ RUN      ] Decision/ReducedDecisionTable.Acceleration/D04
+[       OK ] Decision/ReducedDecisionTable.Acceleration/D04 (0 ms)
+[----------] 1 test from Decision/ReducedDecisionTable (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S01_MassNaN" classname="SpecialCases.S01_MassNaN" time="0.00315099" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S01_MassNaN
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S01_MassNaN
+[       OK ] SpecialCases.S01_MassNaN (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S02_MassPositiveInfinity" classname="SpecialCases.S02_MassPositiveInfinity" time="0.00285106" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S02_MassPositiveInfinity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S02_MassPositiveInfinity
+[       OK ] SpecialCases.S02_MassPositiveInfinity (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S03_MassNegativeInfinity" classname="SpecialCases.S03_MassNegativeInfinity" time="0.00287946" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S03_MassNegativeInfinity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S03_MassNegativeInfinity
+[       OK ] SpecialCases.S03_MassNegativeInfinity (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S04_ForceNaN" classname="SpecialCases.S04_ForceNaN" time="0.00284675" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S04_ForceNaN
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S04_ForceNaN
+[       OK ] SpecialCases.S04_ForceNaN (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S05_ForcePositiveInfinity" classname="SpecialCases.S05_ForcePositiveInfinity" time="0.00408461" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S05_ForcePositiveInfinity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S05_ForcePositiveInfinity
+[       OK ] SpecialCases.S05_ForcePositiveInfinity (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S06_ForceNegativeInfinity" classname="SpecialCases.S06_ForceNegativeInfinity" time="0.0031975" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S06_ForceNegativeInfinity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S06_ForceNegativeInfinity
+[       OK ] SpecialCases.S06_ForceNegativeInfinity (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S07_DragNaN" classname="SpecialCases.S07_DragNaN" time="0.00285636" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S07_DragNaN
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S07_DragNaN
+[       OK ] SpecialCases.S07_DragNaN (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S08_DragPositiveInfinity" classname="SpecialCases.S08_DragPositiveInfinity" time="0.00284876" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S08_DragPositiveInfinity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S08_DragPositiveInfinity
+[       OK ] SpecialCases.S08_DragPositiveInfinity (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S09_DragNegativeInfinity" classname="SpecialCases.S09_DragNegativeInfinity" time="0.00310609" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S09_DragNegativeInfinity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S09_DragNegativeInfinity
+[       OK ] SpecialCases.S09_DragNegativeInfinity (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S10_ValidDecimalInputs" classname="SpecialCases.S10_ValidDecimalInputs" time="0.004023" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S10_ValidDecimalInputs
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S10_ValidDecimalInputs
+[       OK ] SpecialCases.S10_ValidDecimalInputs (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S11_MassBelowMinimum" classname="SpecialCases.S11_MassBelowMinimum" time="0.00297267" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S11_MassBelowMinimum
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S11_MassBelowMinimum
+[       OK ] SpecialCases.S11_MassBelowMinimum (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SpecialCases.S12_DragAboveMaximum" classname="SpecialCases.S12_DragAboveMaximum" time="0.00306328" status="run">
+		<properties>
+			<property name="cmake_labels" value="special"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpecialCases.S12_DragAboveMaximum
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpecialCases
+[ RUN      ] SpecialCases.S12_DragAboveMaximum
+[       OK ] SpecialCases.S12_DragAboveMaximum (0 ms)
+[----------] 1 test from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P01_InvalidHeight" classname="PathTesting.P01_InvalidHeight" time="0.00348604" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P01_InvalidHeight
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P01_InvalidHeight
+[       OK ] PathTesting.P01_InvalidHeight (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P02_InvalidVelocity" classname="PathTesting.P02_InvalidVelocity" time="0.00696397" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P02_InvalidVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P02_InvalidVelocity
+[       OK ] PathTesting.P02_InvalidVelocity (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P03_AlreadyOnGround" classname="PathTesting.P03_AlreadyOnGround" time="0.00366856" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P03_AlreadyOnGround
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P03_AlreadyOnGround
+[       OK ] PathTesting.P03_AlreadyOnGround (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P04_ShortUpwardLaunch" classname="PathTesting.P04_ShortUpwardLaunch" time="0.00360355" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P04_ShortUpwardLaunch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P04_ShortUpwardLaunch
+[       OK ] PathTesting.P04_ShortUpwardLaunch (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P05_SingleIteration" classname="PathTesting.P05_SingleIteration" time="0.00420993" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P05_SingleIteration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P05_SingleIteration
+[       OK ] PathTesting.P05_SingleIteration (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P06_MultipleIterations" classname="PathTesting.P06_MultipleIterations" time="0.00355474" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P06_MultipleIterations
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P06_MultipleIterations
+[       OK ] PathTesting.P06_MultipleIterations (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P07_DownwardAtGround" classname="PathTesting.P07_DownwardAtGround" time="0.00281775" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P07_DownwardAtGround
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P07_DownwardAtGround
+[       OK ] PathTesting.P07_DownwardAtGround (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PathTesting.P08_NormalUpwardLaunch" classname="PathTesting.P08_NormalUpwardLaunch" time="0.00293957" status="run">
+		<properties>
+			<property name="cmake_labels" value="path"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = PathTesting.P08_NormalUpwardLaunch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PathTesting
+[ RUN      ] PathTesting.P08_NormalUpwardLaunch
+[       OK ] PathTesting.P08_NormalUpwardLaunch (0 ms)
+[----------] 1 test from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF01_HeightPredicateUse" classname="DataflowTesting.DF01_HeightPredicateUse" time="0.00307788" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF01_HeightPredicateUse
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF01_HeightPredicateUse
+[       OK ] DataflowTesting.DF01_HeightPredicateUse (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF02_VelocityPredicateUse" classname="DataflowTesting.DF02_VelocityPredicateUse" time="0.00314819" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF02_VelocityPredicateUse
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF02_VelocityPredicateUse
+[       OK ] DataflowTesting.DF02_VelocityPredicateUse (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF03_InitialDefinitions" classname="DataflowTesting.DF03_InitialDefinitions" time="0.00332312" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF03_InitialDefinitions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF03_InitialDefinitions
+[       OK ] DataflowTesting.DF03_InitialDefinitions (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF04_VelocityUses" classname="DataflowTesting.DF04_VelocityUses" time="0.00277725" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF04_VelocityUses
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF04_VelocityUses
+[       OK ] DataflowTesting.DF04_VelocityUses (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF05_FirstStepLanding" classname="DataflowTesting.DF05_FirstStepLanding" time="0.00288766" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF05_FirstStepLanding
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF05_FirstStepLanding
+[       OK ] DataflowTesting.DF05_FirstStepLanding (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF06_LoopRedefinition" classname="DataflowTesting.DF06_LoopRedefinition" time="0.00293367" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF06_LoopRedefinition
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF06_LoopRedefinition
+[       OK ] DataflowTesting.DF06_LoopRedefinition (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF07_RepeatedDefinitions" classname="DataflowTesting.DF07_RepeatedDefinitions" time="0.0031798" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF07_RepeatedDefinitions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF07_RepeatedDefinitions
+[       OK ] DataflowTesting.DF07_RepeatedDefinitions (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="DataflowTesting.DF08_FinalDefinitions" classname="DataflowTesting.DF08_FinalDefinitions" time="0.00352334" status="run">
+		<properties>
+			<property name="cmake_labels" value="dataflow"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = DataflowTesting.DF08_FinalDefinitions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DataflowTesting
+[ RUN      ] DataflowTesting.DF08_FinalDefinitions
+[       OK ] DataflowTesting.DF08_FinalDefinitions (0 ms)
+[----------] 1 test from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST01_InitialTime" classname="SliceTesting.ST01_InitialTime" time="0.00287206" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST01_InitialTime
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST01_InitialTime
+[       OK ] SliceTesting.ST01_InitialTime (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST02_FreeFallTime" classname="SliceTesting.ST02_FreeFallTime" time="0.00272804" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST02_FreeFallTime
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST02_FreeFallTime
+[       OK ] SliceTesting.ST02_FreeFallTime (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST03_UpwardLaunchTime" classname="SliceTesting.ST03_UpwardLaunchTime" time="0.00285076" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST03_UpwardLaunchTime
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST03_UpwardLaunchTime
+[       OK ] SliceTesting.ST03_UpwardLaunchTime (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST04_InitialVelocity" classname="SliceTesting.ST04_InitialVelocity" time="0.00343843" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST04_InitialVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST04_InitialVelocity
+[       OK ] SliceTesting.ST04_InitialVelocity (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST05_FreeFallVelocity" classname="SliceTesting.ST05_FreeFallVelocity" time="0.00312339" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST05_FreeFallVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST05_FreeFallVelocity
+[       OK ] SliceTesting.ST05_FreeFallVelocity (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST06_UpwardLaunchVelocity" classname="SliceTesting.ST06_UpwardLaunchVelocity" time="0.00288936" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST06_UpwardLaunchVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST06_UpwardLaunchVelocity
+[       OK ] SliceTesting.ST06_UpwardLaunchVelocity (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST07_ZeroSteps" classname="SliceTesting.ST07_ZeroSteps" time="0.00283865" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST07_ZeroSteps
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST07_ZeroSteps
+[       OK ] SliceTesting.ST07_ZeroSteps (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST08_SingleStep" classname="SliceTesting.ST08_SingleStep" time="0.00277395" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST08_SingleStep
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST08_SingleStep
+[       OK ] SliceTesting.ST08_SingleStep (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SliceTesting.ST09_MultipleSteps" classname="SliceTesting.ST09_MultipleSteps" time="0.00376527" status="run">
+		<properties>
+			<property name="cmake_labels" value="slice"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SliceTesting.ST09_MultipleSteps
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SliceTesting
+[ RUN      ] SliceTesting.ST09_MultipleSteps
+[       OK ] SliceTesting.ST09_MultipleSteps (0 ms)
+[----------] 1 test from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT01_AreaAndDrag" classname="IntegrationTesting.IT01_AreaAndDrag" time="0.00333742" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT01_AreaAndDrag
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT01_AreaAndDrag
+[       OK ] IntegrationTesting.IT01_AreaAndDrag (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT02_RadiusAndDragScaling" classname="IntegrationTesting.IT02_RadiusAndDragScaling" time="0.00277195" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT02_RadiusAndDragScaling
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT02_RadiusAndDragScaling
+[       OK ] IntegrationTesting.IT02_RadiusAndDragScaling (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT03_DragAndAcceleration" classname="IntegrationTesting.IT03_DragAndAcceleration" time="0.00262633" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT03_DragAndAcceleration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT03_DragAndAcceleration
+[       OK ] IntegrationTesting.IT03_DragAndAcceleration (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT04_GravityOnlyMotion" classname="IntegrationTesting.IT04_GravityOnlyMotion" time="0.00281325" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT04_GravityOnlyMotion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT04_GravityOnlyMotion
+[       OK ] IntegrationTesting.IT04_GravityOnlyMotion (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT05_UpwardMotionWithDrag" classname="IntegrationTesting.IT05_UpwardMotionWithDrag" time="0.00371146" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT05_UpwardMotionWithDrag
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT05_UpwardMotionWithDrag
+[       OK ] IntegrationTesting.IT05_UpwardMotionWithDrag (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT06_DownwardMotionWithDrag" classname="IntegrationTesting.IT06_DownwardMotionWithDrag" time="0.00351414" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT06_DownwardMotionWithDrag
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT06_DownwardMotionWithDrag
+[       OK ] IntegrationTesting.IT06_DownwardMotionWithDrag (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT07_InvalidForcePropagation" classname="IntegrationTesting.IT07_InvalidForcePropagation" time="0.00315019" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT07_InvalidForcePropagation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT07_InvalidForcePropagation
+[       OK ] IntegrationTesting.IT07_InvalidForcePropagation (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT08_ExcessiveDragPropagation" classname="IntegrationTesting.IT08_ExcessiveDragPropagation" time="0.00313669" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT08_ExcessiveDragPropagation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT08_ExcessiveDragPropagation
+[       OK ] IntegrationTesting.IT08_ExcessiveDragPropagation (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT09_InvalidTimeStep" classname="IntegrationTesting.IT09_InvalidTimeStep" time="0.00310719" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT09_InvalidTimeStep
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT09_InvalidTimeStep
+[       OK ] IntegrationTesting.IT09_InvalidTimeStep (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTesting.IT10_MotionAndLanding" classname="IntegrationTesting.IT10_MotionAndLanding" time="0.0039794" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = IntegrationTesting.IT10_MotionAndLanding
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IntegrationTesting
+[ RUN      ] IntegrationTesting.IT10_MotionAndLanding
+[       OK ] IntegrationTesting.IT10_MotionAndLanding (0 ms)
+[----------] 1 test from IntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST01" classname="SystemTesting.ST01" time="0.0162522" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: acceleration 10 0 0
+-- Exit code: 0
+-- Output:
+Acceleration: -9.810000
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST02" classname="SystemTesting.ST02" time="0.0155058" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: acceleration 10 100 0
+-- Exit code: 0
+-- Output:
+Acceleration: 0.190000
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST03" classname="SystemTesting.ST03" time="0.0178708" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: drag 10 0.1 1 1 10
+-- Exit code: 0
+-- Output:
+Drag: -1.570796
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST04" classname="SystemTesting.ST04" time="0.0191394" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: drag 10 0.1 1 1 -10
+-- Exit code: 0
+-- Output:
+Drag: 1.570796
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST05" classname="SystemTesting.ST05" time="0.0135113" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: landing 0 0
+-- Exit code: 0
+-- Output:
+Time: 0.000000
+Velocity: 0.000000
+Position: 0.000000
+Steps: 0
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST06" classname="SystemTesting.ST06" time="0.0107141" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: landing 10 0
+-- Exit code: 0
+-- Output:
+Time: 1.427843
+Velocity: -14.007141
+Position: 0.000000
+Steps: 143
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST07" classname="SystemTesting.ST07" time="0.0113578" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: landing 0 10
+-- Exit code: 0
+-- Output:
+Time: 2.038736
+Velocity: -10.000000
+Position: 0.000000
+Steps: 204
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST08" classname="SystemTesting.ST08" time="0.0121435" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: motion 10 0.1 10 0 0 0 1.225 0.1
+-- Exit code: 0
+-- Output:
+Position: 9.950950
+Velocity: -0.981000
+Acceleration: -9.810000
+Drag: 0.000000
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST09" classname="SystemTesting.ST09" time="0.0117059" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: motion 10 0.1 10 0 98.1 0 1.225 0.1
+-- Exit code: 0
+-- Output:
+Position: 10.000000
+Velocity: 0.000000
+Acceleration: 0.000000
+Drag: 0.000000
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST10" classname="SystemTesting.ST10" time="0.0115425" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: acceleration 10 -1 0
+-- Exit code: 1
+-- Output:
+Error: Invalid external force
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST11" classname="SystemTesting.ST11" time="0.0120797" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: landing -5 0
+-- Exit code: 1
+-- Output:
+Error: Invalid height
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST12" classname="SystemTesting.ST12" time="0.0121294" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: acceleration abc 100 0
+-- Exit code: 1
+-- Output:
+Error: Invalid numeric input
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST13" classname="SystemTesting.ST13" time="0.0115764" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: acceleration 10 100
+-- Exit code: 1
+-- Output:
+Error: Incorrect number of arguments
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST14" classname="SystemTesting.ST14" time="0.0129404" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: unknown
+-- Exit code: 1
+-- Output:
+Error: Unknown command
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST15" classname="SystemTesting.ST15" time="0.0142865" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: motion 10 0.5 10 100 0 1 1.225 0.1
+-- Exit code: 1
+-- Output:
+Error: Invalid drag force
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="SystemTesting.ST16" classname="SystemTesting.ST16" time="0.0132009" status="run">
+		<properties>
+			<property name="cmake_labels" value="system"/>
+		</properties>
+		<system-out>-- Input: help
+-- Exit code: 0
+-- Output:
+Physics Simulator
+Commands:
+acceleration mass force drag
+drag mass radius coefficient density velocity
+landing height velocity
+motion mass radius position velocity force coefficient density dt
+integrate method velocity acceleration quadratic duration
+help
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU01_MassEncapsulation" classname="OOPUnitTesting.OU01_MassEncapsulation" time="0.00259732" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU01_MassEncapsulation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU01_MassEncapsulation
+[       OK ] OOPUnitTesting.OU01_MassEncapsulation (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU02_RadiusEncapsulation" classname="OOPUnitTesting.OU02_RadiusEncapsulation" time="0.00245431" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU02_RadiusEncapsulation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU02_RadiusEncapsulation
+[       OK ] OOPUnitTesting.OU02_RadiusEncapsulation (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU03_InvalidMass" classname="OOPUnitTesting.OU03_InvalidMass" time="0.00258842" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU03_InvalidMass
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU03_InvalidMass
+[       OK ] OOPUnitTesting.OU03_InvalidMass (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU04_InvalidRadius" classname="OOPUnitTesting.OU04_InvalidRadius" time="0.00348543" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU04_InvalidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU04_InvalidRadius
+[       OK ] OOPUnitTesting.OU04_InvalidRadius (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU05_Composition" classname="OOPUnitTesting.OU05_Composition" time="0.00270374" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU05_Composition
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU05_Composition
+[       OK ] OOPUnitTesting.OU05_Composition (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU06_IndependentObjects" classname="OOPUnitTesting.OU06_IndependentObjects" time="0.00268174" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU06_IndependentObjects
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU06_IndependentObjects
+[       OK ] OOPUnitTesting.OU06_IndependentObjects (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU07_MidpointInheritance" classname="OOPUnitTesting.OU07_MidpointInheritance" time="0.0023797" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU07_MidpointInheritance
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU07_MidpointInheritance
+[       OK ] OOPUnitTesting.OU07_MidpointInheritance (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU08_TrapezoidInheritance" classname="OOPUnitTesting.OU08_TrapezoidInheritance" time="0.00248731" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU08_TrapezoidInheritance
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU08_TrapezoidInheritance
+[       OK ] OOPUnitTesting.OU08_TrapezoidInheritance (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU09_SimpsonInheritance" classname="OOPUnitTesting.OU09_SimpsonInheritance" time="0.00367396" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU09_SimpsonInheritance
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU09_SimpsonInheritance
+[       OK ] OOPUnitTesting.OU09_SimpsonInheritance (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU10_MidpointPolymorphism" classname="OOPUnitTesting.OU10_MidpointPolymorphism" time="0.00300798" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU10_MidpointPolymorphism
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU10_MidpointPolymorphism
+[       OK ] OOPUnitTesting.OU10_MidpointPolymorphism (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU11_TrapezoidPolymorphism" classname="OOPUnitTesting.OU11_TrapezoidPolymorphism" time="0.00253442" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU11_TrapezoidPolymorphism
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU11_TrapezoidPolymorphism
+[       OK ] OOPUnitTesting.OU11_TrapezoidPolymorphism (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU12_SimpsonPolymorphism" classname="OOPUnitTesting.OU12_SimpsonPolymorphism" time="0.00246371" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU12_SimpsonPolymorphism
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU12_SimpsonPolymorphism
+[       OK ] OOPUnitTesting.OU12_SimpsonPolymorphism (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU13_InvalidLimits" classname="OOPUnitTesting.OU13_InvalidLimits" time="0.00254632" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU13_InvalidLimits
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU13_InvalidLimits
+[       OK ] OOPUnitTesting.OU13_InvalidLimits (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU14_InvalidFunction" classname="OOPUnitTesting.OU14_InvalidFunction" time="0.00261193" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU14_InvalidFunction
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU14_InvalidFunction
+[       OK ] OOPUnitTesting.OU14_InvalidFunction (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPUnitTesting.OU15_RuntimeSelection" classname="OOPUnitTesting.OU15_RuntimeSelection" time="0.00355844" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-unit"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPUnitTesting.OU15_RuntimeSelection
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU15_RuntimeSelection
+[       OK ] OOPUnitTesting.OU15_RuntimeSelection (0 ms)
+[----------] 1 test from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI01_Midpoint" classname="OOPIntegrationTesting.OI01_Midpoint" time="0.00287706" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI01_Midpoint
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI01_Midpoint
+[       OK ] OOPIntegrationTesting.OI01_Midpoint (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI02_Trapezoid" classname="OOPIntegrationTesting.OI02_Trapezoid" time="0.00247331" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI02_Trapezoid
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI02_Trapezoid
+[       OK ] OOPIntegrationTesting.OI02_Trapezoid (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI03_Simpson" classname="OOPIntegrationTesting.OI03_Simpson" time="0.00235499" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI03_Simpson
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI03_Simpson
+[       OK ] OOPIntegrationTesting.OI03_Simpson (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI04_RuntimeSelection" classname="OOPIntegrationTesting.OI04_RuntimeSelection" time="0.00262963" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI04_RuntimeSelection
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI04_RuntimeSelection
+[       OK ] OOPIntegrationTesting.OI04_RuntimeSelection (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI05_PhysicsIntegration" classname="OOPIntegrationTesting.OI05_PhysicsIntegration" time="0.00325391" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI05_PhysicsIntegration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI05_PhysicsIntegration
+[       OK ] OOPIntegrationTesting.OI05_PhysicsIntegration (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI06_ConstantVelocity" classname="OOPIntegrationTesting.OI06_ConstantVelocity" time="0.00283115" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI06_ConstantVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI06_ConstantVelocity
+[       OK ] OOPIntegrationTesting.OI06_ConstantVelocity (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI07_InvalidDuration" classname="OOPIntegrationTesting.OI07_InvalidDuration" time="0.00309639" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI07_InvalidDuration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI07_InvalidDuration
+[       OK ] OOPIntegrationTesting.OI07_InvalidDuration (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPIntegrationTesting.OI08_VirtualDispatch" classname="OOPIntegrationTesting.OI08_VirtualDispatch" time="0.0115823" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-integration"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = OOPIntegrationTesting.OI08_VirtualDispatch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OOPIntegrationTesting
+[ RUN      ] OOPIntegrationTesting.OI08_VirtualDispatch
+[       OK ] OOPIntegrationTesting.OI08_VirtualDispatch (0 ms)
+[----------] 1 test from OOPIntegrationTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="OOPSystemTesting.OS01" classname="OOPSystemTesting.OS01" time="0.0151107" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-system"/>
+		</properties>
+		<system-out>-- Input: integrate midpoint 0 0 1 2
+-- Exit code: 0
+-- Output:
+Displacement: 2.000000
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="OOPSystemTesting.OS02" classname="OOPSystemTesting.OS02" time="0.0143504" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-system"/>
+		</properties>
+		<system-out>-- Input: integrate trapezoid 0 0 1 2
+-- Exit code: 0
+-- Output:
+Displacement: 4.000000
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="OOPSystemTesting.OS03" classname="OOPSystemTesting.OS03" time="0.0121579" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-system"/>
+		</properties>
+		<system-out>-- Input: integrate simpson 0 0 1 2
+-- Exit code: 0
+-- Output:
+Displacement: 2.666667
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="OOPSystemTesting.OS04" classname="OOPSystemTesting.OS04" time="0.0126074" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-system"/>
+		</properties>
+		<system-out>-- Input: integrate unknown 0 0 1 2
+-- Exit code: 1
+-- Output:
+Error: Unknown integration method
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="OOPSystemTesting.OS05" classname="OOPSystemTesting.OS05" time="0.0124584" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-system"/>
+		</properties>
+		<system-out>-- Input: integrate simpson 0 0 1 -1
+-- Exit code: 1
+-- Output:
+Error: Invalid integration duration
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="OOPSystemTesting.OS06" classname="OOPSystemTesting.OS06" time="0.015293" status="run">
+		<properties>
+			<property name="cmake_labels" value="oop-system"/>
+		</properties>
+		<system-out>-- Input: integrate simpson 0 0 1
+-- Exit code: 1
+-- Output:
+Error: Incorrect number of arguments
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV01_InvalidCoefficient" classname="CoverageTesting.CV01_InvalidCoefficient" time="0.00456247" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV01_InvalidCoefficient
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV01_InvalidCoefficient
+[       OK ] CoverageTesting.CV01_InvalidCoefficient (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV02_ZeroDensity" classname="CoverageTesting.CV02_ZeroDensity" time="0.00385518" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV02_ZeroDensity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV02_ZeroDensity
+[       OK ] CoverageTesting.CV02_ZeroDensity (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV03_InfiniteDensity" classname="CoverageTesting.CV03_InfiniteDensity" time="0.00568391" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV03_InfiniteDensity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV03_InfiniteDensity
+[       OK ] CoverageTesting.CV03_InfiniteDensity (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV04_InvalidDragVelocity" classname="CoverageTesting.CV04_InvalidDragVelocity" time="0.00493202" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV04_InvalidDragVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV04_InvalidDragVelocity
+[       OK ] CoverageTesting.CV04_InvalidDragVelocity (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV05_InvalidPosition" classname="CoverageTesting.CV05_InvalidPosition" time="0.00424083" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV05_InvalidPosition
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV05_InvalidPosition
+[       OK ] CoverageTesting.CV05_InvalidPosition (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV06_InfiniteTimeStep" classname="CoverageTesting.CV06_InfiniteTimeStep" time="0.00513164" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV06_InfiniteTimeStep
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV06_InfiniteTimeStep
+[       OK ] CoverageTesting.CV06_InfiniteTimeStep (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV07_ExcessiveTimeStep" classname="CoverageTesting.CV07_ExcessiveTimeStep" time="0.00497132" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV07_ExcessiveTimeStep
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV07_ExcessiveTimeStep
+[       OK ] CoverageTesting.CV07_ExcessiveTimeStep (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV08_InvalidInitialVelocity" classname="CoverageTesting.CV08_InvalidInitialVelocity" time="0.00428184" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV08_InvalidInitialVelocity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV08_InvalidInitialVelocity
+[       OK ] CoverageTesting.CV08_InvalidInitialVelocity (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV09_InvalidAcceleration" classname="CoverageTesting.CV09_InvalidAcceleration" time="0.00505973" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV09_InvalidAcceleration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV09_InvalidAcceleration
+[       OK ] CoverageTesting.CV09_InvalidAcceleration (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV10_InvalidQuadratic" classname="CoverageTesting.CV10_InvalidQuadratic" time="0.00444025" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV10_InvalidQuadratic
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV10_InvalidQuadratic
+[       OK ] CoverageTesting.CV10_InvalidQuadratic (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageTesting.CV11_DisplacementOverflow" classname="CoverageTesting.CV11_DisplacementOverflow" time="0.00461788" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CoverageTesting.CV11_DisplacementOverflow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CoverageTesting
+[ RUN      ] CoverageTesting.CV11_DisplacementOverflow
+[       OK ] CoverageTesting.CV11_DisplacementOverflow (0 ms)
+[----------] 1 test from CoverageTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="CoverageSystemTesting.CV12" classname="CoverageSystemTesting.CV12" time="0.0154439" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>-- Input: acceleration 10abc 100 0
+-- Exit code: 1
+-- Output:
+Error: Invalid numeric input
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="CoverageSystemTesting.CV13" classname="CoverageSystemTesting.CV13" time="0.0144462" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>-- Input: acceleration nan 100 0
+-- Exit code: 1
+-- Output:
+Error: Invalid numeric input
+-- System test PASSED
+</system-out>
+	</testcase>
+	<testcase name="CoverageSystemTesting.CV14" classname="CoverageSystemTesting.CV14" time="0.0139375" status="run">
+		<properties>
+			<property name="cmake_labels" value="coverage"/>
+		</properties>
+		<system-out>-- Input: 
+-- Exit code: 0
+-- Output:
+Physics Simulator
+Commands:
+acceleration mass force drag
+drag mass radius coefficient density velocity
+landing height velocity
+motion mass radius position velocity force coefficient density dt
+integrate method velocity acceleration quadratic duration
+help
+-- System test PASSED
+</system-out>
+	</testcase>
+</testsuite>

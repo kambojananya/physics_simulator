@@ -179,3 +179,24 @@ For build and installation instructions, see:
 
 - [Software Packaging](packaging/packaging.md)
 - [Package Verification](packaging/reports/installation_results.txt)
+
+## GitLab CI/CD
+
+The project uses an automated GitLab CI/CD
+pipeline for continuous integration and
+continuous delivery.
+
+Pipeline stages include:
+
+1. Dependency verification and compilation.
+2. Automated regression testing.
+3. Code-quality verification.
+4. Code coverage analysis.
+5. Documentation generation.
+6. Software packaging and installation testing.
+
+Generated reports and software distributions
+are available through GitLab job artifacts.
+
+- [CI/CD Documentation](testing/ci_cd/ci_cd.md)
+- [Pipeline Configuration](.gitlab-ci.yml)
