@@ -60,3 +60,31 @@ target_compile_options(equivalence_class_test PRIVATE
 gtest_discover_tests(equivalence_class_test
     PROPERTIES LABELS "ect"
 )
+
+# Reduced Decision Table-Based Testing.
+add_executable(decision_table_test
+    decision_table.cpp
+)
+
+# Link simulator library and Google Test.
+target_link_libraries(decision_table_test PRIVATE
+    PhysicsSimulatorCore
+    GTest::gtest_main
+)
+
+# Define external test data directory.
+target_compile_definitions(decision_table_test PRIVATE
+    TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/test_data"
+)
+
+# Enable compiler warnings.
+target_compile_options(decision_table_test PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Register individual decision table tests.
+gtest_discover_tests(decision_table_test
+    PROPERTIES LABELS "decision-table"
+)
