@@ -57,3 +57,6 @@ target_link_libraries(simulator_test PRIVATE
 include(GoogleTest)
 
 gtest_discover_tests(simulator_test)
+
+# Black-box testing suites.
+add_subdirectory(testing/black_box)

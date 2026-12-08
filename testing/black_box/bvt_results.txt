@@ -1,0 +1,47 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 19 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 19 tests from Boundary/RobustBVT
+[ RUN      ] Boundary/RobustBVT.Acceleration/B01
+[       OK ] Boundary/RobustBVT.Acceleration/B01 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B02
+[       OK ] Boundary/RobustBVT.Acceleration/B02 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B03
+[       OK ] Boundary/RobustBVT.Acceleration/B03 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B04
+[       OK ] Boundary/RobustBVT.Acceleration/B04 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B05
+[       OK ] Boundary/RobustBVT.Acceleration/B05 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B06
+[       OK ] Boundary/RobustBVT.Acceleration/B06 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B07
+[       OK ] Boundary/RobustBVT.Acceleration/B07 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B08
+[       OK ] Boundary/RobustBVT.Acceleration/B08 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B09
+[       OK ] Boundary/RobustBVT.Acceleration/B09 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B10
+[       OK ] Boundary/RobustBVT.Acceleration/B10 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B11
+[       OK ] Boundary/RobustBVT.Acceleration/B11 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B12
+[       OK ] Boundary/RobustBVT.Acceleration/B12 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B13
+[       OK ] Boundary/RobustBVT.Acceleration/B13 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B14
+[       OK ] Boundary/RobustBVT.Acceleration/B14 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B15
+[       OK ] Boundary/RobustBVT.Acceleration/B15 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B16
+[       OK ] Boundary/RobustBVT.Acceleration/B16 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B17
+[       OK ] Boundary/RobustBVT.Acceleration/B17 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B18
+[       OK ] Boundary/RobustBVT.Acceleration/B18 (0 ms)
+[ RUN      ] Boundary/RobustBVT.Acceleration/B19
+[       OK ] Boundary/RobustBVT.Acceleration/B19 (0 ms)
+[----------] 19 tests from Boundary/RobustBVT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 19 tests.
