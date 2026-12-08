@@ -28,3 +28,28 @@ gtest_discover_tests(path_testing_test
         LABELS "path"
         TIMEOUT 10
 )
+
+# Dataflow Testing.
+add_executable(dataflow_testing_test
+    dataflow_testing.cpp
+)
+
+# Link simulator library and Google Test.
+target_link_libraries(dataflow_testing_test PRIVATE
+    PhysicsSimulatorCore
+    GTest::gtest_main
+)
+
+# Enable compiler warnings.
+target_compile_options(dataflow_testing_test PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Register Dataflow Testing cases.
+gtest_discover_tests(dataflow_testing_test
+    PROPERTIES
+        LABELS "dataflow"
+        TIMEOUT 10
+)

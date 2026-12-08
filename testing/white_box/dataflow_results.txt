@@ -1,0 +1,25 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from DataflowTesting
+[ RUN      ] DataflowTesting.DF01_HeightPredicateUse
+[       OK ] DataflowTesting.DF01_HeightPredicateUse (0 ms)
+[ RUN      ] DataflowTesting.DF02_VelocityPredicateUse
+[       OK ] DataflowTesting.DF02_VelocityPredicateUse (0 ms)
+[ RUN      ] DataflowTesting.DF03_InitialDefinitions
+[       OK ] DataflowTesting.DF03_InitialDefinitions (0 ms)
+[ RUN      ] DataflowTesting.DF04_VelocityUses
+[       OK ] DataflowTesting.DF04_VelocityUses (0 ms)
+[ RUN      ] DataflowTesting.DF05_FirstStepLanding
+[       OK ] DataflowTesting.DF05_FirstStepLanding (0 ms)
+[ RUN      ] DataflowTesting.DF06_LoopRedefinition
+[       OK ] DataflowTesting.DF06_LoopRedefinition (0 ms)
+[ RUN      ] DataflowTesting.DF07_RepeatedDefinitions
+[       OK ] DataflowTesting.DF07_RepeatedDefinitions (0 ms)
+[ RUN      ] DataflowTesting.DF08_FinalDefinitions
+[       OK ] DataflowTesting.DF08_FinalDefinitions (0 ms)
+[----------] 8 tests from DataflowTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 8 tests.
