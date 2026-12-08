@@ -66,9 +66,9 @@ class Simulator {
 
     /**
      * @brief Calculates vertical acceleration.
-     * @param mass Cannonball mass in kilograms.
-     * @param force External force in newtons.
-     * @param drag Signed drag force in newtons.
+     * @param mass Cannonball mass in kilograms [5, 50].
+     * @param force External force in newtons [0, 1000].
+     * @param drag Signed drag force in newtons [-100, 100].
      * @return Acceleration in meters per second squared.
      * @throws std::invalid_argument If inputs are invalid.
      */

@@ -71,7 +71,7 @@ double Simulator::calculateAcceleration(
         throw std::invalid_argument("Invalid external force");
     }
 
-    if (!std::isfinite(drag)) {
+    if (!isValid(drag, -100.0, 100.0)) {
         throw std::invalid_argument("Invalid drag force");
     }
 
