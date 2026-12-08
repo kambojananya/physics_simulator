@@ -93,11 +93,11 @@ $(document).ready(function(){initNavTree('md_packaging_2packaging.html',''); ini
   <div class="headertitle"><div class="title">Software Packaging and Distribution</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md263"></a> </p>
-<h1><a class="anchor" id="autotoc_md264"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md275"></a> </p>
+<h1><a class="anchor" id="autotoc_md276"></a>
 Objective</h1>
 <p>Distribute the Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> as an installable application and verify the generated packages.</p>
-<h1><a class="anchor" id="autotoc_md265"></a>
+<h1><a class="anchor" id="autotoc_md277"></a>
 Packaging Tools</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -115,7 +115,7 @@ Packaging Tools</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Docker   </td><td class="markdownTableBodyNone">Isolated installation testing   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md266"></a>
+<h1><a class="anchor" id="autotoc_md278"></a>
 Distribution Formats</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -125,10 +125,10 @@ Distribution Formats</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">TAR.GZ   </td><td class="markdownTableBodyNone">Compressed Linux application distribution   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md267"></a>
+<h1><a class="anchor" id="autotoc_md279"></a>
 Package Version</h1>
 <p>Version: 1.0.0</p>
-<h1><a class="anchor" id="autotoc_md268"></a>
+<h1><a class="anchor" id="autotoc_md280"></a>
 Packaging Process</h1>
 <ol type="1">
 <li>Configure a release build.</li>
@@ -140,7 +140,7 @@ Packaging Process</h1>
 <li>Inspect package metadata and contents.</li>
 <li>Execute installation and distribution tests.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md269"></a>
+<h1><a class="anchor" id="autotoc_md281"></a>
 Package Verification</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -166,28 +166,28 @@ Package Verification</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">PK10   </td><td class="markdownTableBodyNone">Integrity verification   </td><td class="markdownTableBodyNone">Valid checksums   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md270"></a>
+<h1><a class="anchor" id="autotoc_md282"></a>
 Installation Testing</h1>
 <p>Installation and removal are performed inside a disposable Docker container.</p>
 <p>The package verification suite is separate from the CTest regression suite.</p>
-<h1><a class="anchor" id="autotoc_md271"></a>
+<h1><a class="anchor" id="autotoc_md283"></a>
 Build Instructions</h1>
 <pre class="fragment">docker run --rm \
     --user "$(id -u):$(id -g)" \
     -v "$(pwd):/project" \
     seng4110:projectf \
     bash packaging/build_package.sh
-</pre> <h1><a class="anchor" id="autotoc_md272"></a>
+</pre> <h1><a class="anchor" id="autotoc_md284"></a>
 Installation Instructions</h1>
 <p>On a compatible Ubuntu or Debian environment: </p><pre class="fragment">sudo apt install ./physics-simulator_1.0.0_amd64.deb
 </pre><p> Run the application: </p><pre class="fragment">simulator help
 </pre><p> Uninstall: </p><pre class="fragment">sudo apt remove physics-simulator
-</pre> <h1><a class="anchor" id="autotoc_md273"></a>
+</pre> <h1><a class="anchor" id="autotoc_md285"></a>
 Limitations</h1>
 <p>The generated binaries depend on the target processor architecture and compatible Linux runtime libraries.</p>
 <p>The compressed archive is not a universally portable executable.</p>
 <p>Installation verification is performed in the project Docker environment.</p>
-<h1><a class="anchor" id="autotoc_md274"></a>
+<h1><a class="anchor" id="autotoc_md286"></a>
 Evidence</h1>
 <ul>
 <li><a href="CPackConfig.cmake">Package Configuration</a></li>
