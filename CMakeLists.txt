@@ -19,6 +19,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Create the simulator library.
 add_library(PhysicsSimulatorCore
     Simulator.cpp
+    Integrator.cpp
 )
 
 target_include_directories(PhysicsSimulatorCore
@@ -69,3 +70,6 @@ add_subdirectory(testing/integration)
 
 # System testing suites.
 add_subdirectory(testing/system)
+
+# Object-oriented testing suites.
+add_subdirectory(testing/oop)

@@ -1,0 +1,39 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 15 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 15 tests from OOPUnitTesting
+[ RUN      ] OOPUnitTesting.OU01_MassEncapsulation
+[       OK ] OOPUnitTesting.OU01_MassEncapsulation (0 ms)
+[ RUN      ] OOPUnitTesting.OU02_RadiusEncapsulation
+[       OK ] OOPUnitTesting.OU02_RadiusEncapsulation (0 ms)
+[ RUN      ] OOPUnitTesting.OU03_InvalidMass
+[       OK ] OOPUnitTesting.OU03_InvalidMass (0 ms)
+[ RUN      ] OOPUnitTesting.OU04_InvalidRadius
+[       OK ] OOPUnitTesting.OU04_InvalidRadius (0 ms)
+[ RUN      ] OOPUnitTesting.OU05_Composition
+[       OK ] OOPUnitTesting.OU05_Composition (0 ms)
+[ RUN      ] OOPUnitTesting.OU06_IndependentObjects
+[       OK ] OOPUnitTesting.OU06_IndependentObjects (0 ms)
+[ RUN      ] OOPUnitTesting.OU07_MidpointInheritance
+[       OK ] OOPUnitTesting.OU07_MidpointInheritance (0 ms)
+[ RUN      ] OOPUnitTesting.OU08_TrapezoidInheritance
+[       OK ] OOPUnitTesting.OU08_TrapezoidInheritance (0 ms)
+[ RUN      ] OOPUnitTesting.OU09_SimpsonInheritance
+[       OK ] OOPUnitTesting.OU09_SimpsonInheritance (0 ms)
+[ RUN      ] OOPUnitTesting.OU10_MidpointPolymorphism
+[       OK ] OOPUnitTesting.OU10_MidpointPolymorphism (0 ms)
+[ RUN      ] OOPUnitTesting.OU11_TrapezoidPolymorphism
+[       OK ] OOPUnitTesting.OU11_TrapezoidPolymorphism (0 ms)
+[ RUN      ] OOPUnitTesting.OU12_SimpsonPolymorphism
+[       OK ] OOPUnitTesting.OU12_SimpsonPolymorphism (0 ms)
+[ RUN      ] OOPUnitTesting.OU13_InvalidLimits
+[       OK ] OOPUnitTesting.OU13_InvalidLimits (0 ms)
+[ RUN      ] OOPUnitTesting.OU14_InvalidFunction
+[       OK ] OOPUnitTesting.OU14_InvalidFunction (0 ms)
+[ RUN      ] OOPUnitTesting.OU15_RuntimeSelection
+[       OK ] OOPUnitTesting.OU15_RuntimeSelection (0 ms)
+[----------] 15 tests from OOPUnitTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 15 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 15 tests.
