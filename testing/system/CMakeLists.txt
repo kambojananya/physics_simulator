@@ -76,4 +76,4 @@ add_system_case(ST15 1
 
 # UC06: Help instructions.
 add_system_case(ST16 0
-    "Physics Simulator\nCommands:\nacceleration mass force drag\ndrag mass radius coefficient density velocity\nlanding height velocity\nmotion mass radius position velocity force coefficient density dt\nhelp")
+    "Physics Simulator\nCommands:\nacceleration mass force drag\ndrag mass radius coefficient density velocity\nlanding height velocity\nmotion mass radius position velocity force coefficient density dt\nintegrate method velocity acceleration quadratic duration\nhelp")

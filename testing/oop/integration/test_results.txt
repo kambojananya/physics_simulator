@@ -1,0 +1,169 @@
+Internal ctest changing into directory: /project/build
+UpdateCTestConfiguration  from :/project/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/project/build/DartConfiguration.tcl
+Test project /project/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 140
+    Start 140: OOPIntegrationTesting.OI01_Midpoint
+
+140: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI01_Midpoint" "--gtest_also_run_disabled_tests"
+140: Working Directory: /project/build/testing/oop
+140: Test timeout computed to be: 10
+140: Running main() from ./googletest/src/gtest_main.cc
+140: Note: Google Test filter = OOPIntegrationTesting.OI01_Midpoint
+140: [==========] Running 1 test from 1 test suite.
+140: [----------] Global test environment set-up.
+140: [----------] 1 test from OOPIntegrationTesting
+140: [ RUN      ] OOPIntegrationTesting.OI01_Midpoint
+140: [       OK ] OOPIntegrationTesting.OI01_Midpoint (0 ms)
+140: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+140: 
+140: [----------] Global test environment tear-down
+140: [==========] 1 test from 1 test suite ran. (0 ms total)
+140: [  PASSED  ] 1 test.
+1/8 Test #140: OOPIntegrationTesting.OI01_Midpoint .............   Passed    0.00 sec
+test 141
+    Start 141: OOPIntegrationTesting.OI02_Trapezoid
+
+141: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI02_Trapezoid" "--gtest_also_run_disabled_tests"
+141: Working Directory: /project/build/testing/oop
+141: Test timeout computed to be: 10
+141: Running main() from ./googletest/src/gtest_main.cc
+141: Note: Google Test filter = OOPIntegrationTesting.OI02_Trapezoid
+141: [==========] Running 1 test from 1 test suite.
+141: [----------] Global test environment set-up.
+141: [----------] 1 test from OOPIntegrationTesting
+141: [ RUN      ] OOPIntegrationTesting.OI02_Trapezoid
+141: [       OK ] OOPIntegrationTesting.OI02_Trapezoid (0 ms)
+141: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+141: 
+141: [----------] Global test environment tear-down
+141: [==========] 1 test from 1 test suite ran. (0 ms total)
+141: [  PASSED  ] 1 test.
+2/8 Test #141: OOPIntegrationTesting.OI02_Trapezoid ............   Passed    0.00 sec
+test 142
+    Start 142: OOPIntegrationTesting.OI03_Simpson
+
+142: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI03_Simpson" "--gtest_also_run_disabled_tests"
+142: Working Directory: /project/build/testing/oop
+142: Test timeout computed to be: 10
+142: Running main() from ./googletest/src/gtest_main.cc
+142: Note: Google Test filter = OOPIntegrationTesting.OI03_Simpson
+142: [==========] Running 1 test from 1 test suite.
+142: [----------] Global test environment set-up.
+142: [----------] 1 test from OOPIntegrationTesting
+142: [ RUN      ] OOPIntegrationTesting.OI03_Simpson
+142: [       OK ] OOPIntegrationTesting.OI03_Simpson (0 ms)
+142: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+142: 
+142: [----------] Global test environment tear-down
+142: [==========] 1 test from 1 test suite ran. (0 ms total)
+142: [  PASSED  ] 1 test.
+3/8 Test #142: OOPIntegrationTesting.OI03_Simpson ..............   Passed    0.00 sec
+test 143
+    Start 143: OOPIntegrationTesting.OI04_RuntimeSelection
+
+143: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI04_RuntimeSelection" "--gtest_also_run_disabled_tests"
+143: Working Directory: /project/build/testing/oop
+143: Test timeout computed to be: 10
+143: Running main() from ./googletest/src/gtest_main.cc
+143: Note: Google Test filter = OOPIntegrationTesting.OI04_RuntimeSelection
+143: [==========] Running 1 test from 1 test suite.
+143: [----------] Global test environment set-up.
+143: [----------] 1 test from OOPIntegrationTesting
+143: [ RUN      ] OOPIntegrationTesting.OI04_RuntimeSelection
+143: [       OK ] OOPIntegrationTesting.OI04_RuntimeSelection (0 ms)
+143: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+143: 
+143: [----------] Global test environment tear-down
+143: [==========] 1 test from 1 test suite ran. (0 ms total)
+143: [  PASSED  ] 1 test.
+4/8 Test #143: OOPIntegrationTesting.OI04_RuntimeSelection .....   Passed    0.00 sec
+test 144
+    Start 144: OOPIntegrationTesting.OI05_PhysicsIntegration
+
+144: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI05_PhysicsIntegration" "--gtest_also_run_disabled_tests"
+144: Working Directory: /project/build/testing/oop
+144: Test timeout computed to be: 10
+144: Running main() from ./googletest/src/gtest_main.cc
+144: Note: Google Test filter = OOPIntegrationTesting.OI05_PhysicsIntegration
+144: [==========] Running 1 test from 1 test suite.
+144: [----------] Global test environment set-up.
+144: [----------] 1 test from OOPIntegrationTesting
+144: [ RUN      ] OOPIntegrationTesting.OI05_PhysicsIntegration
+144: [       OK ] OOPIntegrationTesting.OI05_PhysicsIntegration (0 ms)
+144: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+144: 
+144: [----------] Global test environment tear-down
+144: [==========] 1 test from 1 test suite ran. (0 ms total)
+144: [  PASSED  ] 1 test.
+5/8 Test #144: OOPIntegrationTesting.OI05_PhysicsIntegration ...   Passed    0.00 sec
+test 145
+    Start 145: OOPIntegrationTesting.OI06_ConstantVelocity
+
+145: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI06_ConstantVelocity" "--gtest_also_run_disabled_tests"
+145: Working Directory: /project/build/testing/oop
+145: Test timeout computed to be: 10
+145: Running main() from ./googletest/src/gtest_main.cc
+145: Note: Google Test filter = OOPIntegrationTesting.OI06_ConstantVelocity
+145: [==========] Running 1 test from 1 test suite.
+145: [----------] Global test environment set-up.
+145: [----------] 1 test from OOPIntegrationTesting
+145: [ RUN      ] OOPIntegrationTesting.OI06_ConstantVelocity
+145: [       OK ] OOPIntegrationTesting.OI06_ConstantVelocity (0 ms)
+145: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+145: 
+145: [----------] Global test environment tear-down
+145: [==========] 1 test from 1 test suite ran. (0 ms total)
+145: [  PASSED  ] 1 test.
+6/8 Test #145: OOPIntegrationTesting.OI06_ConstantVelocity .....   Passed    0.00 sec
+test 146
+    Start 146: OOPIntegrationTesting.OI07_InvalidDuration
+
+146: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI07_InvalidDuration" "--gtest_also_run_disabled_tests"
+146: Working Directory: /project/build/testing/oop
+146: Test timeout computed to be: 10
+146: Running main() from ./googletest/src/gtest_main.cc
+146: Note: Google Test filter = OOPIntegrationTesting.OI07_InvalidDuration
+146: [==========] Running 1 test from 1 test suite.
+146: [----------] Global test environment set-up.
+146: [----------] 1 test from OOPIntegrationTesting
+146: [ RUN      ] OOPIntegrationTesting.OI07_InvalidDuration
+146: [       OK ] OOPIntegrationTesting.OI07_InvalidDuration (0 ms)
+146: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+146: 
+146: [----------] Global test environment tear-down
+146: [==========] 1 test from 1 test suite ran. (0 ms total)
+146: [  PASSED  ] 1 test.
+7/8 Test #146: OOPIntegrationTesting.OI07_InvalidDuration ......   Passed    0.00 sec
+test 147
+    Start 147: OOPIntegrationTesting.OI08_VirtualDispatch
+
+147: Test command: /project/build/testing/oop/oop_integration_test "--gtest_filter=OOPIntegrationTesting.OI08_VirtualDispatch" "--gtest_also_run_disabled_tests"
+147: Working Directory: /project/build/testing/oop
+147: Test timeout computed to be: 10
+147: Running main() from ./googletest/src/gtest_main.cc
+147: Note: Google Test filter = OOPIntegrationTesting.OI08_VirtualDispatch
+147: [==========] Running 1 test from 1 test suite.
+147: [----------] Global test environment set-up.
+147: [----------] 1 test from OOPIntegrationTesting
+147: [ RUN      ] OOPIntegrationTesting.OI08_VirtualDispatch
+147: [       OK ] OOPIntegrationTesting.OI08_VirtualDispatch (0 ms)
+147: [----------] 1 test from OOPIntegrationTesting (0 ms total)
+147: 
+147: [----------] Global test environment tear-down
+147: [==========] 1 test from 1 test suite ran. (0 ms total)
+147: [  PASSED  ] 1 test.
+8/8 Test #147: OOPIntegrationTesting.OI08_VirtualDispatch ......   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Label Time Summary:
+oop-integration    =   0.02 sec*proc (8 tests)
+
+Total Test time (real) =   0.03 sec

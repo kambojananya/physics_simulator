@@ -11,6 +11,8 @@
 #ifndef SIMULATOR_HPP_
 #define SIMULATOR_HPP_
 
+#include "Integrator.hpp"
+
 
 
 /**
@@ -82,6 +84,24 @@ struct MotionStepResult {
  */
 class Simulator {
  public:
+
+    /**
+     * @brief Calculates displacement using a numerical integrator.
+     * @param integrator Selected numerical integration algorithm.
+     * @param velocity Initial velocity in m/s.
+     * @param acceleration Initial acceleration in m/s^2.
+     * @param quadratic Quadratic velocity coefficient in m/s^3.
+     * @param duration Integration duration in seconds [0, 100].
+     * @return Approximate displacement in metres.
+     * @throws std::invalid_argument If inputs are invalid.
+     */
+    static double integrateVelocity(
+        const Integrator& integrator,
+        double velocity,
+        double acceleration,
+        double quadratic,
+        double duration);
+
 
     /**
      * @brief Calculates one integrated motion step.

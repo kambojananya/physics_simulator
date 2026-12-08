@@ -45,3 +45,30 @@ Ananya Kamboj
 SENG 4110 - Software Testing
 
 Thompson Rivers University
+
+### Numerical Integration
+
+The simulator supports three interchangeable
+numerical integration algorithms.
+
+    ./build/simulator integrate midpoint 0 0 1 2
+    ./build/simulator integrate trapezoid 0 0 1 2
+    ./build/simulator integrate simpson 0 0 1 2
+
+Arguments:
+
+    integrate method velocity acceleration quadratic duration
+
+The command calculates displacement by integrating
+a prescribed time-dependent velocity function:
+
+    v(t) = v0 + at + qt^2
+
+Supported methods:
+
+- midpoint
+- trapezoid
+- simpson
+
+The integration duration must be within [0, 100]
+seconds. Numerical methods use a single interval.

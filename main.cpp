@@ -12,9 +12,11 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 #include <string>
 
+#include "Integrator.hpp"
 #include "Simulator.hpp"
 
 namespace {
@@ -71,6 +73,30 @@ double normalizeOutput(double value) {
         ? 0.0 : value;
 }
 
+
+/**
+ * @brief Creates the selected numerical integration algorithm.
+ * @param method Algorithm name.
+ * @return Owning pointer to the selected integrator.
+ */
+std::unique_ptr<Integrator> createIntegrator(
+    const std::string& method) {
+
+    if (method == "midpoint") {
+        return std::make_unique<MidpointIntegrator>();
+    }
+
+    if (method == "trapezoid") {
+        return std::make_unique<TrapezoidIntegrator>();
+    }
+
+    if (method == "simpson") {
+        return std::make_unique<SimpsonIntegrator>();
+    }
+
+    throw std::invalid_argument("Unknown integration method");
+}
+
 void printHelp() {
     std::cout
         << "Physics Simulator\n"
@@ -80,6 +106,7 @@ void printHelp() {
         << "landing height velocity\n"
         << "motion mass radius position velocity "
         << "force coefficient density dt\n"
+        << "integrate method velocity acceleration quadratic duration\n"
         << "help\n";
 }
 
@@ -173,6 +200,25 @@ int main(int argc, char* argv[]) {
                 << "Drag: "
                 << normalizeOutput(result.drag)
                 << '\n';
+
+
+        } else if (command == "integrate") {
+            requireArguments(argc, 7);
+
+            const auto integrator =
+                createIntegrator(argv[2]);
+
+            const double displacement =
+                Simulator::integrateVelocity(
+                    *integrator,
+                    parseNumber(argv[3]),
+                    parseNumber(argv[4]),
+                    parseNumber(argv[5]),
+                    parseNumber(argv[6]));
+
+            std::cout << "Displacement: "
+                      << normalizeOutput(displacement)
+                      << '\n';
 
         } else {
             throw std::invalid_argument("Unknown command");

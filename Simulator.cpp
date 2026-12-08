@@ -230,3 +230,45 @@ MotionStepResult Simulator::calculateMotionStep(
         drag
     };
 }
+
+
+/**
+ * @brief Calculates displacement through runtime polymorphism.
+ *
+ * @details Integrates the velocity function v(t) = v0 + at + qt^2
+ * using the numerical integration algorithm supplied by the caller.
+ */
+double Simulator::integrateVelocity(
+    const Integrator& integrator,
+    double velocity,
+    double acceleration,
+    double quadratic,
+    double duration) {
+
+    if (!std::isfinite(velocity) ||
+        !std::isfinite(acceleration) ||
+        !std::isfinite(quadratic)) {
+        throw std::invalid_argument("Invalid velocity parameters");
+    }
+
+    if (!isValid(duration, 0.0, 100.0)) {
+        throw std::invalid_argument("Invalid integration duration");
+    }
+
+    const auto velocityFunction =
+        [velocity, acceleration, quadratic](double t) {
+            return velocity +
+                   acceleration * t +
+                   quadratic * t * t;
+        };
+
+    const double displacement =
+        integrator.integrate(
+            velocityFunction, 0.0, duration);
+
+    if (!std::isfinite(displacement)) {
+        throw std::overflow_error("Invalid displacement result");
+    }
+
+    return displacement;
+}
