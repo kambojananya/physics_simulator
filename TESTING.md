@@ -247,3 +247,17 @@ references and actual execution evidence.
 - [UML Class Diagram](docs/images/class_diagram.svg)
 - [Testing Architecture](docs/images/testing_architecture.svg)
 - [Generated Website](docs/generated/html/index.html)
+
+## Use Case-Based Testing and Traceability
+
+Extended use case specifications describe
+preconditions, postconditions, main success
+scenarios, alternative flows and exception flows.
+
+The requirements traceability matrix connects
+functional requirements and use cases with
+the implemented automated testing suites.
+
+- [Extended Use Cases](docs/use_cases.md)
+- [Use Case Diagram](docs/images/use_case_diagram.svg)
+- [Requirements Traceability Matrix](docs/traceability_matrix.md)

@@ -29,6 +29,15 @@ dot -Tsvg docs/images/testing_architecture.dot \
 dot -Tpng docs/images/testing_architecture.dot \
     -o docs/images/testing_architecture.png
 
+
+echo "===== GENERATING USE CASE DIAGRAM ====="
+
+dot -Tpng docs/images/use_case_diagram.dot \
+    -o docs/images/use_case_diagram.png
+
+dot -Tsvg docs/images/use_case_diagram.dot \
+    -o docs/images/use_case_diagram.svg
+
 echo "===== GENERATING DOXYGEN DOCUMENTATION ====="
 
 doxygen docs/Doxyfile \

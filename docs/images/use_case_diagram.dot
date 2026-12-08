@@ -1,0 +1,137 @@
+digraph UseCases {
+    graph [
+        rankdir=LR,
+        bgcolor="white",
+        pad=0.4,
+        nodesep=0.45,
+        ranksep=1.0
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=11,
+        color="black"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10,
+        color="black"
+    ];
+
+    User [
+        shape=plaintext,
+        label="User\n(Actor)"
+    ];
+
+    subgraph cluster_system {
+        label="Physics Simulator";
+        fontsize=15;
+        fontname="Arial";
+        color="black";
+        style=rounded;
+
+        node [
+            shape=ellipse,
+            style=filled,
+            fillcolor=white
+        ];
+
+        UC01 [label="UC01\nCalculate Acceleration"];
+        UC02 [label="UC02\nCalculate Aerodynamic Drag"];
+        UC03 [label="UC03\nSimulate Cannonball Landing"];
+        UC04 [label="UC04\nCalculate Motion Step"];
+        UC05 [label="UC05\nDisplay Application Help"];
+        UC06 [label="UC06\nPerform Numerical Integration"];
+
+        EUC01 [label="EUC01\nHandle Invalid Input"];
+        EUC02 [label="EUC02\nHandle Immediate Landing"];
+        EUC03 [label="EUC03\nHandle Unsupported Method"];
+        EUC04 [label="EUC04\nHandle Numerical Overflow"];
+
+        {
+            rank=same;
+            UC01; UC02; UC03;
+            UC04; UC05; UC06;
+        }
+
+        {
+            rank=same;
+            EUC01; EUC02;
+            EUC03; EUC04;
+        }
+
+        EUC01 -> UC01 [
+            style=dashed,
+            arrowhead=open,
+            label="<<extend>>",
+            constraint=false
+        ];
+
+        EUC01 -> UC02 [
+            style=dashed,
+            arrowhead=open,
+            constraint=false
+        ];
+
+        EUC01 -> UC03 [
+            style=dashed,
+            arrowhead=open,
+            constraint=false
+        ];
+
+        EUC01 -> UC04 [
+            style=dashed,
+            arrowhead=open,
+            constraint=false
+        ];
+
+        EUC01 -> UC05 [
+            style=dashed,
+            arrowhead=open,
+            constraint=false
+        ];
+
+        EUC01 -> UC06 [
+            style=dashed,
+            arrowhead=open,
+            constraint=false
+        ];
+
+        EUC02 -> UC03 [
+            style=dashed,
+            arrowhead=open,
+            label="<<extend>>",
+            constraint=false
+        ];
+
+        EUC03 -> UC06 [
+            style=dashed,
+            arrowhead=open,
+            label="<<extend>>",
+            constraint=false
+        ];
+
+        EUC04 -> UC06 [
+            style=dashed,
+            arrowhead=open,
+            label="<<extend>>",
+            constraint=false
+        ];
+
+        UC03 -> EUC02 [
+            style=invis
+        ];
+
+        UC06 -> EUC04 [
+            style=invis
+        ];
+    }
+
+    User -> UC01 [dir=none];
+    User -> UC02 [dir=none];
+    User -> UC03 [dir=none];
+    User -> UC04 [dir=none];
+    User -> UC05 [dir=none];
+    User -> UC06 [dir=none];
+}

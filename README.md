@@ -145,3 +145,13 @@ Open the generated documentation website:
 The website contains class documentation,
 source-code references, inheritance diagrams,
 collaboration graphs and function call graphs.
+
+## Functional Use Cases
+
+The simulator provides six primary use cases
+and four documented conditional extensions.
+
+![Use Case Diagram](docs/images/use_case_diagram.png)
+
+- [Extended Use Case Specifications](docs/use_cases.md)
+- [Requirements Traceability Matrix](docs/traceability_matrix.md)
