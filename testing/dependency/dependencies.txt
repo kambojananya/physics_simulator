@@ -1,0 +1,13 @@
+build-essential
+cmake
+make
+git
+libgtest-dev
+clang
+clang-format
+clang-tidy
+cpplint
+doxygen
+graphviz
+lcov
+gcovr

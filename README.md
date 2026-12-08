@@ -72,3 +72,28 @@ Supported methods:
 
 The integration duration must be within [0, 100]
 seconds. Numerical methods use a single interval.
+
+## Dependency Management
+
+The project uses Docker and Ubuntu 24.04
+to manage its development environment.
+
+All required build, testing, coverage, linting
+and documentation dependencies are installed
+through the Dockerfile.
+
+The dependency manifest, installed versions
+and verification results are available under
+testing/dependency/.
+
+- [Dependency Management](testing/dependency/dependency_management.md)
+- [Required Packages](testing/dependency/dependencies.txt)
+- [Installed Versions](testing/dependency/dependency_versions.txt)
+
+To verify the development environment:
+
+    docker run --rm \
+        --user "$(id -u):$(id -g)" \
+        -v "$(pwd):/project" \
+        seng4110:projectf \
+        bash testing/dependency/check_dependencies.sh

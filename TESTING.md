@@ -211,3 +211,22 @@ and static analysis limitations are documented.
 - [Clang-format results](testing/lint/clang_format_results.txt)
 - [Clang-tidy results](testing/lint/clang_tidy_final.txt)
 - [Regression results](testing/lint/regression_results.txt)
+
+## Dependency Verification
+
+The development environment is verified before
+executing the automated test suites.
+
+Dependency verification checks required tools,
+package installation status and installed versions.
+
+A separate clean build is used to validate
+compilation and regression testing independently
+of existing build artifacts.
+
+### Evidence
+
+- [Dependency Management](testing/dependency/dependency_management.md)
+- [Dependency Verification](testing/dependency/dependency_results.txt)
+- [Installed Versions](testing/dependency/dependency_versions.txt)
+- [Regression Results](testing/dependency/regression_results.txt)
