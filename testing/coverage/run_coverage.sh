@@ -74,6 +74,7 @@ lcov \
     "$(pwd)/Integrator.hpp" \
     "$(pwd)/main.cpp" \
     --output-file "$REPORT_DIR/coverage.info" \
+    --ignore-errors unused \
     --rc branch_coverage=1
 
 echo "===== GENERATING HTML REPORT ====="
