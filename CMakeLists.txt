@@ -60,3 +60,6 @@ gtest_discover_tests(simulator_test)
 
 # Black-box testing suites.
 add_subdirectory(testing/black_box)
+
+# White-box testing suites.
+add_subdirectory(testing/white_box)

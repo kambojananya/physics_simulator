@@ -11,6 +11,19 @@
 #ifndef SIMULATOR_HPP_
 #define SIMULATOR_HPP_
 
+
+
+/**
+ * @struct LandingResult
+ * @brief Stores the results of a landing simulation.
+ */
+struct LandingResult {
+    double time;
+    double velocity;
+    double position;
+    int steps;
+};
+
 /**
  * @class Cannonball
  * @brief Represents the physical properties of a cannonball.
@@ -74,6 +87,18 @@ class Simulator {
      */
     static double calculateAcceleration(
         double mass, double force, double drag);
+
+    /**
+     * @brief Simulates vertical cannonball motion.
+     * @param height Initial height in metres [0, 100].
+     * @param velocity Initial vertical velocity [-20, 20].
+     * @return Landing time, velocity, position and steps.
+     * @throws std::invalid_argument If inputs are invalid.
+     */
+    static LandingResult simulateLanding(
+        double height, double velocity);
+
+
 
     /**
      * @brief Calculates the drag force.

@@ -1,0 +1,25 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from PathTesting
+[ RUN      ] PathTesting.P01_InvalidHeight
+[       OK ] PathTesting.P01_InvalidHeight (0 ms)
+[ RUN      ] PathTesting.P02_InvalidVelocity
+[       OK ] PathTesting.P02_InvalidVelocity (0 ms)
+[ RUN      ] PathTesting.P03_AlreadyOnGround
+[       OK ] PathTesting.P03_AlreadyOnGround (0 ms)
+[ RUN      ] PathTesting.P04_ShortUpwardLaunch
+[       OK ] PathTesting.P04_ShortUpwardLaunch (0 ms)
+[ RUN      ] PathTesting.P05_SingleIteration
+[       OK ] PathTesting.P05_SingleIteration (0 ms)
+[ RUN      ] PathTesting.P06_MultipleIterations
+[       OK ] PathTesting.P06_MultipleIterations (0 ms)
+[ RUN      ] PathTesting.P07_DownwardAtGround
+[       OK ] PathTesting.P07_DownwardAtGround (0 ms)
+[ RUN      ] PathTesting.P08_NormalUpwardLaunch
+[       OK ] PathTesting.P08_NormalUpwardLaunch (0 ms)
+[----------] 8 tests from PathTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 8 tests.
