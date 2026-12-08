@@ -88,3 +88,26 @@ target_compile_options(decision_table_test PRIVATE
 gtest_discover_tests(decision_table_test
     PROPERTIES LABELS "decision-table"
 )
+
+# Special Case Testing.
+add_executable(special_cases_test
+    special_cases.cpp
+)
+
+# Link simulator library and Google Test.
+target_link_libraries(special_cases_test PRIVATE
+    PhysicsSimulatorCore
+    GTest::gtest_main
+)
+
+# Enable compiler warnings.
+target_compile_options(special_cases_test PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Register individual special case tests.
+gtest_discover_tests(special_cases_test
+    PROPERTIES LABELS "special"
+)

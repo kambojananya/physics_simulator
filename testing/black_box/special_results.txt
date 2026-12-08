@@ -1,0 +1,33 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 12 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 12 tests from SpecialCases
+[ RUN      ] SpecialCases.S01_MassNaN
+[       OK ] SpecialCases.S01_MassNaN (0 ms)
+[ RUN      ] SpecialCases.S02_MassPositiveInfinity
+[       OK ] SpecialCases.S02_MassPositiveInfinity (0 ms)
+[ RUN      ] SpecialCases.S03_MassNegativeInfinity
+[       OK ] SpecialCases.S03_MassNegativeInfinity (0 ms)
+[ RUN      ] SpecialCases.S04_ForceNaN
+[       OK ] SpecialCases.S04_ForceNaN (0 ms)
+[ RUN      ] SpecialCases.S05_ForcePositiveInfinity
+[       OK ] SpecialCases.S05_ForcePositiveInfinity (0 ms)
+[ RUN      ] SpecialCases.S06_ForceNegativeInfinity
+[       OK ] SpecialCases.S06_ForceNegativeInfinity (0 ms)
+[ RUN      ] SpecialCases.S07_DragNaN
+[       OK ] SpecialCases.S07_DragNaN (0 ms)
+[ RUN      ] SpecialCases.S08_DragPositiveInfinity
+[       OK ] SpecialCases.S08_DragPositiveInfinity (0 ms)
+[ RUN      ] SpecialCases.S09_DragNegativeInfinity
+[       OK ] SpecialCases.S09_DragNegativeInfinity (0 ms)
+[ RUN      ] SpecialCases.S10_ValidDecimalInputs
+[       OK ] SpecialCases.S10_ValidDecimalInputs (0 ms)
+[ RUN      ] SpecialCases.S11_MassBelowMinimum
+[       OK ] SpecialCases.S11_MassBelowMinimum (0 ms)
+[ RUN      ] SpecialCases.S12_DragAboveMaximum
+[       OK ] SpecialCases.S12_DragAboveMaximum (0 ms)
+[----------] 12 tests from SpecialCases (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 12 tests.
