@@ -1,0 +1,1 @@
+genhtml testing/coverage/coverage.info --branch-coverage --output-directory testing/coverage/lcov_report

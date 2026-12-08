@@ -139,3 +139,55 @@ Inside Docker:
 - [Dataflow results](testing/white_box/dataflow_results.txt)
 - [Slice results](testing/white_box/slice_results.txt)
 - [Consolidated results](testing/white_box/test_results.txt)
+
+## Code Coverage
+
+Code coverage is measured using GCC, GCOVR
+and LCOV in the Docker development environment.
+
+Coverage instrumentation is enabled through
+the optional CMake ENABLE_COVERAGE setting.
+
+The coverage analysis includes production
+simulator, integration algorithm and
+command-line interface source files.
+
+### Coverage Metrics
+
+- Line coverage.
+- Function coverage.
+- Branch coverage.
+
+### Documentation
+
+[Code Coverage Analysis](testing/coverage/coverage_testing.md)
+
+### Results
+
+- [Coverage summary](testing/coverage/coverage_summary.txt)
+- [Coverage metrics](testing/coverage/coverage_metrics.txt)
+- [LCOV HTML report](testing/coverage/lcov_report/index.html)
+
+## Final Coverage Improvement Results
+
+An additional 14 targeted tests were implemented
+after analyzing the initial coverage reports.
+
+The complete regression suite contains 167
+successfully executed automated tests.
+
+| LCOV Metric | Final Result |
+|---|---:|
+| Line coverage | 100.0% |
+| Function coverage | 96.0% |
+| Branch coverage | 67.3% |
+
+All previously uncovered production source-code
+lines were exercised successfully.
+
+### Coverage Evidence
+
+- [Final Results](testing/coverage/final_results.md)
+- [Coverage Summary](testing/coverage/coverage_summary.txt)
+- [Adjusted Metrics](testing/coverage/adjusted_coverage_metrics.txt)
+- [LCOV Report](testing/coverage/lcov_report/index.html)

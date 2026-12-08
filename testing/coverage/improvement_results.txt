@@ -1,0 +1,276 @@
+Internal ctest changing into directory: /project/build
+UpdateCTestConfiguration  from :/project/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/project/build/DartConfiguration.tcl
+Test project /project/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 154
+      Start 154: CoverageTesting.CV01_InvalidCoefficient
+
+154: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV01_InvalidCoefficient" "--gtest_also_run_disabled_tests"
+154: Working Directory: /project/build/testing/coverage
+154: Test timeout computed to be: 10
+154: Running main() from ./googletest/src/gtest_main.cc
+154: Note: Google Test filter = CoverageTesting.CV01_InvalidCoefficient
+154: [==========] Running 1 test from 1 test suite.
+154: [----------] Global test environment set-up.
+154: [----------] 1 test from CoverageTesting
+154: [ RUN      ] CoverageTesting.CV01_InvalidCoefficient
+154: [       OK ] CoverageTesting.CV01_InvalidCoefficient (0 ms)
+154: [----------] 1 test from CoverageTesting (0 ms total)
+154: 
+154: [----------] Global test environment tear-down
+154: [==========] 1 test from 1 test suite ran. (0 ms total)
+154: [  PASSED  ] 1 test.
+ 1/14 Test #154: CoverageTesting.CV01_InvalidCoefficient .......   Passed    0.00 sec
+test 155
+      Start 155: CoverageTesting.CV02_ZeroDensity
+
+155: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV02_ZeroDensity" "--gtest_also_run_disabled_tests"
+155: Working Directory: /project/build/testing/coverage
+155: Test timeout computed to be: 10
+155: Running main() from ./googletest/src/gtest_main.cc
+155: Note: Google Test filter = CoverageTesting.CV02_ZeroDensity
+155: [==========] Running 1 test from 1 test suite.
+155: [----------] Global test environment set-up.
+155: [----------] 1 test from CoverageTesting
+155: [ RUN      ] CoverageTesting.CV02_ZeroDensity
+155: [       OK ] CoverageTesting.CV02_ZeroDensity (0 ms)
+155: [----------] 1 test from CoverageTesting (0 ms total)
+155: 
+155: [----------] Global test environment tear-down
+155: [==========] 1 test from 1 test suite ran. (0 ms total)
+155: [  PASSED  ] 1 test.
+ 2/14 Test #155: CoverageTesting.CV02_ZeroDensity ..............   Passed    0.00 sec
+test 156
+      Start 156: CoverageTesting.CV03_InfiniteDensity
+
+156: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV03_InfiniteDensity" "--gtest_also_run_disabled_tests"
+156: Working Directory: /project/build/testing/coverage
+156: Test timeout computed to be: 10
+156: Running main() from ./googletest/src/gtest_main.cc
+156: Note: Google Test filter = CoverageTesting.CV03_InfiniteDensity
+156: [==========] Running 1 test from 1 test suite.
+156: [----------] Global test environment set-up.
+156: [----------] 1 test from CoverageTesting
+156: [ RUN      ] CoverageTesting.CV03_InfiniteDensity
+156: [       OK ] CoverageTesting.CV03_InfiniteDensity (0 ms)
+156: [----------] 1 test from CoverageTesting (0 ms total)
+156: 
+156: [----------] Global test environment tear-down
+156: [==========] 1 test from 1 test suite ran. (0 ms total)
+156: [  PASSED  ] 1 test.
+ 3/14 Test #156: CoverageTesting.CV03_InfiniteDensity ..........   Passed    0.00 sec
+test 157
+      Start 157: CoverageTesting.CV04_InvalidDragVelocity
+
+157: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV04_InvalidDragVelocity" "--gtest_also_run_disabled_tests"
+157: Working Directory: /project/build/testing/coverage
+157: Test timeout computed to be: 10
+157: Running main() from ./googletest/src/gtest_main.cc
+157: Note: Google Test filter = CoverageTesting.CV04_InvalidDragVelocity
+157: [==========] Running 1 test from 1 test suite.
+157: [----------] Global test environment set-up.
+157: [----------] 1 test from CoverageTesting
+157: [ RUN      ] CoverageTesting.CV04_InvalidDragVelocity
+157: [       OK ] CoverageTesting.CV04_InvalidDragVelocity (0 ms)
+157: [----------] 1 test from CoverageTesting (0 ms total)
+157: 
+157: [----------] Global test environment tear-down
+157: [==========] 1 test from 1 test suite ran. (0 ms total)
+157: [  PASSED  ] 1 test.
+ 4/14 Test #157: CoverageTesting.CV04_InvalidDragVelocity ......   Passed    0.00 sec
+test 158
+      Start 158: CoverageTesting.CV05_InvalidPosition
+
+158: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV05_InvalidPosition" "--gtest_also_run_disabled_tests"
+158: Working Directory: /project/build/testing/coverage
+158: Test timeout computed to be: 10
+158: Running main() from ./googletest/src/gtest_main.cc
+158: Note: Google Test filter = CoverageTesting.CV05_InvalidPosition
+158: [==========] Running 1 test from 1 test suite.
+158: [----------] Global test environment set-up.
+158: [----------] 1 test from CoverageTesting
+158: [ RUN      ] CoverageTesting.CV05_InvalidPosition
+158: [       OK ] CoverageTesting.CV05_InvalidPosition (0 ms)
+158: [----------] 1 test from CoverageTesting (0 ms total)
+158: 
+158: [----------] Global test environment tear-down
+158: [==========] 1 test from 1 test suite ran. (0 ms total)
+158: [  PASSED  ] 1 test.
+ 5/14 Test #158: CoverageTesting.CV05_InvalidPosition ..........   Passed    0.00 sec
+test 159
+      Start 159: CoverageTesting.CV06_InfiniteTimeStep
+
+159: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV06_InfiniteTimeStep" "--gtest_also_run_disabled_tests"
+159: Working Directory: /project/build/testing/coverage
+159: Test timeout computed to be: 10
+159: Running main() from ./googletest/src/gtest_main.cc
+159: Note: Google Test filter = CoverageTesting.CV06_InfiniteTimeStep
+159: [==========] Running 1 test from 1 test suite.
+159: [----------] Global test environment set-up.
+159: [----------] 1 test from CoverageTesting
+159: [ RUN      ] CoverageTesting.CV06_InfiniteTimeStep
+159: [       OK ] CoverageTesting.CV06_InfiniteTimeStep (0 ms)
+159: [----------] 1 test from CoverageTesting (0 ms total)
+159: 
+159: [----------] Global test environment tear-down
+159: [==========] 1 test from 1 test suite ran. (0 ms total)
+159: [  PASSED  ] 1 test.
+ 6/14 Test #159: CoverageTesting.CV06_InfiniteTimeStep .........   Passed    0.00 sec
+test 160
+      Start 160: CoverageTesting.CV07_ExcessiveTimeStep
+
+160: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV07_ExcessiveTimeStep" "--gtest_also_run_disabled_tests"
+160: Working Directory: /project/build/testing/coverage
+160: Test timeout computed to be: 10
+160: Running main() from ./googletest/src/gtest_main.cc
+160: Note: Google Test filter = CoverageTesting.CV07_ExcessiveTimeStep
+160: [==========] Running 1 test from 1 test suite.
+160: [----------] Global test environment set-up.
+160: [----------] 1 test from CoverageTesting
+160: [ RUN      ] CoverageTesting.CV07_ExcessiveTimeStep
+160: [       OK ] CoverageTesting.CV07_ExcessiveTimeStep (0 ms)
+160: [----------] 1 test from CoverageTesting (0 ms total)
+160: 
+160: [----------] Global test environment tear-down
+160: [==========] 1 test from 1 test suite ran. (0 ms total)
+160: [  PASSED  ] 1 test.
+ 7/14 Test #160: CoverageTesting.CV07_ExcessiveTimeStep ........   Passed    0.00 sec
+test 161
+      Start 161: CoverageTesting.CV08_InvalidInitialVelocity
+
+161: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV08_InvalidInitialVelocity" "--gtest_also_run_disabled_tests"
+161: Working Directory: /project/build/testing/coverage
+161: Test timeout computed to be: 10
+161: Running main() from ./googletest/src/gtest_main.cc
+161: Note: Google Test filter = CoverageTesting.CV08_InvalidInitialVelocity
+161: [==========] Running 1 test from 1 test suite.
+161: [----------] Global test environment set-up.
+161: [----------] 1 test from CoverageTesting
+161: [ RUN      ] CoverageTesting.CV08_InvalidInitialVelocity
+161: [       OK ] CoverageTesting.CV08_InvalidInitialVelocity (0 ms)
+161: [----------] 1 test from CoverageTesting (0 ms total)
+161: 
+161: [----------] Global test environment tear-down
+161: [==========] 1 test from 1 test suite ran. (0 ms total)
+161: [  PASSED  ] 1 test.
+ 8/14 Test #161: CoverageTesting.CV08_InvalidInitialVelocity ...   Passed    0.00 sec
+test 162
+      Start 162: CoverageTesting.CV09_InvalidAcceleration
+
+162: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV09_InvalidAcceleration" "--gtest_also_run_disabled_tests"
+162: Working Directory: /project/build/testing/coverage
+162: Test timeout computed to be: 10
+162: Running main() from ./googletest/src/gtest_main.cc
+162: Note: Google Test filter = CoverageTesting.CV09_InvalidAcceleration
+162: [==========] Running 1 test from 1 test suite.
+162: [----------] Global test environment set-up.
+162: [----------] 1 test from CoverageTesting
+162: [ RUN      ] CoverageTesting.CV09_InvalidAcceleration
+162: [       OK ] CoverageTesting.CV09_InvalidAcceleration (0 ms)
+162: [----------] 1 test from CoverageTesting (0 ms total)
+162: 
+162: [----------] Global test environment tear-down
+162: [==========] 1 test from 1 test suite ran. (0 ms total)
+162: [  PASSED  ] 1 test.
+ 9/14 Test #162: CoverageTesting.CV09_InvalidAcceleration ......   Passed    0.00 sec
+test 163
+      Start 163: CoverageTesting.CV10_InvalidQuadratic
+
+163: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV10_InvalidQuadratic" "--gtest_also_run_disabled_tests"
+163: Working Directory: /project/build/testing/coverage
+163: Test timeout computed to be: 10
+163: Running main() from ./googletest/src/gtest_main.cc
+163: Note: Google Test filter = CoverageTesting.CV10_InvalidQuadratic
+163: [==========] Running 1 test from 1 test suite.
+163: [----------] Global test environment set-up.
+163: [----------] 1 test from CoverageTesting
+163: [ RUN      ] CoverageTesting.CV10_InvalidQuadratic
+163: [       OK ] CoverageTesting.CV10_InvalidQuadratic (0 ms)
+163: [----------] 1 test from CoverageTesting (0 ms total)
+163: 
+163: [----------] Global test environment tear-down
+163: [==========] 1 test from 1 test suite ran. (0 ms total)
+163: [  PASSED  ] 1 test.
+10/14 Test #163: CoverageTesting.CV10_InvalidQuadratic .........   Passed    0.00 sec
+test 164
+      Start 164: CoverageTesting.CV11_DisplacementOverflow
+
+164: Test command: /project/build/testing/coverage/coverage_testing_test "--gtest_filter=CoverageTesting.CV11_DisplacementOverflow" "--gtest_also_run_disabled_tests"
+164: Working Directory: /project/build/testing/coverage
+164: Test timeout computed to be: 10
+164: Running main() from ./googletest/src/gtest_main.cc
+164: Note: Google Test filter = CoverageTesting.CV11_DisplacementOverflow
+164: [==========] Running 1 test from 1 test suite.
+164: [----------] Global test environment set-up.
+164: [----------] 1 test from CoverageTesting
+164: [ RUN      ] CoverageTesting.CV11_DisplacementOverflow
+164: [       OK ] CoverageTesting.CV11_DisplacementOverflow (0 ms)
+164: [----------] 1 test from CoverageTesting (0 ms total)
+164: 
+164: [----------] Global test environment tear-down
+164: [==========] 1 test from 1 test suite ran. (0 ms total)
+164: [  PASSED  ] 1 test.
+11/14 Test #164: CoverageTesting.CV11_DisplacementOverflow .....   Passed    0.00 sec
+test 165
+      Start 165: CoverageSystemTesting.CV12
+
+165: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/coverage/inputs/CV12.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Invalid numeric input" "-P" "/project/testing/coverage/../system/system_test.cmake"
+165: Working Directory: /project/build/testing/coverage
+165: Test timeout computed to be: 10
+165: -- Input: acceleration 10abc 100 0
+165: -- Exit code: 1
+165: -- Output:
+165: Error: Invalid numeric input
+165: -- System test PASSED
+12/14 Test #165: CoverageSystemTesting.CV12 ....................   Passed    0.01 sec
+test 166
+      Start 166: CoverageSystemTesting.CV13
+
+166: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/coverage/inputs/CV13.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Invalid numeric input" "-P" "/project/testing/coverage/../system/system_test.cmake"
+166: Working Directory: /project/build/testing/coverage
+166: Test timeout computed to be: 10
+166: -- Input: acceleration nan 100 0
+166: -- Exit code: 1
+166: -- Output:
+166: Error: Invalid numeric input
+166: -- System test PASSED
+13/14 Test #166: CoverageSystemTesting.CV13 ....................   Passed    0.01 sec
+test 167
+      Start 167: CoverageSystemTesting.CV14
+
+167: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/coverage/inputs/CV14.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Physics Simulator
+Commands:
+acceleration mass force drag
+drag mass radius coefficient density velocity
+landing height velocity
+motion mass radius position velocity force coefficient density dt
+integrate method velocity acceleration quadratic duration
+help" "-P" "/project/testing/coverage/../system/system_test.cmake"
+167: Working Directory: /project/build/testing/coverage
+167: Test timeout computed to be: 10
+167: -- Input: 
+167: -- Exit code: 0
+167: -- Output:
+167: Physics Simulator
+167: Commands:
+167: acceleration mass force drag
+167: drag mass radius coefficient density velocity
+167: landing height velocity
+167: motion mass radius position velocity force coefficient density dt
+167: integrate method velocity acceleration quadratic duration
+167: help
+167: -- System test PASSED
+14/14 Test #167: CoverageSystemTesting.CV14 ....................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Label Time Summary:
+coverage    =   0.05 sec*proc (14 tests)
+
+Total Test time (real) =   0.07 sec

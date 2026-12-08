@@ -1,0 +1,1 @@
+acceleration nan 100 0

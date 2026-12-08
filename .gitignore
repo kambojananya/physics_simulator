@@ -1,3 +1,6 @@
 
 # Generated build files
 /build/
+
+# Coverage build artifacts
+/build-coverage/

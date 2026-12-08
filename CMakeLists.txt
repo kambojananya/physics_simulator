@@ -16,6 +16,27 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+
+# Optional code coverage instrumentation.
+option(ENABLE_COVERAGE "Enable code coverage" OFF)
+
+if(ENABLE_COVERAGE)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        message(STATUS "Code coverage enabled")
+
+        add_compile_options(
+            --coverage
+            -O0
+            -g
+        )
+
+        add_link_options(--coverage)
+    else()
+        message(FATAL_ERROR
+            "Coverage configuration requires GCC")
+    endif()
+endif()
+
 # Create the simulator library.
 add_library(PhysicsSimulatorCore
     Simulator.cpp
@@ -73,3 +94,6 @@ add_subdirectory(testing/system)
 
 # Object-oriented testing suites.
 add_subdirectory(testing/oop)
+
+# Coverage improvement tests.
+add_subdirectory(testing/coverage)
