@@ -261,3 +261,23 @@ the implemented automated testing suites.
 - [Extended Use Cases](docs/use_cases.md)
 - [Use Case Diagram](docs/images/use_case_diagram.svg)
 - [Requirements Traceability Matrix](docs/traceability_matrix.md)
+
+## Software Package Verification
+
+Software distribution is verified through
+10 additional package-level test cases.
+
+These tests examine installation, executable
+behaviour, error handling, documentation,
+uninstallation, archive extraction and
+checksum integrity.
+
+The package verification checks are separate
+from the 167 automated CTest regression cases.
+
+### Evidence
+
+- [Packaging Documentation](packaging/packaging.md)
+- [Package Inspection](packaging/reports/package_inspection.txt)
+- [Installation Results](packaging/reports/installation_results.txt)
+- [Regression Results](packaging/reports/regression_results.txt)

@@ -1,0 +1,45 @@
+===== DEBIAN PACKAGE METADATA =====
+ new Debian package, version 2.0.
+ size 235800 bytes: control archive=679 bytes.
+     398 bytes,    11 lines      control
+     656 bytes,     8 lines      md5sums
+ Architecture: amd64
+ Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1)
+ Description: C++ Physics Simulator and Software Testing Project
+  Physics simulator supporting acceleration, aerodynamic drag, landing simulation, motion calculations and numerical integration.
+ Maintainer: Ananya
+ Package: physics-simulator
+ Priority: optional
+ Section: science
+ Version: 1.0.0
+ Installed-Size: 320
+ 
+===== DEBIAN PACKAGE CONTENTS =====
+drwxr-xr-x root/root         0 2026-12-08 19:00 ./usr/
+drwxr-xr-x root/root         0 2026-12-08 19:00 ./usr/bin/
+-rwxr-xr-x root/root     38776 2026-12-08 18:57 ./usr/bin/simulator
+drwxr-xr-x root/root         0 2026-12-08 19:00 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-08 19:00 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-08 19:00 ./usr/share/doc/physics-simulator/
+-rw-r--r-- root/root      3581 2026-12-08 18:53 ./usr/share/doc/physics-simulator/README.md
+-rw-r--r-- root/root      7133 2026-12-08 18:53 ./usr/share/doc/physics-simulator/TESTING.md
+drwxr-xr-x root/root         0 2026-12-08 19:00 ./usr/share/doc/physics-simulator/images/
+-rw-r--r-- root/root     53748 2026-12-08 18:46 ./usr/share/doc/physics-simulator/images/class_diagram.png
+-rw-r--r-- root/root     74325 2026-12-08 18:46 ./usr/share/doc/physics-simulator/images/testing_architecture.png
+-rw-r--r-- root/root    113667 2026-12-08 18:53 ./usr/share/doc/physics-simulator/images/use_case_diagram.png
+-rw-r--r-- root/root      2206 2026-12-08 18:53 ./usr/share/doc/physics-simulator/traceability_matrix.md
+-rw-r--r-- root/root      9594 2026-12-08 18:53 ./usr/share/doc/physics-simulator/use_cases.md
+===== TAR.GZ PACKAGE CONTENTS =====
+physics-simulator-1.0.0-x86_64/share/
+physics-simulator-1.0.0-x86_64/share/doc/
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/TESTING.md
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/README.md
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/traceability_matrix.md
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/use_cases.md
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/images/
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/images/class_diagram.png
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/images/use_case_diagram.png
+physics-simulator-1.0.0-x86_64/share/doc/physics-simulator/images/testing_architecture.png
+physics-simulator-1.0.0-x86_64/bin/
+physics-simulator-1.0.0-x86_64/bin/simulator

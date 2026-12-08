@@ -1,0 +1,8 @@
+CPack: Create package using DEB
+CPack: Install projects
+CPack: - Run preinstall target for: PhysicsSimulator
+CPack: - Install project: PhysicsSimulator []
+CPack: Create package
+CPackDeb: - Generating dependency list
+CPack: - package: /project/packaging/dist/physics-simulator_1.0.0_amd64.deb generated.
+CPack: - checksum file: /project/packaging/dist/physics-simulator_1.0.0_amd64.deb.sha256 generated.

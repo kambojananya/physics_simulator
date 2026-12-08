@@ -11,3 +11,5 @@ doxygen
 graphviz
 lcov
 gcovr
+file
+dpkg-dev

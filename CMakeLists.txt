@@ -97,3 +97,6 @@ add_subdirectory(testing/oop)
 
 # Coverage improvement tests.
 add_subdirectory(testing/coverage)
+
+# Software packaging and distribution.
+include(packaging/CPackConfig.cmake)

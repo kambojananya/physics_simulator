@@ -155,3 +155,27 @@ and four documented conditional extensions.
 
 - [Extended Use Case Specifications](docs/use_cases.md)
 - [Requirements Traceability Matrix](docs/traceability_matrix.md)
+
+## Software Packaging and Installation
+
+The Physics Simulator is distributed using
+CPack in Debian and TAR.GZ package formats.
+
+Generated packages are available in:
+
+    packaging/dist/
+
+On a compatible Ubuntu or Debian system:
+
+    sudo apt install ./packaging/dist/physics-simulator_1.0.0_amd64.deb
+
+Run the installed application:
+
+    simulator help
+    simulator acceleration 10 100 0
+    simulator integrate simpson 0 0 1 2
+
+For build and installation instructions, see:
+
+- [Software Packaging](packaging/packaging.md)
+- [Package Verification](packaging/reports/installation_results.txt)

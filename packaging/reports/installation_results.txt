@@ -1,0 +1,37 @@
+===== PK01: INSTALLATION =====
+Selecting previously unselected package physics-simulator.
+(Reading database ... 31299 files and directories currently installed.)
+Preparing to unpack .../physics-simulator_1.0.0_amd64.deb ...
+Unpacking physics-simulator (1.0.0) ...
+Setting up physics-simulator (1.0.0) ...
+PASS: PK01
+===== PK02: HELP COMMAND =====
+Physics Simulator
+PASS: PK02
+===== PK03: ACCELERATION =====
+PASS: PK03
+===== PK04: NUMERICAL INTEGRATION =====
+PASS: PK04
+===== PK05: INVALID INPUT =====
+PASS: PK05
+===== PK06: DOCUMENTATION =====
+FOUND: README.md
+FOUND: TESTING.md
+FOUND: use_cases.md
+FOUND: traceability_matrix.md
+PASS: PK06
+===== PK07: UNINSTALLATION =====
+(Reading database ... 31309 files and directories currently installed.)
+Removing physics-simulator (1.0.0) ...
+PASS: PK07
+===== PK08: ARCHIVE EXTRACTION =====
+PASS: PK08
+===== PK09: ARCHIVE EXECUTION =====
+PASS: PK09
+===== PK10: CHECKSUM VERIFICATION =====
+physics-simulator-1.0.0-x86_64.tar.gz: OK
+physics-simulator_1.0.0_amd64.deb: OK
+PASS: PK10
+========================================
+10/10 PACKAGE VERIFICATION TESTS PASSED
+========================================

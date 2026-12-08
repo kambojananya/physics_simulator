@@ -26,3 +26,10 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /project
 
 CMD ["/bin/bash"]
+
+# Debian packaging dependencies.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        file \
+        dpkg-dev && \
+    rm -rf /var/lib/apt/lists/*

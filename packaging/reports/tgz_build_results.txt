@@ -1,0 +1,7 @@
+CPack: Create package using TGZ
+CPack: Install projects
+CPack: - Run preinstall target for: PhysicsSimulator
+CPack: - Install project: PhysicsSimulator []
+CPack: Create package
+CPack: - package: /project/packaging/dist/physics-simulator-1.0.0-x86_64.tar.gz generated.
+CPack: - checksum file: /project/packaging/dist/physics-simulator-1.0.0-x86_64.tar.gz.sha256 generated.

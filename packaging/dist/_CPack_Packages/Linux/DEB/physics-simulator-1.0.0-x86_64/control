@@ -1,0 +1,11 @@
+Architecture: amd64
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1)
+Description: C++ Physics Simulator and Software Testing Project
+ Physics simulator supporting acceleration, aerodynamic drag, landing simulation, motion calculations and numerical integration.
+Maintainer: Ananya
+Package: physics-simulator
+Priority: optional
+Section: science
+Version: 1.0.0
+Installed-Size: 320
+
