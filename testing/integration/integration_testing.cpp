@@ -1,3 +1,5 @@
+// Copyright 2026 Ananya
+
 /**
  * @file integration_testing.cpp
  * @brief Bottom-up integration testing of physics components.
@@ -35,21 +37,15 @@ constexpr double TOLERANCE = 1e-8;
  * @brief IT01: Integrates radius, area and drag force.
  */
 TEST(IntegrationTesting, IT01_AreaAndDrag) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    const double expectedArea = PI * 0.10 * 0.10;
-    const double expectedDrag =
-        -0.5 * 0.47 * 1.225 * expectedArea * 400.0;
+  const double expectedArea = PI * 0.10 * 0.10;
+  const double expectedDrag = -0.5 * 0.47 * 1.225 * expectedArea * 400.0;
 
-    EXPECT_NEAR(
-        simulator.getCannonball().getArea(),
-        expectedArea,
-        TOLERANCE);
+  EXPECT_NEAR(simulator.getCannonball().getArea(), expectedArea, TOLERANCE);
 
-    EXPECT_NEAR(
-        simulator.calculateDrag(0.47, 1.225, 20.0),
-        expectedDrag,
-        TOLERANCE);
+  EXPECT_NEAR(simulator.calculateDrag(0.47, 1.225, 20.0), expectedDrag,
+              TOLERANCE);
 }
 
 /**
@@ -57,48 +53,34 @@ TEST(IntegrationTesting, IT01_AreaAndDrag) {
  * cannonball radius and aerodynamic drag.
  */
 TEST(IntegrationTesting, IT02_RadiusAndDragScaling) {
-    Simulator small(10.0, 0.10);
-    Simulator large(10.0, 0.20);
+  Simulator small(10.0, 0.10);
+  Simulator large(10.0, 0.20);
 
-    const double smallDrag =
-        small.calculateDrag(0.47, 1.225, 20.0);
+  const double smallDrag = small.calculateDrag(0.47, 1.225, 20.0);
 
-    const double largeDrag =
-        large.calculateDrag(0.47, 1.225, 20.0);
+  const double largeDrag = large.calculateDrag(0.47, 1.225, 20.0);
 
-    EXPECT_LT(smallDrag, 0.0);
+  EXPECT_LT(smallDrag, 0.0);
 
-    EXPECT_NEAR(
-        largeDrag,
-        4.0 * smallDrag,
-        TOLERANCE);
+  EXPECT_NEAR(largeDrag, 4.0 * smallDrag, TOLERANCE);
 }
 
 /**
  * @brief IT03: Integrates mass, drag and acceleration.
  */
 TEST(IntegrationTesting, IT03_DragAndAcceleration) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    const double drag =
-        simulator.calculateDrag(0.47, 1.225, 20.0);
+  const double drag = simulator.calculateDrag(0.47, 1.225, 20.0);
 
-    const double actual =
-        Simulator::calculateAcceleration(
-            simulator.getCannonball().getMass(),
-            100.0,
-            drag);
+  const double actual = Simulator::calculateAcceleration(
+      simulator.getCannonball().getMass(), 100.0, drag);
 
-    const double expectedDrag =
-        -0.5 * 0.47 * 1.225 * PI * 0.01 * 400.0;
+  const double expectedDrag = -0.5 * 0.47 * 1.225 * PI * 0.01 * 400.0;
 
-    const double expectedAcceleration =
-        (100.0 + expectedDrag) / 10.0 - G;
+  const double expectedAcceleration = (100.0 + expectedDrag) / 10.0 - G;
 
-    EXPECT_NEAR(
-        actual,
-        expectedAcceleration,
-        TOLERANCE);
+  EXPECT_NEAR(actual, expectedAcceleration, TOLERANCE);
 }
 
 /**
@@ -106,21 +88,18 @@ TEST(IntegrationTesting, IT03_DragAndAcceleration) {
  * with position and velocity updates.
  */
 TEST(IntegrationTesting, IT04_GravityOnlyMotion) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    const auto result = simulator.calculateMotionStep(
-        10.0, 0.0, 0.0, 0.0, 1.225, 0.1);
+  const auto result =
+      simulator.calculateMotionStep(10.0, 0.0, 0.0, 0.0, 1.225, 0.1);
 
-    EXPECT_DOUBLE_EQ(result.drag, 0.0);
+  EXPECT_DOUBLE_EQ(result.drag, 0.0);
 
-    EXPECT_NEAR(
-        result.acceleration, -9.81, TOLERANCE);
+  EXPECT_NEAR(result.acceleration, -9.81, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.velocity, -0.981, TOLERANCE);
+  EXPECT_NEAR(result.velocity, -0.981, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.position, 9.95095, TOLERANCE);
+  EXPECT_NEAR(result.position, 9.95095, TOLERANCE);
 }
 
 /**
@@ -128,40 +107,26 @@ TEST(IntegrationTesting, IT04_GravityOnlyMotion) {
  * during upward movement with aerodynamic drag.
  */
 TEST(IntegrationTesting, IT05_UpwardMotionWithDrag) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    const auto result = simulator.calculateMotionStep(
-        10.0, 20.0, 100.0, 0.47, 1.225, 0.1);
+  const auto result =
+      simulator.calculateMotionStep(10.0, 20.0, 100.0, 0.47, 1.225, 0.1);
 
-    const double expectedDrag =
-        -0.5 * 0.47 * 1.225 * PI * 0.01 * 400.0;
+  const double expectedDrag = -0.5 * 0.47 * 1.225 * PI * 0.01 * 400.0;
 
-    const double expectedAcceleration =
-        (100.0 + expectedDrag) / 10.0 - G;
+  const double expectedAcceleration = (100.0 + expectedDrag) / 10.0 - G;
 
-    const double expectedVelocity =
-        20.0 + expectedAcceleration * 0.1;
+  const double expectedVelocity = 20.0 + expectedAcceleration * 0.1;
 
-    const double expectedPosition =
-        12.0 + 0.005 * expectedAcceleration;
+  const double expectedPosition = 12.0 + 0.005 * expectedAcceleration;
 
-    EXPECT_NEAR(
-        result.drag, expectedDrag, TOLERANCE);
+  EXPECT_NEAR(result.drag, expectedDrag, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.acceleration,
-        expectedAcceleration,
-        TOLERANCE);
+  EXPECT_NEAR(result.acceleration, expectedAcceleration, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.velocity,
-        expectedVelocity,
-        TOLERANCE);
+  EXPECT_NEAR(result.velocity, expectedVelocity, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.position,
-        expectedPosition,
-        TOLERANCE);
+  EXPECT_NEAR(result.position, expectedPosition, TOLERANCE);
 }
 
 /**
@@ -169,38 +134,26 @@ TEST(IntegrationTesting, IT05_UpwardMotionWithDrag) {
  * and reduces the magnitude of downward acceleration.
  */
 TEST(IntegrationTesting, IT06_DownwardMotionWithDrag) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    const auto result = simulator.calculateMotionStep(
-        10.0, -20.0, 0.0, 0.47, 1.225, 0.1);
+  const auto result =
+      simulator.calculateMotionStep(10.0, -20.0, 0.0, 0.47, 1.225, 0.1);
 
-    const double expectedDrag =
-        0.5 * 0.47 * 1.225 * PI * 0.01 * 400.0;
+  const double expectedDrag = 0.5 * 0.47 * 1.225 * PI * 0.01 * 400.0;
 
-    const double expectedAcceleration =
-        expectedDrag / 10.0 - G;
+  const double expectedAcceleration = expectedDrag / 10.0 - G;
 
-    EXPECT_GT(result.drag, 0.0);
+  EXPECT_GT(result.drag, 0.0);
 
-    EXPECT_NEAR(
-        result.drag, expectedDrag, TOLERANCE);
+  EXPECT_NEAR(result.drag, expectedDrag, TOLERANCE);
 
-    EXPECT_GT(result.acceleration, -G);
+  EXPECT_GT(result.acceleration, -G);
 
-    EXPECT_NEAR(
-        result.acceleration,
-        expectedAcceleration,
-        TOLERANCE);
+  EXPECT_NEAR(result.acceleration, expectedAcceleration, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.velocity,
-        -20.0 + expectedAcceleration * 0.1,
-        TOLERANCE);
+  EXPECT_NEAR(result.velocity, -20.0 + expectedAcceleration * 0.1, TOLERANCE);
 
-    EXPECT_NEAR(
-        result.position,
-        8.0 + 0.005 * expectedAcceleration,
-        TOLERANCE);
+  EXPECT_NEAR(result.position, 8.0 + 0.005 * expectedAcceleration, TOLERANCE);
 }
 
 /**
@@ -208,12 +161,11 @@ TEST(IntegrationTesting, IT06_DownwardMotionWithDrag) {
  * external force exception from the acceleration unit.
  */
 TEST(IntegrationTesting, IT07_InvalidForcePropagation) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    EXPECT_THROW(
-        simulator.calculateMotionStep(
-            10.0, 20.0, -1.0, 0.47, 1.225, 0.1),
-        std::invalid_argument);
+  EXPECT_THROW(
+      simulator.calculateMotionStep(10.0, 20.0, -1.0, 0.47, 1.225, 0.1),
+      std::invalid_argument);
 }
 
 /**
@@ -221,17 +173,14 @@ TEST(IntegrationTesting, IT07_InvalidForcePropagation) {
  * exceeding the acceleration input range is rejected.
  */
 TEST(IntegrationTesting, IT08_ExcessiveDragPropagation) {
-    Simulator simulator(10.0, 0.50);
+  Simulator simulator(10.0, 0.50);
 
-    const double drag =
-        simulator.calculateDrag(1.0, 1.225, 100.0);
+  const double drag = simulator.calculateDrag(1.0, 1.225, 100.0);
 
-    ASSERT_LT(drag, -100.0);
+  ASSERT_LT(drag, -100.0);
 
-    EXPECT_THROW(
-        simulator.calculateMotionStep(
-            10.0, 100.0, 0.0, 1.0, 1.225, 0.1),
-        std::invalid_argument);
+  EXPECT_THROW(simulator.calculateMotionStep(10.0, 100.0, 0.0, 1.0, 1.225, 0.1),
+               std::invalid_argument);
 }
 
 /**
@@ -239,12 +188,10 @@ TEST(IntegrationTesting, IT08_ExcessiveDragPropagation) {
  * rejects an invalid time step.
  */
 TEST(IntegrationTesting, IT09_InvalidTimeStep) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    EXPECT_THROW(
-        simulator.calculateMotionStep(
-            10.0, 0.0, 0.0, 0.0, 1.225, 0.0),
-        std::invalid_argument);
+  EXPECT_THROW(simulator.calculateMotionStep(10.0, 0.0, 0.0, 0.0, 1.225, 0.0),
+               std::invalid_argument);
 }
 
 /**
@@ -253,34 +200,21 @@ TEST(IntegrationTesting, IT09_InvalidTimeStep) {
  * when aerodynamic drag is disabled.
  */
 TEST(IntegrationTesting, IT10_MotionAndLanding) {
-    Simulator simulator(10.0, 0.10);
+  Simulator simulator(10.0, 0.10);
 
-    const double height = 0.0001;
-    const double expectedTime =
-        std::sqrt(2.0 * height / G);
+  const double height = 0.0001;
+  const double expectedTime = std::sqrt(2.0 * height / G);
 
-    const auto landing =
-        Simulator::simulateLanding(height, 0.0);
+  const auto landing = Simulator::simulateLanding(height, 0.0);
 
-    const auto motion =
-        simulator.calculateMotionStep(
-            height, 0.0, 0.0,
-            0.0, 1.225, expectedTime);
+  const auto motion =
+      simulator.calculateMotionStep(height, 0.0, 0.0, 0.0, 1.225, expectedTime);
 
-    EXPECT_NEAR(
-        landing.time,
-        expectedTime,
-        TOLERANCE);
+  EXPECT_NEAR(landing.time, expectedTime, TOLERANCE);
 
-    EXPECT_NEAR(
-        motion.position,
-        landing.position,
-        TOLERANCE);
+  EXPECT_NEAR(motion.position, landing.position, TOLERANCE);
 
-    EXPECT_NEAR(
-        motion.velocity,
-        landing.velocity,
-        TOLERANCE);
+  EXPECT_NEAR(motion.velocity, landing.velocity, TOLERANCE);
 
-    EXPECT_EQ(landing.steps, 1);
+  EXPECT_EQ(landing.steps, 1);
 }

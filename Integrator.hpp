@@ -1,3 +1,5 @@
+// Copyright 2026 Ananya
+
 /**
  * @file Integrator.hpp
  * @brief Numerical integration class hierarchy.
@@ -16,20 +18,18 @@
  */
 class Integrator {
  public:
-    /** @brief Virtual destructor. */
-    virtual ~Integrator() = default;
+  /** @brief Virtual destructor. */
+  virtual ~Integrator() = default;
 
-    /**
-     * @brief Approximates a definite integral.
-     * @param function Function to integrate.
-     * @param a Lower integration limit.
-     * @param b Upper integration limit.
-     * @return Approximate integral.
-     */
-    virtual double integrate(
-        const std::function<double(double)>& function,
-        double a,
-        double b) const = 0;
+  /**
+   * @brief Approximates a definite integral.
+   * @param function Function to integrate.
+   * @param a Lower integration limit.
+   * @param b Upper integration limit.
+   * @return Approximate integral.
+   */
+  virtual double integrate(const std::function<double(double)>& function,
+                           double a, double b) const = 0;
 };
 
 /**
@@ -38,10 +38,8 @@ class Integrator {
  */
 class MidpointIntegrator : public Integrator {
  public:
-    double integrate(
-        const std::function<double(double)>& function,
-        double a,
-        double b) const override;
+  double integrate(const std::function<double(double)>& function, double a,
+                   double b) const override;
 };
 
 /**
@@ -50,10 +48,8 @@ class MidpointIntegrator : public Integrator {
  */
 class TrapezoidIntegrator : public Integrator {
  public:
-    double integrate(
-        const std::function<double(double)>& function,
-        double a,
-        double b) const override;
+  double integrate(const std::function<double(double)>& function, double a,
+                   double b) const override;
 };
 
 /**
@@ -62,10 +58,8 @@ class TrapezoidIntegrator : public Integrator {
  */
 class SimpsonIntegrator : public Integrator {
  public:
-    double integrate(
-        const std::function<double(double)>& function,
-        double a,
-        double b) const override;
+  double integrate(const std::function<double(double)>& function, double a,
+                   double b) const override;
 };
 
 #endif  // INTEGRATOR_HPP_

@@ -1,0 +1,62 @@
+Integrator.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+Integrator.cpp:8:  Include the directory when naming header files  [build/include_subdir] [4]
+Integrator.hpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+Simulator.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+Simulator.cpp:11:  Include the directory when naming header files  [build/include_subdir] [4]
+Simulator.cpp:164:  Unknown NOLINT error category: bugprone-easily-swappable-parameters  [readability/nolint] [5]
+Simulator.cpp:166:  Unknown NOLINT error category: bugprone-easily-swappable-parameters  [readability/nolint] [5]
+Simulator.cpp:202:  Unknown NOLINT error category: bugprone-easily-swappable-parameters  [readability/nolint] [5]
+Simulator.hpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+Simulator.hpp:14:  Include the directory when naming header files  [build/include_subdir] [4]
+main.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+main.cpp:19:  Include the directory when naming header files  [build/include_subdir] [4]
+main.cpp:20:  Include the directory when naming header files  [build/include_subdir] [4]
+main.cpp:190:  Redundant blank line at the end of a code block should be deleted.  [whitespace/blank_line] [3]
+test.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+test.cpp:16:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/black_box/TestData.hpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/black_box/TestData.hpp:24:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/black_box/boundary_value.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/black_box/boundary_value.cpp:16:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/black_box/decision_table.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/black_box/decision_table.cpp:19:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/black_box/equivalence_class.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/black_box/equivalence_class.cpp:19:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/black_box/special_cases.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/black_box/special_cases.cpp:21:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/coverage/coverage_testing.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/coverage/coverage_testing.cpp:16:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/coverage/coverage_testing.cpp:17:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/integration/integration_testing.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/integration/integration_testing.cpp:19:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/oop/integration/test.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/oop/integration/test.cpp:19:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/oop/integration/test.cpp:20:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/oop/unit/test.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/oop/unit/test.cpp:21:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/oop/unit/test.cpp:22:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/white_box/dataflow_testing.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/white_box/dataflow_testing.cpp:22:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/white_box/path_testing.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/white_box/path_testing.cpp:19:  Include the directory when naming header files  [build/include_subdir] [4]
+testing/white_box/slice_testing.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+testing/white_box/slice_testing.cpp:22:  Include the directory when naming header files  [build/include_subdir] [4]
+Done processing Integrator.cpp
+Done processing Integrator.hpp
+Done processing Simulator.cpp
+Done processing Simulator.hpp
+Done processing main.cpp
+Done processing test.cpp
+Done processing testing/black_box/TestData.hpp
+Done processing testing/black_box/boundary_value.cpp
+Done processing testing/black_box/decision_table.cpp
+Done processing testing/black_box/equivalence_class.cpp
+Done processing testing/black_box/special_cases.cpp
+Done processing testing/coverage/coverage_testing.cpp
+Done processing testing/integration/integration_testing.cpp
+Done processing testing/oop/integration/test.cpp
+Done processing testing/oop/unit/test.cpp
+Done processing testing/white_box/dataflow_testing.cpp
+Done processing testing/white_box/path_testing.cpp
+Done processing testing/white_box/slice_testing.cpp
+Total errors found: 43

@@ -1,0 +1,37 @@
+[1/3] Processing file /project/Simulator.cpp.
+17021 warnings generated.
+[2/3] Processing file /project/Integrator.cpp.
+34039 warnings generated.
+[3/3] Processing file /project/main.cpp.
+56952 warnings generated.
+/project/Simulator.cpp:163:49: warning: 2 adjacent parameters of 'calculateMotionStep' of similar type ('double') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  163 |                                                 double velocity, double force,
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/project/Simulator.cpp:163:56: note: the first parameter in the range is 'velocity'
+  163 |                                                 double velocity, double force,
+      |                                                        ^~~~~~~~
+/project/Simulator.cpp:163:73: note: the last parameter in the range is 'force'
+  163 |                                                 double velocity, double force,
+      |                                                                         ^~~~~
+/project/Simulator.cpp:165:49: warning: 2 adjacent parameters of 'calculateMotionStep' of similar type ('double') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  165 |                                                 double density,
+      |                                                 ^~~~~~~~~~~~~~~
+  166 |                                                 double dt) const {
+      |                                                 ~~~~~~~~~
+/project/Simulator.cpp:165:56: note: the first parameter in the range is 'density'
+  165 |                                                 double density,
+      |                                                        ^~~~~~~
+/project/Simulator.cpp:166:56: note: the last parameter in the range is 'dt'
+  166 |                                                 double dt) const {
+      |                                                        ^~
+/project/Simulator.cpp:201:37: warning: 2 adjacent parameters of 'integrateVelocity' of similar type ('double') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  201 |                                     double quadratic, double duration) {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/project/Simulator.cpp:201:44: note: the first parameter in the range is 'quadratic'
+  201 |                                     double quadratic, double duration) {
+      |                                            ^~~~~~~~~
+/project/Simulator.cpp:201:62: note: the last parameter in the range is 'duration'
+  201 |                                     double quadratic, double duration) {
+      |                                                              ^~~~~~~~
+Suppressed 56949 warnings (56949 in non-user code).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

@@ -1,3 +1,5 @@
+// Copyright 2026 Ananya
+
 /**
  * @file slice_testing.cpp
  * @brief Backward Slice Testing of cannonball landing.
@@ -42,10 +44,9 @@ constexpr double TOLERANCE = 1e-8;
  * where no simulation update is required.
  */
 TEST(SliceTesting, ST01_InitialTime) {
-    const auto result =
-        Simulator::simulateLanding(0.0, 0.0);
+  const auto result = Simulator::simulateLanding(0.0, 0.0);
 
-    EXPECT_DOUBLE_EQ(result.time, 0.0);
+  EXPECT_DOUBLE_EQ(result.time, 0.0);
 }
 
 /**
@@ -55,27 +56,22 @@ TEST(SliceTesting, ST01_InitialTime) {
  * the final partial time step.
  */
 TEST(SliceTesting, ST02_FreeFallTime) {
-    const auto result =
-        Simulator::simulateLanding(10.0, 0.0);
+  const auto result = Simulator::simulateLanding(10.0, 0.0);
 
-    const double expected =
-        std::sqrt(20.0 / G);
+  const double expected = std::sqrt(20.0 / G);
 
-    EXPECT_NEAR(
-        result.time, expected, TOLERANCE);
+  EXPECT_NEAR(result.time, expected, TOLERANCE);
 }
 
 /**
  * @brief ST03: Verifies upward launch landing time.
  */
 TEST(SliceTesting, ST03_UpwardLaunchTime) {
-    const auto result =
-        Simulator::simulateLanding(0.0, 10.0);
+  const auto result = Simulator::simulateLanding(0.0, 10.0);
 
-    const double expected = 20.0 / G;
+  const double expected = 20.0 / G;
 
-    EXPECT_NEAR(
-        result.time, expected, TOLERANCE);
+  EXPECT_NEAR(result.time, expected, TOLERANCE);
 }
 
 // ========================================
@@ -86,10 +82,9 @@ TEST(SliceTesting, ST03_UpwardLaunchTime) {
  * @brief ST04: Verifies initial velocity propagation.
  */
 TEST(SliceTesting, ST04_InitialVelocity) {
-    const auto result =
-        Simulator::simulateLanding(0.0, -5.0);
+  const auto result = Simulator::simulateLanding(0.0, -5.0);
 
-    EXPECT_DOUBLE_EQ(result.velocity, -5.0);
+  EXPECT_DOUBLE_EQ(result.velocity, -5.0);
 }
 
 /**
@@ -99,14 +94,11 @@ TEST(SliceTesting, ST04_InitialVelocity) {
  * as an independent test oracle.
  */
 TEST(SliceTesting, ST05_FreeFallVelocity) {
-    const auto result =
-        Simulator::simulateLanding(10.0, 0.0);
+  const auto result = Simulator::simulateLanding(10.0, 0.0);
 
-    const double expected =
-        -std::sqrt(2.0 * G * 10.0);
+  const double expected = -std::sqrt(2.0 * G * 10.0);
 
-    EXPECT_NEAR(
-        result.velocity, expected, TOLERANCE);
+  EXPECT_NEAR(result.velocity, expected, TOLERANCE);
 }
 
 /**
@@ -114,11 +106,9 @@ TEST(SliceTesting, ST05_FreeFallVelocity) {
  * an upward launch from ground level.
  */
 TEST(SliceTesting, ST06_UpwardLaunchVelocity) {
-    const auto result =
-        Simulator::simulateLanding(0.0, 10.0);
+  const auto result = Simulator::simulateLanding(0.0, 10.0);
 
-    EXPECT_NEAR(
-        result.velocity, -10.0, TOLERANCE);
+  EXPECT_NEAR(result.velocity, -10.0, TOLERANCE);
 }
 
 // ========================================
@@ -129,28 +119,25 @@ TEST(SliceTesting, ST06_UpwardLaunchVelocity) {
  * @brief ST07: Verifies zero simulation iterations.
  */
 TEST(SliceTesting, ST07_ZeroSteps) {
-    const auto result =
-        Simulator::simulateLanding(0.0, 0.0);
+  const auto result = Simulator::simulateLanding(0.0, 0.0);
 
-    EXPECT_EQ(result.steps, 0);
+  EXPECT_EQ(result.steps, 0);
 }
 
 /**
  * @brief ST08: Verifies a single landing iteration.
  */
 TEST(SliceTesting, ST08_SingleStep) {
-    const auto result =
-        Simulator::simulateLanding(0.0001, 0.0);
+  const auto result = Simulator::simulateLanding(0.0001, 0.0);
 
-    EXPECT_EQ(result.steps, 1);
+  EXPECT_EQ(result.steps, 1);
 }
 
 /**
  * @brief ST09: Verifies repeated step definitions.
  */
 TEST(SliceTesting, ST09_MultipleSteps) {
-    const auto result =
-        Simulator::simulateLanding(10.0, 0.0);
+  const auto result = Simulator::simulateLanding(10.0, 0.0);
 
-    EXPECT_EQ(result.steps, 143);
+  EXPECT_EQ(result.steps, 143);
 }

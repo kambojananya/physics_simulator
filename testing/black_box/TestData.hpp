@@ -1,3 +1,5 @@
+// Copyright 2026 Ananya
+
 /**
  * @file TestData.hpp
  * @brief Common utilities for black-box testing.
@@ -28,11 +30,11 @@
  * @brief Represents one black-box test case.
  */
 struct TestCase {
-    std::string id;
-    double mass;
-    double force;
-    double drag;
-    std::string expected;
+  std::string id;
+  double mass;
+  double force;
+  double drag;
+  std::string expected;
 };
 
 /**
@@ -42,47 +44,37 @@ struct TestCase {
  * @return Vector containing the loaded test cases.
  * @throws std::runtime_error If test data is invalid.
  */
-inline std::vector<TestCase> loadTestData(
-    const std::string& filename,
-    std::size_t expectedCount) {
+inline std::vector<TestCase> loadTestData(const std::string& filename,
+                                          std::size_t expectedCount) {
+  const std::string path = std::string(TEST_DATA_DIR) + "/" + filename;
 
-    const std::string path =
-        std::string(TEST_DATA_DIR) + "/" + filename;
+  std::ifstream file(path);
 
-    std::ifstream file(path);
+  if (!file) {
+    throw std::runtime_error("Cannot open test data: " + path);
+  }
 
-    if (!file) {
-        throw std::runtime_error(
-            "Cannot open test data: " + path);
+  std::vector<TestCase> cases;
+  std::string line;
+
+  while (std::getline(file, line)) {
+    std::istringstream record(line);
+    TestCase tc{};
+    std::string extra;
+
+    if (!(record >> tc.id >> tc.mass >> tc.force >> tc.drag >> tc.expected) ||
+        (record >> extra)) {
+      throw std::runtime_error("Invalid test record: " + line);
     }
 
-    std::vector<TestCase> cases;
-    std::string line;
+    cases.push_back(tc);
+  }
 
-    while (std::getline(file, line)) {
-        std::istringstream record(line);
-        TestCase tc{};
-        std::string extra;
+  if (cases.size() != expectedCount) {
+    throw std::runtime_error("Incorrect test case count: " + path);
+  }
 
-        if (!(record >> tc.id
-                     >> tc.mass
-                     >> tc.force
-                     >> tc.drag
-                     >> tc.expected) ||
-            (record >> extra)) {
-            throw std::runtime_error(
-                "Invalid test record: " + line);
-        }
-
-        cases.push_back(tc);
-    }
-
-    if (cases.size() != expectedCount) {
-        throw std::runtime_error(
-            "Incorrect test case count: " + path);
-    }
-
-    return cases;
+  return cases;
 }
 
 /**
@@ -90,27 +82,21 @@ inline std::vector<TestCase> loadTestData(
  * @param tc Test case containing inputs and expected output.
  */
 inline void executeTestCase(const TestCase& tc) {
-    SCOPED_TRACE(tc.id);
+  SCOPED_TRACE(tc.id);
 
-    if (tc.expected == "INVALID") {
-        EXPECT_THROW(
-            Simulator::calculateAcceleration(
-                tc.mass, tc.force, tc.drag),
-            std::invalid_argument);
-    } else {
-        std::size_t parsed = 0;
-        const double expected =
-            std::stod(tc.expected, &parsed);
+  if (tc.expected == "INVALID") {
+    EXPECT_THROW(Simulator::calculateAcceleration(tc.mass, tc.force, tc.drag),
+                 std::invalid_argument);
+  } else {
+    std::size_t parsed = 0;
+    const double expected = std::stod(tc.expected, &parsed);
 
-        ASSERT_EQ(parsed, tc.expected.size());
-        ASSERT_TRUE(std::isfinite(expected));
+    ASSERT_EQ(parsed, tc.expected.size());
+    ASSERT_TRUE(std::isfinite(expected));
 
-        EXPECT_NEAR(
-            Simulator::calculateAcceleration(
-                tc.mass, tc.force, tc.drag),
-            expected,
-            1e-9);
-    }
+    EXPECT_NEAR(Simulator::calculateAcceleration(tc.mass, tc.force, tc.drag),
+                expected, 1e-9);
+  }
 }
 
 /**
@@ -118,9 +104,8 @@ inline void executeTestCase(const TestCase& tc) {
  * @param info Google Test parameter information.
  * @return Test case identifier.
  */
-inline std::string testName(
-    const testing::TestParamInfo<TestCase>& info) {
-    return info.param.id;
+inline std::string testName(const testing::TestParamInfo<TestCase>& info) {
+  return info.param.id;
 }
 
 #endif  // TESTING_BLACK_BOX_TESTDATA_HPP_

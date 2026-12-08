@@ -1,3 +1,5 @@
+// Copyright 2026 Ananya
+
 /**
  * @file dataflow_testing.cpp
  * @brief Dataflow Testing of cannonball landing.
@@ -39,9 +41,7 @@ constexpr double DT = 0.01;
  * constant-acceleration displacement equation.
  */
 double expectedTime(double height, double velocity) {
-    return (velocity +
-            std::sqrt(velocity * velocity +
-                      2.0 * G * height)) / G;
+  return (velocity + std::sqrt(velocity * velocity + 2.0 * G * height)) / G;
 }
 
 /**
@@ -53,10 +53,8 @@ double expectedTime(double height, double velocity) {
  * @details Uses the kinematic energy relationship
  * independently of the simulation loop.
  */
-double expectedVelocity(double height,
-                        double velocity) {
-    return -std::sqrt(
-        velocity * velocity + 2.0 * G * height);
+double expectedVelocity(double height, double velocity) {
+  return -std::sqrt(velocity * velocity + 2.0 * G * height);
 }
 
 }  // namespace
@@ -66,9 +64,7 @@ double expectedVelocity(double height,
  * @details Entry -> N1 -> N2.
  */
 TEST(DataflowTesting, DF01_HeightPredicateUse) {
-    EXPECT_THROW(
-        Simulator::simulateLanding(-5.0, 0.0),
-        std::invalid_argument);
+  EXPECT_THROW(Simulator::simulateLanding(-5.0, 0.0), std::invalid_argument);
 }
 
 /**
@@ -76,9 +72,7 @@ TEST(DataflowTesting, DF01_HeightPredicateUse) {
  * @details Entry -> N3 -> N4.
  */
 TEST(DataflowTesting, DF02_VelocityPredicateUse) {
-    EXPECT_THROW(
-        Simulator::simulateLanding(10.0, -21.0),
-        std::invalid_argument);
+  EXPECT_THROW(Simulator::simulateLanding(10.0, -21.0), std::invalid_argument);
 }
 
 /**
@@ -86,13 +80,12 @@ TEST(DataflowTesting, DF02_VelocityPredicateUse) {
  * @details N5 -> N6 -> N7 -> N8.
  */
 TEST(DataflowTesting, DF03_InitialDefinitions) {
-    const auto result =
-        Simulator::simulateLanding(0.0, -2.0);
+  const auto result = Simulator::simulateLanding(0.0, -2.0);
 
-    EXPECT_DOUBLE_EQ(result.time, 0.0);
-    EXPECT_DOUBLE_EQ(result.velocity, -2.0);
-    EXPECT_DOUBLE_EQ(result.position, 0.0);
-    EXPECT_EQ(result.steps, 0);
+  EXPECT_DOUBLE_EQ(result.time, 0.0);
+  EXPECT_DOUBLE_EQ(result.velocity, -2.0);
+  EXPECT_DOUBLE_EQ(result.position, 0.0);
+  EXPECT_EQ(result.steps, 0);
 }
 
 /**
@@ -101,20 +94,17 @@ TEST(DataflowTesting, DF03_InitialDefinitions) {
  * of velocity during a short upward launch.
  */
 TEST(DataflowTesting, DF04_VelocityUses) {
-    const double height = 0.0;
-    const double velocity = 0.01;
+  const double height = 0.0;
+  const double velocity = 0.01;
 
-    const auto result =
-        Simulator::simulateLanding(height, velocity);
+  const auto result = Simulator::simulateLanding(height, velocity);
 
-    EXPECT_NEAR(result.time,
-                expectedTime(height, velocity), 1e-9);
+  EXPECT_NEAR(result.time, expectedTime(height, velocity), 1e-9);
 
-    EXPECT_NEAR(result.velocity,
-                expectedVelocity(height, velocity), 1e-9);
+  EXPECT_NEAR(result.velocity, expectedVelocity(height, velocity), 1e-9);
 
-    EXPECT_DOUBLE_EQ(result.position, 0.0);
-    EXPECT_EQ(result.steps, 1);
+  EXPECT_DOUBLE_EQ(result.position, 0.0);
+  EXPECT_EQ(result.steps, 1);
 }
 
 /**
@@ -122,20 +112,17 @@ TEST(DataflowTesting, DF04_VelocityUses) {
  * @details N5 -> N10 -> N11 -> N12 -> N13.
  */
 TEST(DataflowTesting, DF05_FirstStepLanding) {
-    const double height = 0.0001;
-    const double velocity = 0.0;
+  const double height = 0.0001;
+  const double velocity = 0.0;
 
-    const auto result =
-        Simulator::simulateLanding(height, velocity);
+  const auto result = Simulator::simulateLanding(height, velocity);
 
-    EXPECT_NEAR(result.time,
-                expectedTime(height, velocity), 1e-9);
+  EXPECT_NEAR(result.time, expectedTime(height, velocity), 1e-9);
 
-    EXPECT_NEAR(result.velocity,
-                expectedVelocity(height, velocity), 1e-9);
+  EXPECT_NEAR(result.velocity, expectedVelocity(height, velocity), 1e-9);
 
-    EXPECT_DOUBLE_EQ(result.position, 0.0);
-    EXPECT_EQ(result.steps, 1);
+  EXPECT_DOUBLE_EQ(result.position, 0.0);
+  EXPECT_EQ(result.steps, 1);
 }
 
 /**
@@ -144,22 +131,19 @@ TEST(DataflowTesting, DF05_FirstStepLanding) {
  * landing update after one full simulation step.
  */
 TEST(DataflowTesting, DF06_LoopRedefinition) {
-    const double height = 0.001;
-    const double velocity = 0.0;
+  const double height = 0.001;
+  const double velocity = 0.0;
 
-    const auto result =
-        Simulator::simulateLanding(height, velocity);
+  const auto result = Simulator::simulateLanding(height, velocity);
 
-    EXPECT_NEAR(result.time,
-                expectedTime(height, velocity), 1e-9);
+  EXPECT_NEAR(result.time, expectedTime(height, velocity), 1e-9);
 
-    EXPECT_NEAR(result.velocity,
-                expectedVelocity(height, velocity), 1e-9);
+  EXPECT_NEAR(result.velocity, expectedVelocity(height, velocity), 1e-9);
 
-    EXPECT_DOUBLE_EQ(result.position, 0.0);
-    EXPECT_EQ(result.steps, 2);
-    EXPECT_GT(result.time, DT);
-    EXPECT_LT(result.time, 2.0 * DT);
+  EXPECT_DOUBLE_EQ(result.position, 0.0);
+  EXPECT_EQ(result.steps, 2);
+  EXPECT_GT(result.time, DT);
+  EXPECT_LT(result.time, 2.0 * DT);
 }
 
 /**
@@ -168,26 +152,22 @@ TEST(DataflowTesting, DF06_LoopRedefinition) {
  * position, velocity, time and steps.
  */
 TEST(DataflowTesting, DF07_RepeatedDefinitions) {
-    const double height = 10.0;
-    const double velocity = 5.0;
+  const double height = 10.0;
+  const double velocity = 5.0;
 
-    const auto result =
-        Simulator::simulateLanding(height, velocity);
+  const auto result = Simulator::simulateLanding(height, velocity);
 
-    const double time =
-        expectedTime(height, velocity);
+  const double time = expectedTime(height, velocity);
 
-    EXPECT_NEAR(result.time, time, 1e-8);
+  EXPECT_NEAR(result.time, time, 1e-8);
 
-    EXPECT_NEAR(result.velocity,
-                expectedVelocity(height, velocity), 1e-8);
+  EXPECT_NEAR(result.velocity, expectedVelocity(height, velocity), 1e-8);
 
-    EXPECT_DOUBLE_EQ(result.position, 0.0);
+  EXPECT_DOUBLE_EQ(result.position, 0.0);
 
-    EXPECT_EQ(result.steps,
-              static_cast<int>(std::ceil(time / DT)));
+  EXPECT_EQ(result.steps, static_cast<int>(std::ceil(time / DT)));
 
-    EXPECT_GT(result.steps, 2);
+  EXPECT_GT(result.steps, 2);
 }
 
 /**
@@ -196,22 +176,18 @@ TEST(DataflowTesting, DF07_RepeatedDefinitions) {
  * position and steps during downward motion.
  */
 TEST(DataflowTesting, DF08_FinalDefinitions) {
-    const double height = 20.0;
-    const double velocity = -10.0;
+  const double height = 20.0;
+  const double velocity = -10.0;
 
-    const auto result =
-        Simulator::simulateLanding(height, velocity);
+  const auto result = Simulator::simulateLanding(height, velocity);
 
-    const double time =
-        expectedTime(height, velocity);
+  const double time = expectedTime(height, velocity);
 
-    EXPECT_NEAR(result.time, time, 1e-8);
+  EXPECT_NEAR(result.time, time, 1e-8);
 
-    EXPECT_NEAR(result.velocity,
-                expectedVelocity(height, velocity), 1e-8);
+  EXPECT_NEAR(result.velocity, expectedVelocity(height, velocity), 1e-8);
 
-    EXPECT_DOUBLE_EQ(result.position, 0.0);
+  EXPECT_DOUBLE_EQ(result.position, 0.0);
 
-    EXPECT_EQ(result.steps,
-              static_cast<int>(std::ceil(time / DT)));
+  EXPECT_EQ(result.steps, static_cast<int>(std::ceil(time / DT)));
 }

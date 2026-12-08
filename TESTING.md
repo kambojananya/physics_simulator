@@ -191,3 +191,23 @@ lines were exercised successfully.
 - [Coverage Summary](testing/coverage/coverage_summary.txt)
 - [Adjusted Metrics](testing/coverage/adjusted_coverage_metrics.txt)
 - [LCOV Report](testing/coverage/lcov_report/index.html)
+
+## Linting and Static Analysis
+
+Automated source-code quality verification
+is performed using CPPLINT, clang-format
+and clang-tidy.
+
+Regression testing is performed following
+source-code formatting and quality improvements.
+
+The project-specific configuration exceptions
+and static analysis limitations are documented.
+
+### Evidence
+
+- [Linting documentation](testing/lint/lint_testing.md)
+- [CPPLINT results](testing/lint/cpplint_final.txt)
+- [Clang-format results](testing/lint/clang_format_results.txt)
+- [Clang-tidy results](testing/lint/clang_tidy_final.txt)
+- [Regression results](testing/lint/regression_results.txt)

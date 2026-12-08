@@ -1,3 +1,5 @@
+// Copyright 2026 Ananya
+
 /**
  * @file equivalence_class.cpp
  * @brief Strong Robust Equivalence Class Testing.
@@ -23,8 +25,7 @@
  * @brief Parameterized fixture for equivalence
  * class testing.
  */
-class StrongRobustECT
-    : public testing::TestWithParam<TestCase> {};
+class StrongRobustECT : public testing::TestWithParam<TestCase> {};
 
 /**
  * @brief Verifies acceleration for representative
@@ -34,18 +35,13 @@ class StrongRobustECT
  * expected numerical acceleration. Invalid
  * combinations must throw std::invalid_argument.
  */
-TEST_P(StrongRobustECT, Acceleration) {
-    executeTestCase(GetParam());
-}
+TEST_P(StrongRobustECT, Acceleration) { executeTestCase(GetParam()); }
 
 /**
  * @brief Registers all 27 Strong Robust ECT cases
  * from the external test data file.
  */
-INSTANTIATE_TEST_SUITE_P(
-    Equivalence,
-    StrongRobustECT,
-    testing::ValuesIn(
-        loadTestData("strong_robust.txt", 27)),
-    testName
-);
+INSTANTIATE_TEST_SUITE_P(Equivalence, StrongRobustECT,
+                         testing::ValuesIn(loadTestData("strong_robust.txt",
+                                                        27)),
+                         testName);

@@ -1,0 +1,8 @@
+[1/3] Processing file /project/Simulator.cpp.
+17018 warnings generated.
+[2/3] Processing file /project/Integrator.cpp.
+34036 warnings generated.
+[3/3] Processing file /project/main.cpp.
+56949 warnings generated.
+Suppressed 56952 warnings (56949 in non-user code, 3 NOLINT).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

@@ -1,0 +1,6 @@
+---
+Checks: '-*,clang-analyzer-*,bugprone-*,performance-*,portability-*'
+WarningsAsErrors: ''
+HeaderFilterRegex: '(^|/)(Simulator|Integrator)\.hpp$'
+FormatStyle: file
+...
