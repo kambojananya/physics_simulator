@@ -1,73 +1,188 @@
 /**
  * @file main.cpp
- * @brief Entry point for the physics simulator.
+ * @brief Command-line interface for the physics simulator.
  * @author Ananya
  * @date 2026-12-07
  *
- * @details Demonstrates cannonball property calculations,
- * aerodynamic drag and vertical acceleration.
+ * @details Provides user access to acceleration,
+ * aerodynamic drag, landing simulation and integrated
+ * motion calculations.
  */
 
-#include <exception>
+#include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
+#include <string>
 
 #include "Simulator.hpp"
 
+namespace {
+
 /**
- * @brief Executes the physics simulator demonstration.
- * @return Zero on success or one on failure.
+ * @brief Converts a command-line argument to a double.
+ * @param argument Numerical argument.
+ * @return Parsed finite numerical value.
+ * @throws std::invalid_argument If the argument is invalid.
  */
-int main() {
+double parseNumber(const char* argument) {
+    const std::string text(argument);
+    std::size_t parsed = 0;
+
+    double value;
+
     try {
-        Simulator simulator(10.0, 0.10);
+        value = std::stod(text, &parsed);
+    } catch (const std::exception&) {
+        throw std::invalid_argument("Invalid numeric input");
+    }
 
-        const double velocity = 20.0;
-        const double force = 100.0;
-        const double coefficient = 0.47;
-        const double density = 1.225;
+    if (parsed != text.size() || !std::isfinite(value)) {
+        throw std::invalid_argument("Invalid numeric input");
+    }
 
-        const double drag = simulator.calculateDrag(
-            coefficient, density, velocity);
+    return value;
+}
 
-        const double acceleration =
-            Simulator::calculateAcceleration(
-                simulator.getCannonball().getMass(),
-                force,
-                drag);
+/**
+ * @brief Checks the number of command-line arguments.
+ */
+void requireArguments(int actual, int expected) {
+    if (actual != expected) {
+        throw std::invalid_argument(
+            "Incorrect number of arguments");
+    }
+}
 
-        std::cout << std::fixed << std::setprecision(4);
+/**
+ * @brief Displays available simulator commands.
+ */
 
-        std::cout << "===== PHYSICS SIMULATOR =====\n";
+/**
+ * @brief Normalizes values that round to zero.
+ * @param value Numerical output value.
+ * @return Positive zero for negligible values.
+ *
+ * @details Prevents negative zero in output
+ * formatted to six decimal places.
+ */
+double normalizeOutput(double value) {
+    return std::abs(value) < 0.0000005
+        ? 0.0 : value;
+}
 
-        std::cout << "Mass: "
-                  << simulator.getCannonball().getMass()
-                  << " kg\n";
+void printHelp() {
+    std::cout
+        << "Physics Simulator\n"
+        << "Commands:\n"
+        << "acceleration mass force drag\n"
+        << "drag mass radius coefficient density velocity\n"
+        << "landing height velocity\n"
+        << "motion mass radius position velocity "
+        << "force coefficient density dt\n"
+        << "help\n";
+}
 
-        std::cout << "Radius: "
-                  << simulator.getCannonball().getRadius()
-                  << " m\n";
+}  // namespace
 
-        std::cout << "Area: "
-                  << simulator.getCannonball().getArea()
-                  << " m^2\n";
+/**
+ * @brief Application entry point.
+ * @param argc Number of command-line arguments.
+ * @param argv Command-line arguments.
+ * @return Zero on success, one on failure.
+ */
+int main(int argc, char* argv[]) {
+    std::cout << std::fixed << std::setprecision(6);
 
-        std::cout << "Velocity: "
-                  << velocity << " m/s\n";
+    try {
+        if (argc == 1) {
+            printHelp();
+            return 0;
+        }
 
-        std::cout << "External force: "
-                  << force << " N\n";
+        const std::string command(argv[1]);
 
-        std::cout << "Drag force: "
-                  << drag << " N\n";
+        if (command == "help") {
+            requireArguments(argc, 2);
+            printHelp();
 
-        std::cout << "Acceleration: "
-                  << acceleration << " m/s^2\n";
+        } else if (command == "acceleration") {
+            requireArguments(argc, 5);
+
+            const double result =
+                Simulator::calculateAcceleration(
+                    parseNumber(argv[2]),
+                    parseNumber(argv[3]),
+                    parseNumber(argv[4]));
+
+            std::cout << "Acceleration: "
+                      << normalizeOutput(result) << '\n';
+
+        } else if (command == "drag") {
+            requireArguments(argc, 7);
+
+            Simulator simulator(
+                parseNumber(argv[2]),
+                parseNumber(argv[3]));
+
+            const double result =
+                simulator.calculateDrag(
+                    parseNumber(argv[4]),
+                    parseNumber(argv[5]),
+                    parseNumber(argv[6]));
+
+            std::cout << "Drag: "
+                      << (result == 0.0 ? 0.0 : result)
+                      << '\n';
+
+        } else if (command == "landing") {
+            requireArguments(argc, 4);
+
+            const auto result =
+                Simulator::simulateLanding(
+                    parseNumber(argv[2]),
+                    parseNumber(argv[3]));
+
+            std::cout
+                << "Time: " << normalizeOutput(result.time) << '\n'
+                << "Velocity: " << normalizeOutput(result.velocity) << '\n'
+                << "Position: " << normalizeOutput(result.position) << '\n'
+                << "Steps: " << result.steps << '\n';
+
+        } else if (command == "motion") {
+            requireArguments(argc, 10);
+
+            Simulator simulator(
+                parseNumber(argv[2]),
+                parseNumber(argv[3]));
+
+            const auto result =
+                simulator.calculateMotionStep(
+                    parseNumber(argv[4]),
+                    parseNumber(argv[5]),
+                    parseNumber(argv[6]),
+                    parseNumber(argv[7]),
+                    parseNumber(argv[8]),
+                    parseNumber(argv[9]));
+
+            std::cout
+                << "Position: " << normalizeOutput(result.position) << '\n'
+                << "Velocity: " << normalizeOutput(result.velocity) << '\n'
+                << "Acceleration: "
+                << normalizeOutput(result.acceleration) << '\n'
+                << "Drag: "
+                << normalizeOutput(result.drag)
+                << '\n';
+
+        } else {
+            throw std::invalid_argument("Unknown command");
+        }
 
         return 0;
 
     } catch (const std::exception& error) {
-        std::cerr << "Error: " << error.what() << '\n';
+        std::cerr << "Error: "
+                  << error.what() << '\n';
         return 1;
     }
 }

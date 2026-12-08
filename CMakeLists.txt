@@ -66,3 +66,6 @@ add_subdirectory(testing/white_box)
 
 # Integration testing suites.
 add_subdirectory(testing/integration)
+
+# System testing suites.
+add_subdirectory(testing/system)

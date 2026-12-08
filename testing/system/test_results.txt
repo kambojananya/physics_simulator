@@ -1,0 +1,251 @@
+Internal ctest changing into directory: /project/build
+UpdateCTestConfiguration  from :/project/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/project/build/DartConfiguration.tcl
+Test project /project/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 109
+      Start 109: SystemTesting.ST01
+
+109: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST01.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Acceleration: -9.810000" "-P" "/project/testing/system/system_test.cmake"
+109: Working Directory: /project/build/testing/system
+109: Test timeout computed to be: 10
+109: -- Input: acceleration 10 0 0
+109: -- Exit code: 0
+109: -- Output:
+109: Acceleration: -9.810000
+109: -- System test PASSED
+ 1/16 Test #109: SystemTesting.ST01 ...............   Passed    0.02 sec
+test 110
+      Start 110: SystemTesting.ST02
+
+110: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST02.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Acceleration: 0.190000" "-P" "/project/testing/system/system_test.cmake"
+110: Working Directory: /project/build/testing/system
+110: Test timeout computed to be: 10
+110: -- Input: acceleration 10 100 0
+110: -- Exit code: 0
+110: -- Output:
+110: Acceleration: 0.190000
+110: -- System test PASSED
+ 2/16 Test #110: SystemTesting.ST02 ...............   Passed    0.01 sec
+test 111
+      Start 111: SystemTesting.ST03
+
+111: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST03.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Drag: -1.570796" "-P" "/project/testing/system/system_test.cmake"
+111: Working Directory: /project/build/testing/system
+111: Test timeout computed to be: 10
+111: -- Input: drag 10 0.1 1 1 10
+111: -- Exit code: 0
+111: -- Output:
+111: Drag: -1.570796
+111: -- System test PASSED
+ 3/16 Test #111: SystemTesting.ST03 ...............   Passed    0.01 sec
+test 112
+      Start 112: SystemTesting.ST04
+
+112: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST04.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Drag: 1.570796" "-P" "/project/testing/system/system_test.cmake"
+112: Working Directory: /project/build/testing/system
+112: Test timeout computed to be: 10
+112: -- Input: drag 10 0.1 1 1 -10
+112: -- Exit code: 0
+112: -- Output:
+112: Drag: 1.570796
+112: -- System test PASSED
+ 4/16 Test #112: SystemTesting.ST04 ...............   Passed    0.01 sec
+test 113
+      Start 113: SystemTesting.ST05
+
+113: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST05.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Time: 0.000000
+Velocity: 0.000000
+Position: 0.000000
+Steps: 0" "-P" "/project/testing/system/system_test.cmake"
+113: Working Directory: /project/build/testing/system
+113: Test timeout computed to be: 10
+113: -- Input: landing 0 0
+113: -- Exit code: 0
+113: -- Output:
+113: Time: 0.000000
+113: Velocity: 0.000000
+113: Position: 0.000000
+113: Steps: 0
+113: -- System test PASSED
+ 5/16 Test #113: SystemTesting.ST05 ...............   Passed    0.01 sec
+test 114
+      Start 114: SystemTesting.ST06
+
+114: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST06.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Time: 1.427843
+Velocity: -14.007141
+Position: 0.000000
+Steps: 143" "-P" "/project/testing/system/system_test.cmake"
+114: Working Directory: /project/build/testing/system
+114: Test timeout computed to be: 10
+114: -- Input: landing 10 0
+114: -- Exit code: 0
+114: -- Output:
+114: Time: 1.427843
+114: Velocity: -14.007141
+114: Position: 0.000000
+114: Steps: 143
+114: -- System test PASSED
+ 6/16 Test #114: SystemTesting.ST06 ...............   Passed    0.01 sec
+test 115
+      Start 115: SystemTesting.ST07
+
+115: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST07.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Time: 2.038736
+Velocity: -10.000000
+Position: 0.000000
+Steps: 204" "-P" "/project/testing/system/system_test.cmake"
+115: Working Directory: /project/build/testing/system
+115: Test timeout computed to be: 10
+115: -- Input: landing 0 10
+115: -- Exit code: 0
+115: -- Output:
+115: Time: 2.038736
+115: Velocity: -10.000000
+115: Position: 0.000000
+115: Steps: 204
+115: -- System test PASSED
+ 7/16 Test #115: SystemTesting.ST07 ...............   Passed    0.01 sec
+test 116
+      Start 116: SystemTesting.ST08
+
+116: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST08.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Position: 9.950950
+Velocity: -0.981000
+Acceleration: -9.810000
+Drag: 0.000000" "-P" "/project/testing/system/system_test.cmake"
+116: Working Directory: /project/build/testing/system
+116: Test timeout computed to be: 10
+116: -- Input: motion 10 0.1 10 0 0 0 1.225 0.1
+116: -- Exit code: 0
+116: -- Output:
+116: Position: 9.950950
+116: Velocity: -0.981000
+116: Acceleration: -9.810000
+116: Drag: 0.000000
+116: -- System test PASSED
+ 8/16 Test #116: SystemTesting.ST08 ...............   Passed    0.01 sec
+test 117
+      Start 117: SystemTesting.ST09
+
+117: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST09.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Position: 10.000000
+Velocity: 0.000000
+Acceleration: 0.000000
+Drag: 0.000000" "-P" "/project/testing/system/system_test.cmake"
+117: Working Directory: /project/build/testing/system
+117: Test timeout computed to be: 10
+117: -- Input: motion 10 0.1 10 0 98.1 0 1.225 0.1
+117: -- Exit code: 0
+117: -- Output:
+117: Position: 10.000000
+117: Velocity: 0.000000
+117: Acceleration: 0.000000
+117: Drag: 0.000000
+117: -- System test PASSED
+ 9/16 Test #117: SystemTesting.ST09 ...............   Passed    0.01 sec
+test 118
+      Start 118: SystemTesting.ST10
+
+118: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST10.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Invalid external force" "-P" "/project/testing/system/system_test.cmake"
+118: Working Directory: /project/build/testing/system
+118: Test timeout computed to be: 10
+118: -- Input: acceleration 10 -1 0
+118: -- Exit code: 1
+118: -- Output:
+118: Error: Invalid external force
+118: -- System test PASSED
+10/16 Test #118: SystemTesting.ST10 ...............   Passed    0.01 sec
+test 119
+      Start 119: SystemTesting.ST11
+
+119: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST11.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Invalid height" "-P" "/project/testing/system/system_test.cmake"
+119: Working Directory: /project/build/testing/system
+119: Test timeout computed to be: 10
+119: -- Input: landing -5 0
+119: -- Exit code: 1
+119: -- Output:
+119: Error: Invalid height
+119: -- System test PASSED
+11/16 Test #119: SystemTesting.ST11 ...............   Passed    0.01 sec
+test 120
+      Start 120: SystemTesting.ST12
+
+120: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST12.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Invalid numeric input" "-P" "/project/testing/system/system_test.cmake"
+120: Working Directory: /project/build/testing/system
+120: Test timeout computed to be: 10
+120: -- Input: acceleration abc 100 0
+120: -- Exit code: 1
+120: -- Output:
+120: Error: Invalid numeric input
+120: -- System test PASSED
+12/16 Test #120: SystemTesting.ST12 ...............   Passed    0.02 sec
+test 121
+      Start 121: SystemTesting.ST13
+
+121: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST13.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Incorrect number of arguments" "-P" "/project/testing/system/system_test.cmake"
+121: Working Directory: /project/build/testing/system
+121: Test timeout computed to be: 10
+121: -- Input: acceleration 10 100
+121: -- Exit code: 1
+121: -- Output:
+121: Error: Incorrect number of arguments
+121: -- System test PASSED
+13/16 Test #121: SystemTesting.ST13 ...............   Passed    0.01 sec
+test 122
+      Start 122: SystemTesting.ST14
+
+122: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST14.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Unknown command" "-P" "/project/testing/system/system_test.cmake"
+122: Working Directory: /project/build/testing/system
+122: Test timeout computed to be: 10
+122: -- Input: unknown
+122: -- Exit code: 1
+122: -- Output:
+122: Error: Unknown command
+122: -- System test PASSED
+14/16 Test #122: SystemTesting.ST14 ...............   Passed    0.01 sec
+test 123
+      Start 123: SystemTesting.ST15
+
+123: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST15.txt" "-DEXPECTED_EXIT=1" "-DEXPECTED_OUTPUT=Error: Invalid drag force" "-P" "/project/testing/system/system_test.cmake"
+123: Working Directory: /project/build/testing/system
+123: Test timeout computed to be: 10
+123: -- Input: motion 10 0.5 10 100 0 1 1.225 0.1
+123: -- Exit code: 1
+123: -- Output:
+123: Error: Invalid drag force
+123: -- System test PASSED
+15/16 Test #123: SystemTesting.ST15 ...............   Passed    0.01 sec
+test 124
+      Start 124: SystemTesting.ST16
+
+124: Test command: /usr/bin/cmake "-DSIMULATOR=/project/build/simulator" "-DINPUT_FILE=/project/testing/system/inputs/ST16.txt" "-DEXPECTED_EXIT=0" "-DEXPECTED_OUTPUT=Physics Simulator
+Commands:
+acceleration mass force drag
+drag mass radius coefficient density velocity
+landing height velocity
+motion mass radius position velocity force coefficient density dt
+help" "-P" "/project/testing/system/system_test.cmake"
+124: Working Directory: /project/build/testing/system
+124: Test timeout computed to be: 10
+124: -- Input: help
+124: -- Exit code: 0
+124: -- Output:
+124: Physics Simulator
+124: Commands:
+124: acceleration mass force drag
+124: drag mass radius coefficient density velocity
+124: landing height velocity
+124: motion mass radius position velocity force coefficient density dt
+124: help
+124: -- System test PASSED
+16/16 Test #124: SystemTesting.ST16 ...............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Label Time Summary:
+system    =   0.22 sec*proc (16 tests)
+
+Total Test time (real) =   0.24 sec
