@@ -17,7 +17,13 @@ default:
   before_script:
     - export DEBIAN_FRONTEND=noninteractive
     - echo "===== UPDATING UBUNTU REPOSITORIES ====="
-    - apt-get -o Acquire::Retries=3 update
+    - echo "===== RUNNER STORAGE ====="
+    - df -h
+    - df -i
+    - date -u
+    - apt-get clean
+    - rm -rf /var/lib/apt/lists/*
+    - apt-get -o Acquire::Retries=3 -o Acquire::http::No-Cache=true -o Debug::Acquire::gpgv=true update
     - echo "===== INSTALLING PROJECT DEPENDENCIES ====="
     - cat testing/dependency/dependencies.txt
     - xargs -r apt-get -o Acquire::Retries=3 install -y --no-install-recommends < testing/dependency/dependencies.txt
