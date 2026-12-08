@@ -9,7 +9,7 @@ OUTPUT_DIRECTORY = docs/generated
 
 OUTPUT_LANGUAGE = English
 
-INPUT = Simulator.hpp Simulator.cpp Integrator.hpp Integrator.cpp main.cpp test.cpp testing README.md TESTING.md docs/use_cases.md docs/traceability_matrix.md docs/documentation.md
+INPUT = Simulator.hpp Simulator.cpp Integrator.hpp Integrator.cpp main.cpp test.cpp testing README.md TESTING.md docs/use_cases.md docs/traceability_matrix.md docs/documentation.md packaging/packaging.md testing/ci_cd/ci_cd.md
 
 FILE_PATTERNS = *.cpp *.hpp *.h *.md
 
@@ -80,3 +80,5 @@ FULL_PATH_NAMES = YES
 STRIP_FROM_PATH = .
 
 IMAGE_PATH = docs/images
+
+MARKDOWN_SUPPORT = YES

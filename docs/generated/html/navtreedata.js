@@ -41,6 +41,9 @@ var NAVTREE =
       [ "Testing Architecture", "index.html#autotoc_md161", null ]
     ] ],
     [ "Generated Documentation", "index.html#autotoc_md162", null ],
+    [ "Functional Use Cases", "index.html#autotoc_md163", null ],
+    [ "Software Packaging and Installation", "index.html#autotoc_md164", null ],
+    [ "GitLab CI/CD", "index.html#autotoc_md165", null ],
     [ "Robust Boundary Value Testing", "md_testing_2black__box_2boundary__value.html", [
       [ "Function Under Test", "md_testing_2black__box_2boundary__value.html#autotoc_md1", null ],
       [ "Objective", "md_testing_2black__box_2boundary__value.html#autotoc_md2", null ],
@@ -210,38 +213,128 @@ var NAVTREE =
       [ "Implementation and Results", "md_testing_2white__box_2slice__testing.html#autotoc_md147", null ]
     ] ],
     [ "Black-Box Testing", "md_TESTING.html", [
-      [ "White-Box Testing", "md_TESTING.html#autotoc_md172", [
-        [ "Function Under Test", "md_TESTING.html#autotoc_md164", null ],
-        [ "Requirements", "md_TESTING.html#autotoc_md165", null ],
-        [ "Selected Testing Techniques", "md_TESTING.html#autotoc_md166", null ],
-        [ "Justification", "md_TESTING.html#autotoc_md167", null ],
-        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md168", null ],
-        [ "Test Environment", "md_TESTING.html#autotoc_md169", null ],
-        [ "Test Execution", "md_TESTING.html#autotoc_md170", null ],
-        [ "Execution Results", "md_TESTING.html#autotoc_md171", null ],
-        [ "Function Under Test", "md_TESTING.html#autotoc_md173", null ],
-        [ "Testing Techniques", "md_TESTING.html#autotoc_md174", null ],
-        [ "Path Testing", "md_TESTING.html#autotoc_md175", null ],
-        [ "Dataflow Testing", "md_TESTING.html#autotoc_md176", null ],
-        [ "Slice Testing", "md_TESTING.html#autotoc_md177", null ],
-        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md178", null ],
-        [ "Test Execution", "md_TESTING.html#autotoc_md179", null ],
-        [ "Test Results", "md_TESTING.html#autotoc_md180", null ]
+      [ "White-Box Testing", "md_TESTING.html#autotoc_md175", [
+        [ "Function Under Test", "md_TESTING.html#autotoc_md167", null ],
+        [ "Requirements", "md_TESTING.html#autotoc_md168", null ],
+        [ "Selected Testing Techniques", "md_TESTING.html#autotoc_md169", null ],
+        [ "Justification", "md_TESTING.html#autotoc_md170", null ],
+        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md171", null ],
+        [ "Test Environment", "md_TESTING.html#autotoc_md172", null ],
+        [ "Test Execution", "md_TESTING.html#autotoc_md173", null ],
+        [ "Execution Results", "md_TESTING.html#autotoc_md174", null ],
+        [ "Function Under Test", "md_TESTING.html#autotoc_md176", null ],
+        [ "Testing Techniques", "md_TESTING.html#autotoc_md177", null ],
+        [ "Path Testing", "md_TESTING.html#autotoc_md178", null ],
+        [ "Dataflow Testing", "md_TESTING.html#autotoc_md179", null ],
+        [ "Slice Testing", "md_TESTING.html#autotoc_md180", null ],
+        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md181", null ],
+        [ "Test Execution", "md_TESTING.html#autotoc_md182", null ],
+        [ "Test Results", "md_TESTING.html#autotoc_md183", null ]
       ] ],
-      [ "Code Coverage", "md_TESTING.html#autotoc_md181", [
-        [ "Coverage Metrics", "md_TESTING.html#autotoc_md182", null ],
-        [ "Documentation", "md_TESTING.html#autotoc_md183", null ],
-        [ "Results", "md_TESTING.html#autotoc_md184", null ]
+      [ "Code Coverage", "md_TESTING.html#autotoc_md184", [
+        [ "Coverage Metrics", "md_TESTING.html#autotoc_md185", null ],
+        [ "Documentation", "md_TESTING.html#autotoc_md186", null ],
+        [ "Results", "md_TESTING.html#autotoc_md187", null ]
       ] ],
-      [ "Final Coverage Improvement Results", "md_TESTING.html#autotoc_md185", [
-        [ "Coverage Evidence", "md_TESTING.html#autotoc_md186", null ]
+      [ "Final Coverage Improvement Results", "md_TESTING.html#autotoc_md188", [
+        [ "Coverage Evidence", "md_TESTING.html#autotoc_md189", null ]
       ] ],
-      [ "Linting and Static Analysis", "md_TESTING.html#autotoc_md187", [
-        [ "Evidence", "md_TESTING.html#autotoc_md188", null ]
+      [ "Linting and Static Analysis", "md_TESTING.html#autotoc_md190", [
+        [ "Evidence", "md_TESTING.html#autotoc_md191", null ]
       ] ],
-      [ "Dependency Verification", "md_TESTING.html#autotoc_md189", [
-        [ "Evidence", "md_TESTING.html#autotoc_md190", null ]
-      ] ]
+      [ "Dependency Verification", "md_TESTING.html#autotoc_md192", [
+        [ "Evidence", "md_TESTING.html#autotoc_md193", null ]
+      ] ],
+      [ "Automated Documentation", "md_TESTING.html#autotoc_md194", [
+        [ "Documentation Resources", "md_TESTING.html#autotoc_md195", null ]
+      ] ],
+      [ "Use Case-Based Testing and Traceability", "md_TESTING.html#autotoc_md196", null ],
+      [ "Software Package Verification", "md_TESTING.html#autotoc_md197", [
+        [ "Evidence", "md_TESTING.html#autotoc_md198", null ]
+      ] ],
+      [ "Continuous Integration and Continuous Delivery", "md_TESTING.html#autotoc_md199", null ]
+    ] ],
+    [ "Extended Use Case Specifications", "md_docs_2use__cases.html", [
+      [ "1. Introduction", "md_docs_2use__cases.html#autotoc_md201", null ],
+      [ "2. System Actor", "md_docs_2use__cases.html#autotoc_md202", null ],
+      [ "3. Use Case Diagram", "md_docs_2use__cases.html#autotoc_md203", null ],
+      [ "4. Primary Use Cases", "md_docs_2use__cases.html#autotoc_md204", [
+        [ "UC01 - Calculate Acceleration", "md_docs_2use__cases.html#autotoc_md205", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md206", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md207", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md208", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md209", null ]
+        ] ],
+        [ "UC02 - Calculate Aerodynamic Drag", "md_docs_2use__cases.html#autotoc_md211", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md212", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md213", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md214", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md215", null ]
+        ] ],
+        [ "UC03 - Simulate Cannonball Landing", "md_docs_2use__cases.html#autotoc_md217", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md218", null ],
+          [ "Alternative Flow A - Invalid Input", "md_docs_2use__cases.html#autotoc_md219", null ],
+          [ "Alternative Flow B - Immediate Landing", "md_docs_2use__cases.html#autotoc_md220", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md221", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md222", null ]
+        ] ],
+        [ "UC04 - Calculate Motion Step", "md_docs_2use__cases.html#autotoc_md224", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md225", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md226", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md227", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md228", null ]
+        ] ],
+        [ "UC05 - Display Application Help", "md_docs_2use__cases.html#autotoc_md230", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md231", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md232", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md233", null ]
+        ] ],
+        [ "UC06 - Perform Numerical Integration", "md_docs_2use__cases.html#autotoc_md235", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md236", null ],
+          [ "Alternative Flow A - Midpoint", "md_docs_2use__cases.html#autotoc_md237", null ],
+          [ "Alternative Flow B - Trapezoid", "md_docs_2use__cases.html#autotoc_md238", null ],
+          [ "Alternative Flow C - Simpson", "md_docs_2use__cases.html#autotoc_md239", null ],
+          [ "Exception Flow", "md_docs_2use__cases.html#autotoc_md240", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md241", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md242", null ]
+        ] ]
+      ] ],
+      [ "5. Conditional Extensions", "md_docs_2use__cases.html#autotoc_md243", [
+        [ "EUC01 - Handle Invalid Input", "md_docs_2use__cases.html#autotoc_md244", null ],
+        [ "EUC02 - Handle Immediate Landing", "md_docs_2use__cases.html#autotoc_md245", null ],
+        [ "EUC03 - Handle Unsupported Integration Method", "md_docs_2use__cases.html#autotoc_md246", null ],
+        [ "EUC04 - Handle Numerical Overflow", "md_docs_2use__cases.html#autotoc_md247", null ]
+      ] ],
+      [ "6. Implementation Limitations", "md_docs_2use__cases.html#autotoc_md248", null ]
+    ] ],
+    [ "Requirements Traceability Matrix", "md_docs_2traceability__matrix.html", [
+      [ "Objective", "md_docs_2traceability__matrix.html#autotoc_md250", null ],
+      [ "Additional Quality Verification", "md_docs_2traceability__matrix.html#autotoc_md251", null ],
+      [ "Evidence", "md_docs_2traceability__matrix.html#autotoc_md252", null ],
+      [ "Scope", "md_docs_2traceability__matrix.html#autotoc_md253", null ]
+    ] ],
+    [ "Software Documentation", "md_docs_2documentation.html", [
+      [ "Objective", "md_docs_2documentation.html#autotoc_md255", null ],
+      [ "Documentation Tools", "md_docs_2documentation.html#autotoc_md256", null ],
+      [ "Documentation Scope", "md_docs_2documentation.html#autotoc_md257", null ],
+      [ "Object-Oriented Architecture", "md_docs_2documentation.html#autotoc_md258", null ],
+      [ "Generated Diagrams", "md_docs_2documentation.html#autotoc_md259", null ],
+      [ "Generation Procedure", "md_docs_2documentation.html#autotoc_md260", null ],
+      [ "Evidence", "md_docs_2documentation.html#autotoc_md261", null ],
+      [ "Maintenance", "md_docs_2documentation.html#autotoc_md262", null ]
+    ] ],
+    [ "Software Packaging and Distribution", "md_packaging_2packaging.html", [
+      [ "Objective", "md_packaging_2packaging.html#autotoc_md264", null ],
+      [ "Packaging Tools", "md_packaging_2packaging.html#autotoc_md265", null ],
+      [ "Distribution Formats", "md_packaging_2packaging.html#autotoc_md266", null ],
+      [ "Package Version", "md_packaging_2packaging.html#autotoc_md267", null ],
+      [ "Packaging Process", "md_packaging_2packaging.html#autotoc_md268", null ],
+      [ "Package Verification", "md_packaging_2packaging.html#autotoc_md269", null ],
+      [ "Installation Testing", "md_packaging_2packaging.html#autotoc_md270", null ],
+      [ "Build Instructions", "md_packaging_2packaging.html#autotoc_md271", null ],
+      [ "Installation Instructions", "md_packaging_2packaging.html#autotoc_md272", null ],
+      [ "Limitations", "md_packaging_2packaging.html#autotoc_md273", null ],
+      [ "Evidence", "md_packaging_2packaging.html#autotoc_md274", null ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -266,7 +359,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "Integrator_8cpp.html",
-"md_testing_2oop_2system_2system__testing.html#autotoc_md93"
+"md_testing_2black__box_2decision__table.html#autotoc_md13"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

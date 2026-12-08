@@ -106,7 +106,14 @@ generate_documentation:
   script:
     - bash docs/generate_docs.sh
     - test -s docs/generated/html/index.html
-    - test ! -s docs/reports/doxygen_warnings.txt
+    - |
+      if [ -s docs/reports/doxygen_warnings.txt ]; then
+        echo "===== DOXYGEN WARNINGS DETECTED ====="
+        cat docs/reports/doxygen_warnings.txt
+        exit 1
+      fi
+      echo "PASS: No Doxygen warnings."
+
 
   artifacts:
     when: always

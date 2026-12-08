@@ -1,18 +1,14 @@
 var searchData=
 [
-  ['object_20oriented_20concepts_0',['Object-Oriented Concepts',['../md_testing_2oop_2unit_2unit__testing.html#autotoc_md102',1,'']]],
-  ['object_20oriented_20integration_20testing_1',['Object-Oriented Integration Testing',['../md_testing_2oop_2integration_2integration__testing.html',1,'']]],
-  ['object_20oriented_20system_20testing_2',['Object-Oriented System Testing',['../md_testing_2oop_2system_2system__testing.html',1,'']]],
-  ['object_20oriented_20testing_3',['object oriented testing',['../md_testing_2oop_2oop__testing.html',1,'Object-Oriented Testing'],['../md_testing_2oop_2oop__testing.html#autotoc_md88',1,'Object-Oriented Testing']]],
-  ['object_20oriented_20unit_20testing_4',['Object-Oriented Unit Testing',['../md_testing_2oop_2unit_2unit__testing.html',1,'']]],
-  ['objective_5',['objective',['../md_testing_2white__box_2slice__testing.html#autotoc_md136',1,'Objective'],['../md_testing_2white__box_2dataflow__testing.html#autotoc_md124',1,'Objective'],['../md_testing_2system_2system__testing.html#autotoc_md116',1,'Objective'],['../md_testing_2system_2system__testing.html#autotoc_md112',1,'Objective'],['../md_testing_2coverage_2final__results.html#autotoc_md52',1,'Objective'],['../md_testing_2oop_2unit_2unit__testing.html#autotoc_md99',1,'Objective'],['../md_testing_2oop_2system_2system__testing.html#autotoc_md93',1,'Objective'],['../md_testing_2oop_2oop__testing.html#autotoc_md86',1,'Objective'],['../md_testing_2oop_2integration_2integration__testing.html#autotoc_md79',1,'Objective'],['../md_testing_2lint_2lint__testing.html#autotoc_md69',1,'Objective'],['../md_testing_2dependency_2dependency__management.html#autotoc_md60',1,'Objective'],['../md_testing_2coverage_2coverage__testing.html#autotoc_md42',1,'Objective'],['../md_testing_2black__box_2special__cases.html#autotoc_md35',1,'Objective'],['../md_testing_2black__box_2equivalence__class.html#autotoc_md25',1,'Objective'],['../md_testing_2black__box_2boundary__value.html#autotoc_md2',1,'Objective'],['../md_testing_2black__box_2decision__table.html#autotoc_md13',1,'Objective']]],
-  ['of_20test_20cases_6',['Number of Test Cases',['../md_testing_2black__box_2equivalence__class.html#autotoc_md29',1,'']]],
-  ['oop_5ftesting_2emd_7',['oop_testing.md',['../oop__testing_8md.html',1,'']]],
-  ['oracle_8',['oracle',['../md_testing_2oop_2unit_2unit__testing.html#autotoc_md108',1,'Numerical Test Oracle'],['../md_testing_2black__box_2boundary__value.html#autotoc_md8',1,'Test Oracle'],['../md_testing_2white__box_2slice__testing.html#autotoc_md145',1,'Test Oracle'],['../md_testing_2white__box_2dataflow__testing.html#autotoc_md131',1,'Test Oracle'],['../md_testing_2black__box_2special__cases.html#autotoc_md38',1,'Test Oracle'],['../md_testing_2black__box_2decision__table.html#autotoc_md20',1,'Test Oracle'],['../md_testing_2oop_2integration_2integration__testing.html#autotoc_md82',1,'Test Oracle'],['../md_testing_2black__box_2equivalence__class.html#autotoc_md31',1,'Test Oracle']]],
-  ['oriented_20concepts_9',['Object-Oriented Concepts',['../md_testing_2oop_2unit_2unit__testing.html#autotoc_md102',1,'']]],
-  ['oriented_20integration_20testing_10',['Object-Oriented Integration Testing',['../md_testing_2oop_2integration_2integration__testing.html',1,'']]],
-  ['oriented_20system_20testing_11',['Object-Oriented System Testing',['../md_testing_2oop_2system_2system__testing.html',1,'']]],
-  ['oriented_20testing_12',['oriented testing',['../md_testing_2oop_2oop__testing.html#autotoc_md88',1,'Object-Oriented Testing'],['../md_testing_2oop_2oop__testing.html',1,'Object-Oriented Testing']]],
-  ['oriented_20unit_20testing_13',['Object-Oriented Unit Testing',['../md_testing_2oop_2unit_2unit__testing.html',1,'']]],
-  ['overview_14',['Overview',['../index.html#autotoc_md149',1,'']]]
+  ['gcovr_20metrics_0',['Final Adjusted GCOVR Metrics',['../md_testing_2coverage_2final__results.html#autotoc_md58',1,'']]],
+  ['generated_20diagrams_1',['Generated Diagrams',['../md_docs_2documentation.html#autotoc_md259',1,'']]],
+  ['generated_20documentation_2',['Generated Documentation',['../index.html#autotoc_md162',1,'']]],
+  ['generation_20procedure_3',['Generation Procedure',['../md_docs_2documentation.html#autotoc_md260',1,'']]],
+  ['getarea_4',['getArea',['../classCannonball.html#acee4f932161263367131ebe65f5d2acc',1,'Cannonball']]],
+  ['getcannonball_5',['getCannonball',['../classSimulator.html#ab950e4582b4d088ce522b3cc55ab587d',1,'Simulator']]],
+  ['getmass_6',['getMass',['../classCannonball.html#af18ad804a1b4331c13119f80ec413fe4',1,'Cannonball']]],
+  ['getradius_7',['getRadius',['../classCannonball.html#a1150fee549685c34268896c5f341e809',1,'Cannonball']]],
+  ['gitlab_20ci_20cd_8',['GitLab CI/CD',['../index.html#autotoc_md165',1,'']]],
+  ['gravity_9',['GRAVITY',['../classSimulator.html#ae35dd602e3a4c326aa55e7bcc0acb721',1,'Simulator']]],
+  ['groups_10',['Statement Groups',['../md_testing_2white__box_2slice__testing.html#autotoc_md139',1,'']]]
 ];
