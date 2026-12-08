@@ -1,0 +1,63 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 27 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 27 tests from Equivalence/StrongRobustECT
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E01
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E01 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E02
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E02 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E03
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E03 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E04
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E04 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E05
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E05 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E06
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E06 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E07
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E07 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E08
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E08 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E09
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E09 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E10
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E10 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E11
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E11 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E12
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E12 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E13
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E13 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E14
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E14 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E15
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E15 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E16
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E16 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E17
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E17 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E18
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E18 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E19
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E19 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E20
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E20 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E21
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E21 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E22
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E22 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E23
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E23 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E24
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E24 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E25
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E25 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E26
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E26 (0 ms)
+[ RUN      ] Equivalence/StrongRobustECT.Acceleration/E27
+[       OK ] Equivalence/StrongRobustECT.Acceleration/E27 (0 ms)
+[----------] 27 tests from Equivalence/StrongRobustECT (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 27 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 27 tests.
