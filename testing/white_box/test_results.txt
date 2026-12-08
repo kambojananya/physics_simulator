@@ -1,0 +1,61 @@
+Internal ctest changing into directory: /project/build
+Test project /project/build
+      Start 74: PathTesting.P01_InvalidHeight
+ 1/25 Test #74: PathTesting.P01_InvalidHeight ...............   Passed    0.00 sec
+      Start 75: PathTesting.P02_InvalidVelocity
+ 2/25 Test #75: PathTesting.P02_InvalidVelocity .............   Passed    0.00 sec
+      Start 76: PathTesting.P03_AlreadyOnGround
+ 3/25 Test #76: PathTesting.P03_AlreadyOnGround .............   Passed    0.00 sec
+      Start 77: PathTesting.P04_ShortUpwardLaunch
+ 4/25 Test #77: PathTesting.P04_ShortUpwardLaunch ...........   Passed    0.00 sec
+      Start 78: PathTesting.P05_SingleIteration
+ 5/25 Test #78: PathTesting.P05_SingleIteration .............   Passed    0.00 sec
+      Start 79: PathTesting.P06_MultipleIterations
+ 6/25 Test #79: PathTesting.P06_MultipleIterations ..........   Passed    0.00 sec
+      Start 80: PathTesting.P07_DownwardAtGround
+ 7/25 Test #80: PathTesting.P07_DownwardAtGround ............   Passed    0.00 sec
+      Start 81: PathTesting.P08_NormalUpwardLaunch
+ 8/25 Test #81: PathTesting.P08_NormalUpwardLaunch ..........   Passed    0.00 sec
+      Start 82: DataflowTesting.DF01_HeightPredicateUse
+ 9/25 Test #82: DataflowTesting.DF01_HeightPredicateUse .....   Passed    0.00 sec
+      Start 83: DataflowTesting.DF02_VelocityPredicateUse
+10/25 Test #83: DataflowTesting.DF02_VelocityPredicateUse ...   Passed    0.00 sec
+      Start 84: DataflowTesting.DF03_InitialDefinitions
+11/25 Test #84: DataflowTesting.DF03_InitialDefinitions .....   Passed    0.00 sec
+      Start 85: DataflowTesting.DF04_VelocityUses
+12/25 Test #85: DataflowTesting.DF04_VelocityUses ...........   Passed    0.00 sec
+      Start 86: DataflowTesting.DF05_FirstStepLanding
+13/25 Test #86: DataflowTesting.DF05_FirstStepLanding .......   Passed    0.00 sec
+      Start 87: DataflowTesting.DF06_LoopRedefinition
+14/25 Test #87: DataflowTesting.DF06_LoopRedefinition .......   Passed    0.00 sec
+      Start 88: DataflowTesting.DF07_RepeatedDefinitions
+15/25 Test #88: DataflowTesting.DF07_RepeatedDefinitions ....   Passed    0.00 sec
+      Start 89: DataflowTesting.DF08_FinalDefinitions
+16/25 Test #89: DataflowTesting.DF08_FinalDefinitions .......   Passed    0.00 sec
+      Start 90: SliceTesting.ST01_InitialTime
+17/25 Test #90: SliceTesting.ST01_InitialTime ...............   Passed    0.00 sec
+      Start 91: SliceTesting.ST02_FreeFallTime
+18/25 Test #91: SliceTesting.ST02_FreeFallTime ..............   Passed    0.00 sec
+      Start 92: SliceTesting.ST03_UpwardLaunchTime
+19/25 Test #92: SliceTesting.ST03_UpwardLaunchTime ..........   Passed    0.00 sec
+      Start 93: SliceTesting.ST04_InitialVelocity
+20/25 Test #93: SliceTesting.ST04_InitialVelocity ...........   Passed    0.00 sec
+      Start 94: SliceTesting.ST05_FreeFallVelocity
+21/25 Test #94: SliceTesting.ST05_FreeFallVelocity ..........   Passed    0.00 sec
+      Start 95: SliceTesting.ST06_UpwardLaunchVelocity
+22/25 Test #95: SliceTesting.ST06_UpwardLaunchVelocity ......   Passed    0.00 sec
+      Start 96: SliceTesting.ST07_ZeroSteps
+23/25 Test #96: SliceTesting.ST07_ZeroSteps .................   Passed    0.00 sec
+      Start 97: SliceTesting.ST08_SingleStep
+24/25 Test #97: SliceTesting.ST08_SingleStep ................   Passed    0.00 sec
+      Start 98: SliceTesting.ST09_MultipleSteps
+25/25 Test #98: SliceTesting.ST09_MultipleSteps .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 25
+
+Label Time Summary:
+dataflow    =   0.02 sec*proc (8 tests)
+path        =   0.03 sec*proc (8 tests)
+slice       =   0.03 sec*proc (9 tests)
+
+Total Test time (real) =   0.10 sec

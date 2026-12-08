@@ -53,3 +53,28 @@ gtest_discover_tests(dataflow_testing_test
         LABELS "dataflow"
         TIMEOUT 10
 )
+
+# Backward Slice Testing.
+add_executable(slice_testing_test
+    slice_testing.cpp
+)
+
+# Link simulator library and Google Test.
+target_link_libraries(slice_testing_test PRIVATE
+    PhysicsSimulatorCore
+    GTest::gtest_main
+)
+
+# Enable compiler warnings.
+target_compile_options(slice_testing_test PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Register Slice Testing cases.
+gtest_discover_tests(slice_testing_test
+    PROPERTIES
+        LABELS "slice"
+        TIMEOUT 10
+)

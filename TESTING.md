@@ -82,3 +82,60 @@ Inside the Docker development environment:
 - [Decision Table results](testing/black_box/decision_table_results.txt)
 - [Special Case results](testing/black_box/special_results.txt)
 - [Consolidated results](testing/black_box/test_results.txt)
+
+## White-Box Testing
+
+### Function Under Test
+
+Simulator::simulateLanding(height, velocity)
+
+The landing simulation was selected because
+it contains input validation, conditional
+statements, iterative computations, variable
+redefinitions and multiple return paths.
+
+### Testing Techniques
+
+| Technique | Selected Approach | Cases |
+|---|---|---:|
+| Path Testing | Basis Path Testing | 8 |
+| Dataflow Testing | All-uses objective | 8 |
+| Slice Testing | Static Backward Slicing | 9 |
+| Total | | 25 |
+
+### Path Testing
+
+The function-level cyclomatic complexity is 6.
+
+Six basis paths and two supplementary
+scenarios are tested.
+
+### Dataflow Testing
+
+Definition-use associations, computational
+uses, predicate uses and loop-carried
+definitions are analyzed and tested.
+
+### Slice Testing
+
+Static backward slices are identified for
+landing time, final velocity and step count.
+
+### Detailed Test Plans
+
+- [Path Testing](testing/white_box/path_testing.md)
+- [Dataflow Testing](testing/white_box/dataflow_testing.md)
+- [Slice Testing](testing/white_box/slice_testing.md)
+
+### Test Execution
+
+Inside Docker:
+
+    ctest --test-dir build -L "^(path|dataflow|slice)$" --output-on-failure
+
+### Test Results
+
+- [Path results](testing/white_box/path_results.txt)
+- [Dataflow results](testing/white_box/dataflow_results.txt)
+- [Slice results](testing/white_box/slice_results.txt)
+- [Consolidated results](testing/white_box/test_results.txt)

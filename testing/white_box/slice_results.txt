@@ -1,0 +1,27 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 9 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 9 tests from SliceTesting
+[ RUN      ] SliceTesting.ST01_InitialTime
+[       OK ] SliceTesting.ST01_InitialTime (0 ms)
+[ RUN      ] SliceTesting.ST02_FreeFallTime
+[       OK ] SliceTesting.ST02_FreeFallTime (0 ms)
+[ RUN      ] SliceTesting.ST03_UpwardLaunchTime
+[       OK ] SliceTesting.ST03_UpwardLaunchTime (0 ms)
+[ RUN      ] SliceTesting.ST04_InitialVelocity
+[       OK ] SliceTesting.ST04_InitialVelocity (0 ms)
+[ RUN      ] SliceTesting.ST05_FreeFallVelocity
+[       OK ] SliceTesting.ST05_FreeFallVelocity (0 ms)
+[ RUN      ] SliceTesting.ST06_UpwardLaunchVelocity
+[       OK ] SliceTesting.ST06_UpwardLaunchVelocity (0 ms)
+[ RUN      ] SliceTesting.ST07_ZeroSteps
+[       OK ] SliceTesting.ST07_ZeroSteps (0 ms)
+[ RUN      ] SliceTesting.ST08_SingleStep
+[       OK ] SliceTesting.ST08_SingleStep (0 ms)
+[ RUN      ] SliceTesting.ST09_MultipleSteps
+[       OK ] SliceTesting.ST09_MultipleSteps (0 ms)
+[----------] 9 tests from SliceTesting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 9 tests.
