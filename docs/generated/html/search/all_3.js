@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['dataflow_20test_20cases_0',['Dataflow Test Cases',['../md_testing_2white__box_2dataflow__testing.html#autotoc_md129',1,'']]],
+  ['dataflow_20testing_1',['dataflow testing',['../md_TESTING.html#autotoc_md176',1,'Dataflow Testing'],['../md_testing_2white__box_2dataflow__testing.html',1,'Dataflow Testing']]],
+  ['dataflow_5ftesting_2ecpp_2',['dataflow_testing.cpp',['../dataflow__testing_8cpp.html',1,'']]],
+  ['dataflow_5ftesting_2emd_3',['dataflow_testing.md',['../dataflow__testing_8md.html',1,'']]],
+  ['decision_20table_4',['decision table',['../md_testing_2black__box_2decision__table.html#autotoc_md16',1,'Complete Decision Table'],['../md_testing_2black__box_2decision__table.html#autotoc_md17',1,'Reduced Decision Table']]],
+  ['decision_20table_20based_20testing_5',['Decision Table-Based Testing',['../md_testing_2black__box_2decision__table.html',1,'']]],
+  ['decision_5ftable_2ecpp_6',['decision_table.cpp',['../decision__table_8cpp.html',1,'']]],
+  ['decision_5ftable_2emd_7',['decision_table.md',['../decision__table_8md.html',1,'']]],
+  ['definition_20use_20table_8',['Definition-Use Table',['../md_testing_2white__box_2dataflow__testing.html#autotoc_md127',1,'']]],
+  ['dependency_20classification_9',['Dependency Classification',['../md_testing_2dependency_2dependency__management.html#autotoc_md62',1,'']]],
+  ['dependency_20management_10',['dependency management',['../md_testing_2dependency_2dependency__management.html',1,'Dependency Management'],['../index.html#autotoc_md158',1,'Dependency Management']]],
+  ['dependency_20management_20strategy_11',['Dependency Management Strategy',['../md_testing_2dependency_2dependency__management.html#autotoc_md63',1,'']]],
+  ['dependency_20matrix_12',['Slice Dependency Matrix',['../md_testing_2white__box_2slice__testing.html#autotoc_md143',1,'']]],
+  ['dependency_20verification_13',['dependency verification',['../md_TESTING.html#autotoc_md189',1,'Dependency Verification'],['../md_testing_2dependency_2dependency__management.html#autotoc_md64',1,'Dependency Verification']]],
+  ['dependency_5fmanagement_2emd_14',['dependency_management.md',['../dependency__management_8md.html',1,'']]],
+  ['detailed_20test_20plan_15',['Detailed Test Plan',['../md_testing_2system_2system__testing.html#autotoc_md119',1,'']]],
+  ['detailed_20test_20plans_16',['detailed test plans',['../md_testing_2oop_2oop__testing.html#autotoc_md89',1,'Detailed Test Plans'],['../md_TESTING.html#autotoc_md168',1,'Detailed Test Plans'],['../md_TESTING.html#autotoc_md178',1,'Detailed Test Plans']]],
+  ['development_20environment_17',['Development Environment',['../md_testing_2dependency_2dependency__management.html#autotoc_md61',1,'']]],
+  ['development_20tools_18',['Development Tools',['../index.html#autotoc_md150',1,'']]],
+  ['diagram_19',['UML Class Diagram',['../index.html#autotoc_md160',1,'']]],
+  ['documentation_20',['documentation',['../index.html#autotoc_md155',1,'Documentation'],['../md_TESTING.html#autotoc_md183',1,'Documentation'],['../index.html#autotoc_md162',1,'Generated Documentation']]],
+  ['domains_21',['Input Domains',['../md_testing_2black__box_2boundary__value.html#autotoc_md4',1,'']]],
+  ['drag_22',['drag',['../structTestCase.html#adb639216d766aec44f1ff3a5775f0789',1,'TestCase::drag'],['../structMotionStepResult.html#af42cec10e6d3465df5ad3de84c76614f',1,'MotionStepResult::drag']]],
+  ['du_20associations_23',['Principal DU Associations',['../md_testing_2white__box_2dataflow__testing.html#autotoc_md128',1,'']]]
+];

@@ -1,0 +1,79 @@
+digraph PhysicsSimulator {
+    graph [
+        rankdir=BT,
+        bgcolor="white",
+        pad=0.3,
+        nodesep=0.5,
+        ranksep=0.7
+    ];
+
+    node [
+        shape=record,
+        fontname="Arial",
+        fontsize=11,
+        color="black",
+        style="filled",
+        fillcolor="white"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10,
+        color="black"
+    ];
+
+    Simulator [
+        label="{Simulator|- cannonball_: Cannonball|+ calculateAcceleration()\l+ calculateDrag()\l+ simulateLanding()\l+ calculateMotionStep()\l+ integrateVelocity()\l}"
+    ];
+
+    Cannonball [
+        label="{Cannonball|- mass_: double\l- radius_: double\l|+ getMass()\l+ getRadius()\l+ getArea()\l}"
+    ];
+
+    Integrator [
+        label="{Abstract Integrator|+ integrate()\l+ virtual destructor\l}"
+    ];
+
+    MidpointIntegrator [
+        label="{MidpointIntegrator|+ integrate()\l}"
+    ];
+
+    TrapezoidIntegrator [
+        label="{TrapezoidIntegrator|+ integrate()\l}"
+    ];
+
+    SimpsonIntegrator [
+        label="{SimpsonIntegrator|+ integrate()\l}"
+    ];
+
+    Simulator -> Cannonball [
+        dir=back,
+        arrowtail=diamond,
+        label="composition"
+    ];
+
+    Simulator -> Integrator [
+        style=dashed,
+        arrowhead=vee,
+        label="uses"
+    ];
+
+    MidpointIntegrator -> Integrator [
+        arrowhead=empty
+    ];
+
+    TrapezoidIntegrator -> Integrator [
+        arrowhead=empty
+    ];
+
+    SimpsonIntegrator -> Integrator [
+        arrowhead=empty
+    ];
+
+    {
+        rank=same;
+        MidpointIntegrator;
+        TrapezoidIntegrator;
+        SimpsonIntegrator;
+    }
+}

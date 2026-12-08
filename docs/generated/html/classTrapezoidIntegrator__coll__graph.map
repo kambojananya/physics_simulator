@@ -1,0 +1,5 @@
+<map id="TrapezoidIntegrator" name="TrapezoidIntegrator">
+<area shape="rect" id="Node000001" title="Implements the trapezoidal integration rule." alt="" coords="5,139,145,204"/>
+<area shape="rect" id="Node000002" href="$classIntegrator.html" title="Abstract base class for numerical integration." alt="" coords="19,5,132,91"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,104,78,138,73,138,73,104"/>
+</map>

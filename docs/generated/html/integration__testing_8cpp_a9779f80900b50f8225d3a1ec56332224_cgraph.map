@@ -1,0 +1,13 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="IT06: Verifies drag opposes downward motion and reduces the magnitude of downward acceleration." alt="" coords="5,55,60,80"/>
+<area shape="rect" id="Node000002" href="$classSimulator.html#a17cc1f979384e8e57447e4de53c8df4c" title="Calculates one integrated motion step." alt="" coords="108,55,335,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,65,94,65,94,70,60,70"/>
+<area shape="rect" id="Node000003" href="$classSimulator.html#a1bd87ef3385ec58650b44809b721aa18" title="Calculates vertical acceleration." alt="" coords="383,5,616,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,52,413,31,414,36,294,57"/>
+<area shape="rect" id="Node000004" href="$classSimulator.html#aa678233419994f936c19aafc536c9f97" title="Calculates the drag force." alt="" coords="408,55,591,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="335,65,394,65,394,70,335,70"/>
+<area shape="rect" id="Node000006" href="$classCannonball.html#af18ad804a1b4331c13119f80ec413fe4" title="Returns the cannonball mass." alt="" coords="420,104,579,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="294,77,414,99,413,104,293,83"/>
+<area shape="rect" id="Node000005" href="$classCannonball.html#acee4f932161263367131ebe65f5d2acc" title="Calculates the cross&#45;sectional area." alt="" coords="664,55,819,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="591,65,650,65,650,70,591,70"/>
+</map>

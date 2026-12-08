@@ -1,0 +1,9 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="OU05: Simulator contains a Cannonball." alt="" coords="5,55,60,80"/>
+<area shape="rect" id="Node000002" href="$classSimulator.html#ab950e4582b4d088ce522b3cc55ab587d" title="Returns the contained cannonball." alt="" coords="108,5,295,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,55,107,39,134,32,136,37,109,45,61,60"/>
+<area shape="rect" id="Node000003" href="$classCannonball.html#af18ad804a1b4331c13119f80ec413fe4" title="Returns the cannonball mass." alt="" coords="122,55,281,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="60,65,108,65,108,70,60,70"/>
+<area shape="rect" id="Node000004" href="$classCannonball.html#a1150fee549685c34268896c5f341e809" title="Returns the cannonball radius." alt="" coords="117,104,285,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="61,74,109,89,140,98,138,103,107,94,59,79"/>
+</map>

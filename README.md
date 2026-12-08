@@ -97,3 +97,51 @@ To verify the development environment:
         -v "$(pwd):/project" \
         seng4110:projectf \
         bash testing/dependency/check_dependencies.sh
+
+## Software Architecture
+
+The Physics Simulator uses object-oriented
+composition and interchangeable numerical
+integration algorithms.
+
+### UML Class Diagram
+
+![Class Diagram](docs/images/class_diagram.png)
+
+The Simulator contains a Cannonball object
+and uses the abstract Integrator interface.
+
+MidpointIntegrator, TrapezoidIntegrator and
+SimpsonIntegrator provide interchangeable
+numerical integration implementations.
+
+### Testing Architecture
+
+![Testing Architecture](docs/images/testing_architecture.png)
+
+The complete regression suite consists of
+167 automated tests covering black-box,
+white-box, integration, system, object-oriented
+and coverage improvement testing.
+
+## Generated Documentation
+
+The project uses Doxygen and Graphviz to
+generate source-code documentation and
+architectural diagrams.
+
+Generate the documentation using:
+
+    docker run --rm \
+        --user "$(id -u):$(id -g)" \
+        -v "$(pwd):/project" \
+        seng4110:projectf \
+        bash docs/generate_docs.sh
+
+Open the generated documentation website:
+
+    docs/generated/html/index.html
+
+The website contains class documentation,
+source-code references, inheritance diagrams,
+collaboration graphs and function call graphs.

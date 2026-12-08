@@ -1,0 +1,13 @@
+<map id="Simulator::getCannonball" name="Simulator::getCannonball">
+<area shape="rect" id="Node000001" title="Returns the contained cannonball." alt="" coords="108,104,295,129"/>
+<area shape="rect" id="Node000002" href="$integration__testing_8cpp.html#a4b239f9ce6aea8248ee8b55874e1ac99" title="IT01: Integrates radius, area and drag force." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,99,54,33,57,29,168,95"/>
+<area shape="rect" id="Node000003" href="$integration__testing_8cpp.html#a6616355b0c67f4dec228a2b749b3021b" title="IT03: Integrates mass, drag and acceleration." alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,103,59,78,61,73,145,98"/>
+<area shape="rect" id="Node000004" href="$testing_2oop_2integration_2test_8cpp.html#ab8765c02ac19c5575e74bb5f75fe083a" title="OI05: Integrates object composition, motion calculations and numerical integration." alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="94,119,60,119,60,114,94,114"/>
+<area shape="rect" id="Node000005" href="$testing_2oop_2unit_2test_8cpp.html#af3f0b47782a7435dcd3d951d41a3f2fe" title="OU05: Simulator contains a Cannonball." alt="" coords="5,153,60,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="145,136,61,161,59,156,143,131"/>
+<area shape="rect" id="Node000006" href="$testing_2oop_2unit_2test_8cpp.html#ad848fcf3c28e655afe3d2af28f355d49" title="OU06: Objects maintain independent state." alt="" coords="5,203,60,228"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="168,139,57,205,54,200,166,134"/>
+</map>

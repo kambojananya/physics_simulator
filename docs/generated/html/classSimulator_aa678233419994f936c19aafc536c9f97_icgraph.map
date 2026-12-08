@@ -1,0 +1,51 @@
+<map id="Simulator::calculateDrag" name="Simulator::calculateDrag">
+<area shape="rect" id="Node000001" title="Calculates the drag force." alt="" coords="383,527,565,552"/>
+<area shape="rect" id="Node000002" href="$classSimulator.html#a17cc1f979384e8e57447e4de53c8df4c" title="Calculates one integrated motion step." alt="" coords="108,277,335,303"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,514,443,472,415,421,379,368,357,345,333,324,295,305,297,300,336,320,361,341,383,365,420,418,448,470,466,512"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Application entry point." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="461,515,414,401,377,332,333,266,298,227,260,189,181,122,108,68,54,33,57,29,111,64,184,118,264,185,302,223,337,263,382,329,419,399,466,513"/>
+<area shape="rect" id="Node000011" href="$integration__testing_8cpp.html#a6cbaea2d5bef10598f7f6ed248a0d3c6" title="IT08: Verifies that a calculated drag force exceeding the acceleration input range is rejected." alt="" coords="5,548,60,573"/>
+<area shape="poly" id="edge25_Node000001_Node000011" title=" " alt="" coords="459,515,440,480,413,438,377,398,356,382,333,368,271,341,244,333,217,329,191,330,165,337,138,349,110,368,92,386,82,404,79,423,79,444,79,489,74,513,62,538,53,549,49,546,58,535,69,511,73,488,73,444,73,423,77,402,87,383,106,364,136,344,164,332,191,325,218,324,245,328,273,336,336,364,359,377,381,395,417,435,445,477,464,513"/>
+<area shape="rect" id="Node000015" href="$coverage__testing_8cpp.html#a7028ae33db2aea59bae5375beca0381f" title="CV01: Invalid drag coefficient." alt="" coords="194,379,249,404"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="452,518,402,466,369,440,334,418,290,403,248,396,249,390,291,397,336,413,372,435,405,462,455,514"/>
+<area shape="rect" id="Node000016" href="$coverage__testing_8cpp.html#a36026f6ec704853601985e59fb4e066b" title="CV02: Zero fluid density." alt="" coords="194,428,249,453"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="440,522,391,494,334,469,289,455,249,447,250,442,290,450,336,463,393,490,443,517"/>
+<area shape="rect" id="Node000017" href="$coverage__testing_8cpp.html#afb31117f0f1b4037d79111eb1776270c" title="CV03: Infinite fluid density." alt="" coords="194,477,249,503"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="395,527,248,498,249,493,396,521"/>
+<area shape="rect" id="Node000018" href="$coverage__testing_8cpp.html#ac91dee75b0e14125caeebe7386424a35" title="CV04: Invalid drag velocity." alt="" coords="194,527,249,552"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="369,542,249,542,249,537,369,537"/>
+<area shape="rect" id="Node000019" href="$test_8cpp.html#aad2ebfabdcc490cba6af1a23ff291b82" title="Verifies drag opposes negative velocity." alt="" coords="194,576,249,601"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="396,557,249,586,248,581,395,552"/>
+<area shape="rect" id="Node000020" href="$test_8cpp.html#a2e092601faabf0a9784d9b3e233b9a76" title="Verifies drag opposes positive velocity." alt="" coords="194,625,249,651"/>
+<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="443,562,394,590,336,617,290,629,250,637,249,632,289,624,334,611,391,585,441,557"/>
+<area shape="rect" id="Node000021" href="$test_8cpp.html#a8816ddc506fe2c86ae7f3be0be351b2c" title="Verifies zero drag for a stationary cannonball." alt="" coords="194,675,249,700"/>
+<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="455,565,405,616,372,643,336,666,291,681,249,688,248,683,290,676,334,661,369,639,402,612,452,561"/>
+<area shape="rect" id="Node000022" href="$integration__testing_8cpp.html#a4b239f9ce6aea8248ee8b55874e1ac99" title="IT01: Integrates radius, area and drag force." alt="" coords="194,724,249,749"/>
+<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="462,566,443,600,414,641,379,681,336,715,315,725,292,732,249,739,249,733,290,727,313,720,333,710,375,677,410,637,438,597,458,563"/>
+<area shape="rect" id="Node000023" href="$integration__testing_8cpp.html#ace4edbccbccd07ef0b93b1038540ac85" title="IT02: Verifies the relationship between cannonball radius and aerodynamic drag." alt="" coords="194,773,249,799"/>
+<area shape="poly" id="edge23_Node000001_Node000023" title=" " alt="" coords="467,566,449,610,422,664,385,718,362,743,336,764,315,776,292,783,249,789,249,783,291,778,313,771,333,760,358,739,380,715,418,661,445,608,462,564"/>
+<area shape="rect" id="Node000024" href="$integration__testing_8cpp.html#a6616355b0c67f4dec228a2b749b3021b" title="IT03: Integrates mass, drag and acceleration." alt="" coords="194,823,249,848"/>
+<area shape="poly" id="edge24_Node000001_Node000024" title=" " alt="" coords="470,566,456,619,430,686,412,721,391,755,366,786,336,813,315,826,292,833,249,839,249,833,291,828,313,821,333,809,362,783,386,752,408,718,425,684,450,617,465,564"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,268,155,210,106,137,83,89,74,68,58,44,48,33,52,29,62,40,78,65,88,87,110,134,159,207,204,265"/>
+<area shape="rect" id="Node000004" href="$coverage__testing_8cpp.html#a8c1542b4b3a2dbe07fc99263d517c157" title="CV05: Non&#45;finite position." alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="200,267,139,188,58,93,47,82,51,78,62,90,143,185,205,264"/>
+<area shape="rect" id="Node000005" href="$coverage__testing_8cpp.html#a4075a36afc04557289f9b7a2524755cf" title="CV06: Infinite time step." alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="195,270,58,143,46,131,50,127,62,139,198,266"/>
+<area shape="rect" id="Node000006" href="$coverage__testing_8cpp.html#a2fd66d4ab596a908653727e00026a48b" title="CV07: Excessive time step." alt="" coords="5,153,60,179"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="188,272,52,181,55,177,191,267"/>
+<area shape="rect" id="Node000007" href="$integration__testing_8cpp.html#adf8a61e59ffd2dd9a74aa92e63d15c40" title="IT04: Integrates gravity&#45;only acceleration with position and velocity updates." alt="" coords="5,203,60,228"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="174,275,59,228,61,223,176,270"/>
+<area shape="rect" id="Node000008" href="$integration__testing_8cpp.html#a433412f10a8a87a4aea655d81f6324f9" title="IT05: Integrates all physics calculations during upward movement with aerodynamic drag." alt="" coords="5,252,60,277"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="112,278,60,271,60,266,113,273"/>
+<area shape="rect" id="Node000009" href="$integration__testing_8cpp.html#a9779f80900b50f8225d3a1ec56332224" title="IT06: Verifies drag opposes downward motion and reduces the magnitude of downward acceleration." alt="" coords="5,301,60,327"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="108,307,61,313,60,308,108,302"/>
+<area shape="rect" id="Node000010" href="$integration__testing_8cpp.html#a8dff4973134e8948f6040bcf276cd5b4" title="IT07: Verifies propagation of an invalid external force exception from the acceleration unit." alt="" coords="5,351,60,376"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="154,309,109,324,55,353,53,348,107,320,152,304"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="126,311,110,324,91,349,82,374,79,399,80,424,81,478,76,507,62,538,53,549,49,546,58,535,71,505,76,477,74,424,74,399,76,373,86,347,106,320,123,307"/>
+<area shape="rect" id="Node000012" href="$integration__testing_8cpp.html#a2564f43fd6e9b62d87e8d43a0025998b" title="IT09: Verifies the integrated motion interface rejects an invalid time step." alt="" coords="5,400,60,425"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="137,310,110,324,93,339,84,354,76,370,62,389,50,402,46,398,58,386,71,367,79,351,89,335,106,320,135,305"/>
+<area shape="rect" id="Node000013" href="$integration__testing_8cpp.html#ae262c795d7e7564a2beb3785264c7cad" title="IT10: Verifies consistency between the integrated motion step and landing simulation when aerodynamic..." alt="" coords="5,449,60,475"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="130,310,110,324,90,350,83,377,77,405,62,438,51,451,47,447,58,435,72,404,78,375,85,348,106,320,128,306"/>
+<area shape="rect" id="Node000014" href="$testing_2oop_2integration_2test_8cpp.html#ab8765c02ac19c5575e74bb5f75fe083a" title="OI05: Integrates object composition, motion calculations and numerical integration." alt="" coords="5,499,60,524"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="128,311,110,324,94,343,86,362,81,401,79,442,74,465,62,489,53,500,49,497,58,486,69,463,74,441,76,400,81,361,90,341,106,320,124,306"/>
+</map>

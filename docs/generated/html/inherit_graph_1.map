@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classIntegrator.html" title="Abstract base class for numerical integration." alt="" coords="5,55,92,80"/>
+<area shape="rect" id="Node000001" href="$classMidpointIntegrator.html" title="Implements the midpoint integration rule." alt="" coords="143,5,285,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="104,48,170,28,171,33,106,53"/>
+<area shape="rect" id="Node000002" href="$classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule." alt="" coords="143,55,285,80"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="106,65,142,65,142,70,106,70"/>
+<area shape="rect" id="Node000003" href="$classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule." alt="" coords="140,104,288,129"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="106,81,171,101,170,106,104,87"/>
+</map>

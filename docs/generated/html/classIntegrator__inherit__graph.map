@@ -1,0 +1,9 @@
+<map id="Integrator" name="Integrator">
+<area shape="rect" id="Node000001" title="Abstract base class for numerical integration." alt="" coords="175,5,288,91"/>
+<area shape="rect" id="Node000002" href="$classMidpointIntegrator.html" title="Implements the midpoint integration rule." alt="" coords="5,139,140,204"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,101,116,140,113,136,164,97"/>
+<area shape="rect" id="Node000003" href="$classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule." alt="" coords="164,139,299,204"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="234,104,234,138,229,138,229,104"/>
+<area shape="rect" id="Node000004" href="$classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule." alt="" coords="323,139,463,204"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="299,97,352,136,349,140,296,101"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="SimpsonIntegrator::integrate" name="SimpsonIntegrator::integrate">
+<area shape="rect" id="Node000001" title="Approximates a definite integral." alt="" coords="108,5,259,45"/>
+<area shape="rect" id="Node000002" href="$testing_2oop_2unit_2test_8cpp.html#a4fe96c01e90c09d1ce33224f50d21c5e" title="OU13: Rejects invalid integration limits." alt="" coords="5,13,60,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,28,60,28,60,23,94,23"/>
+</map>

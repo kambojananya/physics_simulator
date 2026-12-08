@@ -230,3 +230,20 @@ of existing build artifacts.
 - [Dependency Verification](testing/dependency/dependency_results.txt)
 - [Installed Versions](testing/dependency/dependency_versions.txt)
 - [Regression Results](testing/dependency/regression_results.txt)
+
+## Automated Documentation
+
+Doxygen and Graphviz are used to generate
+source-code documentation, UML diagrams
+and applicable function dependency graphs.
+
+Testing documentation includes test objectives,
+test cases, expected results, implementation
+references and actual execution evidence.
+
+### Documentation Resources
+
+- [Documentation Guide](docs/documentation.md)
+- [UML Class Diagram](docs/images/class_diagram.svg)
+- [Testing Architecture](docs/images/testing_architecture.svg)
+- [Generated Website](docs/generated/html/index.html)

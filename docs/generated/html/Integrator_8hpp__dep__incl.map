@@ -1,0 +1,41 @@
+<map id="Integrator.hpp" name="Integrator.hpp">
+<area shape="rect" id="Node000001" title="Numerical integration class hierarchy." alt="" coords="1015,5,1129,31"/>
+<area shape="rect" id="Node000002" href="$Integrator_8cpp.html" title="Implementation of numerical integration methods." alt="" coords="825,79,937,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1029,38,913,81,912,76,1028,33"/>
+<area shape="rect" id="Node000003" href="$Simulator_8hpp.html" title="Declaration of physics simulator classes." alt="" coords="1063,79,1175,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1089,41,1113,77,1109,80,1085,44"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title="Command&#45;line interface for the physics simulator." alt="" coords="5,159,88,185"/>
+<area shape="poly" id="edge18_Node000001_Node000005" title=" " alt="" coords="1049,41,996,80,950,106,870,125,767,135,651,139,527,140,286,140,183,145,101,155,75,162,74,157,99,149,182,139,286,135,527,134,651,134,767,130,869,120,948,102,994,75,1045,37"/>
+<area shape="rect" id="Node000012" href="$coverage__testing_8cpp.html" title="Targeted code coverage improvement tests." alt="" coords="112,152,307,192"/>
+<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="1060,44,1033,78,1015,94,994,106,932,127,852,139,760,146,661,148,468,149,385,150,319,155,307,156,307,151,318,149,385,145,468,143,661,143,760,140,851,134,931,121,992,102,1012,89,1029,74,1056,41"/>
+<area shape="rect" id="Node000014" href="$testing_2oop_2integration_2test_8cpp.html" title="Object&#45;oriented integration testing." alt="" coords="1841,152,2012,192"/>
+<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="1143,29,1830,149,1842,152,1841,157,1829,155,1142,34"/>
+<area shape="rect" id="Node000015" href="$testing_2oop_2unit_2test_8cpp.html" title="Object&#45;oriented unit testing." alt="" coords="2037,159,2217,185"/>
+<area shape="poly" id="edge21_Node000001_Node000015" title=" " alt="" coords="1143,25,1520,75,2024,149,2066,157,2065,162,2024,155,1519,80,1142,31"/>
+<area shape="rect" id="Node000004" href="$Simulator_8cpp.html" title="Implementation of cannonball physics calculations." alt="" coords="1146,159,1257,185"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1143,112,1191,157,1187,161,1139,115"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1049,102,994,107,857,114,741,115,544,112,450,113,349,119,234,132,101,155,75,162,74,157,99,149,234,126,348,113,449,108,544,107,741,110,857,108,993,101,1049,97"/>
+<area shape="rect" id="Node000006" href="$test_8cpp.html" title="Basic unit tests for the physics simulator." alt="" coords="1281,159,1356,185"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1162,107,1291,157,1289,162,1160,112"/>
+<area shape="rect" id="Node000007" href="$TestData_8hpp.html" title="Common utilities for black&#45;box testing." alt="" coords="1380,159,1607,185"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="1187,104,1439,157,1438,162,1186,109"/>
+<area shape="rect" id="Node000011" href="$special__cases_8cpp.html" title="Special Case Testing of acceleration." alt="" coords="1631,152,1817,192"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="1189,97,1383,118,1619,149,1631,151,1630,156,1618,155,1382,124,1188,102"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="1049,106,1044,107,840,124,681,130,522,136,319,155,307,156,307,151,318,149,522,131,681,124,840,118,1044,101,1049,101"/>
+<area shape="rect" id="Node000013" href="$integration__testing_8cpp.html" title="Bottom&#45;up integration testing of physics components." alt="" coords="331,152,507,192"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1049,106,1044,107,897,122,781,129,666,138,519,155,507,156,507,151,518,149,666,132,781,124,896,116,1044,101,1049,101"/>
+<area shape="poly" id="edge13_Node000003_Node000014" title=" " alt="" coords="1189,93,1469,112,1649,128,1830,149,1842,151,1841,156,1829,155,1648,133,1469,117,1188,99"/>
+<area shape="poly" id="edge14_Node000003_Node000015" title=" " alt="" coords="1189,92,1547,108,1784,125,2024,149,2071,157,2070,162,2024,155,1784,130,1547,113,1189,97"/>
+<area shape="rect" id="Node000016" href="$dataflow__testing_8cpp.html" title="Dataflow Testing of cannonball landing." alt="" coords="531,152,730,192"/>
+<area shape="poly" id="edge15_Node000003_Node000016" title=" " alt="" coords="1049,106,743,155,731,157,730,151,742,149,1049,101"/>
+<area shape="rect" id="Node000017" href="$path__testing_8cpp.html" title="Basis Path Testing of cannonball landing." alt="" coords="755,152,925,192"/>
+<area shape="poly" id="edge16_Node000003_Node000017" title=" " alt="" coords="1066,110,908,154,906,149,1064,105"/>
+<area shape="rect" id="Node000018" href="$slice__testing_8cpp.html" title="Backward Slice Testing of cannonball landing." alt="" coords="950,152,1122,192"/>
+<area shape="poly" id="edge17_Node000003_Node000018" title=" " alt="" coords="1099,115,1058,154,1054,150,1095,111"/>
+<area shape="rect" id="Node000008" href="$boundary__value_8cpp.html" title="Robust Boundary Value Testing of acceleration." alt="" coords="1169,240,1372,280"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1452,192,1321,242,1319,237,1450,187"/>
+<area shape="rect" id="Node000009" href="$decision__table_8cpp.html" title="Reduced Decision Table&#45;Based Testing." alt="" coords="1396,240,1591,280"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="1496,198,1496,240,1491,240,1491,198"/>
+<area shape="rect" id="Node000010" href="$equivalence__class_8cpp.html" title="Strong Robust Equivalence Class Testing." alt="" coords="1615,240,1835,280"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="1539,187,1675,237,1673,242,1537,192"/>
+</map>

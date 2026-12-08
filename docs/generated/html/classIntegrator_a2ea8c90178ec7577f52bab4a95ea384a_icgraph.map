@@ -1,0 +1,37 @@
+<map id="Integrator::integrate" name="Integrator::integrate">
+<area shape="rect" id="Node000001" title="Approximates a definite integral." alt="" coords="360,376,513,401"/>
+<area shape="rect" id="Node000002" href="$classSimulator.html#a5172b3260a6fad4ad8506e67e67071a2" title="Calculates displacement using a numerical integrator." alt="" coords="108,301,312,327"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,373,311,341,271,329,272,324,313,335,396,368"/>
+<area shape="rect" id="Node000016" href="$testing_2oop_2unit_2test_8cpp.html#a7486c1b27f2cee65a15da9ad5cef51d9" title="OU10: Midpoint virtual dispatch." alt="" coords="183,351,237,376"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="346,381,237,369,238,364,346,376"/>
+<area shape="rect" id="Node000017" href="$testing_2oop_2unit_2test_8cpp.html#a948524bb8ac6c5831133be9c36b372f6" title="OU11: Trapezoid virtual dispatch." alt="" coords="183,400,237,425"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="346,401,238,412,237,407,346,396"/>
+<area shape="rect" id="Node000018" href="$testing_2oop_2unit_2test_8cpp.html#a315eacb110a6b9e8e801d1ea01f0fd12" title="OU12: Simpson virtual dispatch." alt="" coords="183,449,237,475"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="394,409,313,439,238,459,237,454,311,434,392,404"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Application entry point." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,290,143,179,104,110,58,44,48,33,52,29,62,40,108,107,148,176,201,288"/>
+<area shape="rect" id="Node000004" href="$coverage__testing_8cpp.html#a5f545ed936799d4aa44d13d0ad61df56" title="CV08: Non&#45;finite initial velocity." alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="192,290,137,201,99,146,58,93,48,82,51,79,62,90,104,143,142,198,197,288"/>
+<area shape="rect" id="Node000005" href="$coverage__testing_8cpp.html#a5a719c105d82b3b551632d22dc5960f7" title="CV09: Non&#45;finite acceleration." alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="188,292,131,224,58,143,47,131,50,128,62,139,135,220,192,288"/>
+<area shape="rect" id="Node000006" href="$coverage__testing_8cpp.html#a5094c32646326d9098d258ed80556621" title="CV10: Non&#45;finite quadratic coefficient." alt="" coords="5,153,60,179"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="181,294,47,181,51,177,184,290"/>
+<area shape="rect" id="Node000007" href="$coverage__testing_8cpp.html#a340be1db62e3a487d5d03cb512dcdb8d" title="CV11: Numerical displacement overflow." alt="" coords="5,203,60,228"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="173,297,56,231,58,226,176,292"/>
+<area shape="rect" id="Node000008" href="$testing_2oop_2integration_2test_8cpp.html#ac9801422a704b4cc1d02e67008c7d28b" title="OI01: Simulator and Midpoint integration." alt="" coords="5,252,60,277"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="150,300,60,275,61,270,151,295"/>
+<area shape="rect" id="Node000009" href="$testing_2oop_2integration_2test_8cpp.html#a69cb5141fe8ae432121058c455674378" title="OI02: Simulator and Trapezoid integration." alt="" coords="5,301,60,327"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="94,317,60,317,60,311,94,311"/>
+<area shape="rect" id="Node000010" href="$testing_2oop_2integration_2test_8cpp.html#aec70d8a5a39e47fb585182bcf3139a24" title="OI03: Simulator and Simpson integration." alt="" coords="5,351,60,376"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="139,333,109,341,61,356,59,351,107,335,137,327"/>
+<area shape="rect" id="Node000011" href="$testing_2oop_2integration_2test_8cpp.html#a5684b8c9966a7a2f5120c4c92cc8bdcc" title="OI04: Runtime replacement of integrators." alt="" coords="5,400,60,425"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="122,334,109,340,94,351,84,362,62,389,49,402,45,398,58,386,80,358,91,347,107,336,120,329"/>
+<area shape="rect" id="Node000012" href="$testing_2oop_2integration_2test_8cpp.html#ab8765c02ac19c5575e74bb5f75fe083a" title="OI05: Integrates object composition, motion calculations and numerical integration." alt="" coords="5,449,60,475"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="116,335,110,340,91,362,83,385,77,410,62,438,51,451,47,447,58,435,72,408,78,383,86,359,106,336,113,331"/>
+<area shape="rect" id="Node000013" href="$testing_2oop_2integration_2test_8cpp.html#a86211da97a2265f765d72902988be070" title="OI06: All numerical methods agree for constant velocity." alt="" coords="5,499,60,524"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="114,336,110,340,95,357,87,373,81,408,78,445,73,466,62,487,52,500,48,497,58,485,68,464,73,444,76,407,82,372,91,354,106,336,111,332"/>
+<area shape="rect" id="Node000014" href="$testing_2oop_2integration_2test_8cpp.html#a757f0978a72a34ed92c93b6548650510" title="OI07: Rejects invalid integration duration." alt="" coords="5,548,60,573"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="114,336,110,340,92,363,82,385,79,408,79,431,80,481,75,508,62,537,52,550,48,546,58,534,70,506,75,480,74,431,74,408,77,384,87,360,106,336,110,332"/>
+<area shape="rect" id="Node000015" href="$testing_2oop_2integration_2test_8cpp.html#a97b1ab4b6bd80d4efb3a3d7a01b0b180" title="OI08: Verifies virtual dispatch using an additional test implementation." alt="" coords="5,597,60,623"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="113,337,110,340,88,369,78,397,76,426,78,455,82,516,77,550,62,586,53,598,48,595,58,583,72,548,76,516,72,455,70,426,73,396,84,366,106,336,109,333"/>
+</map>

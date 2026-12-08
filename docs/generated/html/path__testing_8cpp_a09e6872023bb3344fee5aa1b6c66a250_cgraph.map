@@ -1,0 +1,5 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="P4: Upward launch lands in one step." alt="" coords="5,5,60,31"/>
+<area shape="rect" id="Node000002" href="$classSimulator.html#af8e92ae9ba6a8977178767726d5ee195" title="Simulates vertical cannonball motion." alt="" coords="108,5,309,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,15,95,15,95,21,60,21"/>
+</map>

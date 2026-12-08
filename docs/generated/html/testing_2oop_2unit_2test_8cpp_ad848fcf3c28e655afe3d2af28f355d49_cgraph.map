@@ -1,0 +1,7 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="OU06: Objects maintain independent state." alt="" coords="5,31,60,56"/>
+<area shape="rect" id="Node000002" href="$classSimulator.html#ab950e4582b4d088ce522b3cc55ab587d" title="Returns the contained cannonball." alt="" coords="108,5,295,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,37,103,30,104,35,61,42"/>
+<area shape="rect" id="Node000003" href="$classCannonball.html#af18ad804a1b4331c13119f80ec413fe4" title="Returns the cannonball mass." alt="" coords="122,55,281,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="61,44,109,51,108,57,60,50"/>
+</map>

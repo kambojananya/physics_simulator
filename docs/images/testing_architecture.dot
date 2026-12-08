@@ -1,0 +1,49 @@
+digraph TestingArchitecture {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.3,
+        nodesep=0.3,
+        ranksep=0.6
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        color="black",
+        fontname="Arial"
+    ];
+
+    edge [color="black"];
+
+    Docker [label="Docker Development Environment"];
+    CMake [label="CMake and CTest"];
+    Core [label="Physics Simulator"];
+
+    Unit [label="Initial Unit Tests\n11"];
+    BlackBox [label="Black-box Testing\n62"];
+    WhiteBox [label="White-box Testing\n25"];
+    Integration [label="Integration Testing\n10"];
+    System [label="System Testing\n16"];
+    OOP [label="OOP Testing\n29"];
+    Coverage [label="Coverage Improvement\n14"];
+
+    Results [label="167 Automated Tests"];
+    Reports [label="Coverage and Quality Reports"];
+
+    Docker -> CMake;
+    CMake -> Core;
+
+    Core -> {
+        Unit BlackBox WhiteBox Integration
+        System OOP Coverage
+    };
+
+    {
+        Unit BlackBox WhiteBox Integration
+        System OOP Coverage
+    } -> Results;
+
+    Results -> Reports;
+}
