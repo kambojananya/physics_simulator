@@ -1,0 +1,59 @@
+# Project: Physics Simulator
+# Course: SENG 4110 - Software Testing
+# Author: Ananya
+# Description: Configures the simulator library,
+# executable and automated Google Test suites.
+
+cmake_minimum_required(VERSION 3.16)
+
+project(PhysicsSimulator
+    VERSION 1.0.0
+    LANGUAGES CXX
+)
+
+# Configure C++ standard.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Create the simulator library.
+add_library(PhysicsSimulatorCore
+    Simulator.cpp
+)
+
+target_include_directories(PhysicsSimulatorCore
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_compile_options(PhysicsSimulatorCore PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Create the simulator executable.
+add_executable(simulator
+    main.cpp
+)
+
+target_link_libraries(simulator PRIVATE
+    PhysicsSimulatorCore
+)
+
+# Configure Google Test.
+enable_testing()
+
+find_package(GTest REQUIRED)
+
+add_executable(simulator_test
+    test.cpp
+)
+
+target_link_libraries(simulator_test PRIVATE
+    PhysicsSimulatorCore
+    GTest::gtest_main
+)
+
+include(GoogleTest)
+
+gtest_discover_tests(simulator_test)
