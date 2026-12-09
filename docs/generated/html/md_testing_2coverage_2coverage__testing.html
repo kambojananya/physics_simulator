@@ -93,11 +93,11 @@ $(document).ready(function(){initNavTree('md_testing_2coverage_2coverage__testin
   <div class="headertitle"><div class="title">Code Coverage Analysis</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md53"></a> </p>
-<h1><a class="anchor" id="autotoc_md54"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md158"></a> </p>
+<h1><a class="anchor" id="autotoc_md159"></a>
 Objective</h1>
 <p>Measure the effectiveness of the automated test suites by determining which production source-code statements, functions and branches are exercised during execution.</p>
-<h1><a class="anchor" id="autotoc_md55"></a>
+<h1><a class="anchor" id="autotoc_md160"></a>
 Coverage Tools</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -117,12 +117,12 @@ Coverage Tools</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Docker   </td><td class="markdownTableBodyNone">Provide reproducible execution   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md56"></a>
+<h1><a class="anchor" id="autotoc_md161"></a>
 Coverage Metrics</h1>
 <p>Line coverage measures the proportion of executable source-code lines exercised.</p>
 <p>Function coverage measures the proportion of functions executed during testing.</p>
 <p>Branch coverage measures the proportion of recorded decision outcomes exercised.</p>
-<h1><a class="anchor" id="autotoc_md57"></a>
+<h1><a class="anchor" id="autotoc_md162"></a>
 Coverage Scope</h1>
 <p>Production files:</p>
 <ul>
@@ -133,7 +133,7 @@ Coverage Scope</h1>
 <li><a class="el" href="main_8cpp.html" title="Command-line interface for the physics simulator.">main.cpp</a></li>
 </ul>
 <p>Test implementations and third-party libraries are excluded from the reports.</p>
-<h1><a class="anchor" id="autotoc_md58"></a>
+<h1><a class="anchor" id="autotoc_md163"></a>
 Proposed Coverage Targets</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -146,7 +146,7 @@ Proposed Coverage Targets</h1>
 <td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">85% or higher   </td></tr>
 </table>
 <p>These are project quality objectives.</p>
-<h1><a class="anchor" id="autotoc_md59"></a>
+<h1><a class="anchor" id="autotoc_md164"></a>
 Methodology</h1>
 <ol type="1">
 <li>Enable GCC coverage instrumentation.</li>
@@ -160,14 +160,14 @@ Methodology</h1>
 <li>Add targeted tests when necessary.</li>
 <li>Repeat coverage analysis.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md60"></a>
+<h1><a class="anchor" id="autotoc_md165"></a>
 Execution</h1>
 <p>From the project root: </p><pre class="fragment">docker run --rm \
     --user "$(id -u):$(id -g)" \
     -v "$(pwd):/project" \
     seng4110:projectf \
     bash testing/coverage/run_coverage.sh
-</pre> <h1><a class="anchor" id="autotoc_md61"></a>
+</pre> <h1><a class="anchor" id="autotoc_md166"></a>
 Results</h1>
 <ul>
 <li><a href="coverage_summary.txt">Coverage summary</a></li>
@@ -177,7 +177,7 @@ Results</h1>
 <li><a href="lcov_report/index.html">LCOV HTML report</a></li>
 <li><a href="test_results.txt">Automated test results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md62"></a>
+<h1><a class="anchor" id="autotoc_md167"></a>
 Limitations</h1>
 <p>High coverage does not prove that the software is defect-free or that all possible inputs have been tested.</p>
 <p>Branch coverage can include compiler-generated branches associated with exception handling and other C++ implementation details. </p>

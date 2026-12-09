@@ -93,16 +93,16 @@ $(document).ready(function(){initNavTree('md_testing_2ci__cd_2ci__cd.html',''); 
   <div class="headertitle"><div class="title">Continuous Integration and Continuous Delivery</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md41"></a> </p>
-<h1><a class="anchor" id="autotoc_md42"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md146"></a> </p>
+<h1><a class="anchor" id="autotoc_md147"></a>
 Objective</h1>
 <p>Automate compilation, regression testing, code quality, coverage analysis, documentation and software distribution.</p>
-<h1><a class="anchor" id="autotoc_md43"></a>
+<h1><a class="anchor" id="autotoc_md148"></a>
 Development Environment</h1>
 <p>The pipeline uses a prebuilt Ubuntu 24.04 Docker image published to the TRU GitLab Container Registry.</p>
 <p>Image: </p><pre class="fragment">registry.eng.tru.ca/seng4110-akamboj/projectf:v1
 </pre><p> The image contains the required development dependencies, avoiding repeated package installation during pipeline jobs.</p>
-<h1><a class="anchor" id="autotoc_md44"></a>
+<h1><a class="anchor" id="autotoc_md149"></a>
 Pipeline Stages</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -120,7 +120,7 @@ Pipeline Stages</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Package   </td><td class="markdownTableBodyNone">software_package   </td><td class="markdownTableBodyNone">Package generation and verification   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md45"></a>
+<h1><a class="anchor" id="autotoc_md150"></a>
 Pipeline Workflow</h1>
 <pre class="fragment">Git Push
     |
@@ -141,25 +141,25 @@ Documentation
     |
     v
 Software Packaging
-</pre> <h1><a class="anchor" id="autotoc_md46"></a>
+</pre> <h1><a class="anchor" id="autotoc_md151"></a>
 Continuous Integration</h1>
 <p>Repository changes trigger automated compilation, testing and code-quality verification.</p>
 <p>Mandatory job failures prevent subsequent stages from proceeding.</p>
-<h1><a class="anchor" id="autotoc_md47"></a>
+<h1><a class="anchor" id="autotoc_md152"></a>
 Continuous Delivery</h1>
 <p>CPack generates Debian and TAR.GZ packages.</p>
 <p>Ten package verification checks examine installation, execution, documentation, removal and integrity.</p>
 <p>Generated packages are retained as GitLab artifacts.</p>
-<h1><a class="anchor" id="autotoc_md48"></a>
+<h1><a class="anchor" id="autotoc_md153"></a>
 Test Reporting</h1>
 <p>CTest generates JUnit XML reports for displaying individual test results in GitLab.</p>
-<h1><a class="anchor" id="autotoc_md49"></a>
+<h1><a class="anchor" id="autotoc_md154"></a>
 Infrastructure Challenges</h1>
 <p>The original Ubuntu-based pipeline encountered repository signature verification failures.</p>
 <p>Runner diagnostics identified 100 percent storage utilization and zero available disk space.</p>
 <p>A prebuilt Docker image was subsequently published to the TRU Container Registry to avoid repeated dependency installation.</p>
 <p>LCOV compatibility issues were addressed using targeted metadata and unused-pattern handling.</p>
-<h1><a class="anchor" id="autotoc_md50"></a>
+<h1><a class="anchor" id="autotoc_md155"></a>
 Quality Gates</h1>
 <ul>
 <li>Successful compilation.</li>
@@ -170,11 +170,11 @@ Quality Gates</h1>
 <li>Doxygen documentation without warnings.</li>
 <li>Successful package verification.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md51"></a>
+<h1><a class="anchor" id="autotoc_md156"></a>
 Limitations</h1>
 <p>Continuous delivery produces downloadable packages rather than automatically deploying to production.</p>
 <p>Pipeline execution depends on the availability and resources of the GitLab runner.</p>
-<h1><a class="anchor" id="autotoc_md52"></a>
+<h1><a class="anchor" id="autotoc_md157"></a>
 Evidence</h1>
 <ul>
 <li><a href="../../.gitlab-ci.yml">Pipeline Configuration</a></li>

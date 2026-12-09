@@ -1,4 +1,19 @@
 var searchData=
 [
-  ['3_20use_20case_20diagram_0',['3. Use Case Diagram',['../md_docs_2use__cases.html#autotoc_md215',1,'']]]
+  ['3_20assumptions_20and_20constraints_0',['3 assumptions and constraints',['../md_testing_2black__box_2boundary__value.html#autotoc_md5',1,'3. Assumptions and Constraints'],['../md_testing_2black__box_2decision__table.html#autotoc_md35',1,'3. Assumptions and Constraints'],['../md_testing_2black__box_2equivalence__class.html#autotoc_md76',1,'3. Assumptions and Constraints']]],
+  ['3_20extended_20entry_20decision_20table_1',['4.3 Extended-Entry Decision Table',['../md_testing_2black__box_2decision__table.html#autotoc_md39',1,'']]],
+  ['3_20invalid_20force_3a_20d03_2',['14.3 Invalid Force: D03',['../md_testing_2black__box_2decision__table.html#autotoc_md62',1,'']]],
+  ['3_20invalid_20fractional_20mass_3a_20s11_3',['12.3 Invalid Fractional Mass: S11',['../md_testing_2black__box_2special__cases.html#autotoc_md138',1,'']]],
+  ['3_20invalid_20signed_20drag_4',['10.3 Invalid Signed Drag',['../md_testing_2black__box_2decision__table.html#autotoc_md50',1,'']]],
+  ['3_20mass_20class_20m3_3a_20invalid_20upper_20mass_5',['10.3 Mass Class M3: Invalid Upper Mass',['../md_testing_2black__box_2equivalence__class.html#autotoc_md98',1,'']]],
+  ['3_20meaning_20of_20don_20t_20care_20entries_6',['11.3 Meaning of Don&apos;t-Care Entries',['../md_testing_2black__box_2decision__table.html#autotoc_md55',1,'']]],
+  ['3_20objective_7',['3. Objective',['../md_testing_2black__box_2special__cases.html#autotoc_md118',1,'']]],
+  ['3_20positive_20infinity_8',['5.3 Positive Infinity',['../md_testing_2black__box_2special__cases.html#autotoc_md123',1,'']]],
+  ['3_20signed_20drag_20classes_9',['4.3 Signed Drag Classes',['../md_testing_2black__box_2equivalence__class.html#autotoc_md80',1,'']]],
+  ['3_20signed_20drag_20force_10',['3 signed drag force',['../md_testing_2black__box_2boundary__value.html#autotoc_md10',1,'5.3 Signed Drag Force'],['../md_testing_2black__box_2equivalence__class.html#autotoc_md84',1,'5.3 Signed Drag Force']]],
+  ['3_20two_20invalid_20inputs_3a_20e02_11',['12.3 Two Invalid Inputs: E02',['../md_testing_2black__box_2equivalence__class.html#autotoc_md103',1,'']]],
+  ['3_20use_20case_20diagram_12',['3. Use Case Diagram',['../md_docs_2use__cases.html#autotoc_md320',1,'']]],
+  ['3_20valid_20fractional_20inputs_13',['10.3 Valid Fractional Inputs',['../md_testing_2black__box_2special__cases.html#autotoc_md133',1,'']]],
+  ['3_20weak_20robust_20ect_14',['7.3 Weak Robust ECT',['../md_testing_2black__box_2equivalence__class.html#autotoc_md89',1,'']]],
+  ['3_3a_20minimum_20force_20b09_15',['Example 3: Minimum Force (B09)',['../md_testing_2black__box_2boundary__value.html#autotoc_md20',1,'']]]
 ];

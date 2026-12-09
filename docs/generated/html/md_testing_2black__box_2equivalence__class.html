@@ -93,80 +93,461 @@ $(document).ready(function(){initNavTree('md_testing_2black__box_2equivalence__c
   <div class="headertitle"><div class="title">Strong Robust Equivalence Class Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md23"></a> </p>
-<h1><a class="anchor" id="autotoc_md24"></a>
-Function Under Test</h1>
-<p>Simulator::calculateAcceleration(mass, force, drag)</p>
-<h1><a class="anchor" id="autotoc_md25"></a>
-Objective</h1>
-<p>Verify the acceleration function using representative values from all combinations of valid and invalid finite numeric equivalence classes.</p>
-<h1><a class="anchor" id="autotoc_md26"></a>
-Mathematical Specification</h1>
-<p>a = (force + drag) / mass - 9.81</p>
-<h1><a class="anchor" id="autotoc_md27"></a>
-Equivalence Classes</h1>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Condition   </th><th class="markdownTableHeadRight">Representative   </th><th class="markdownTableHeadNone">Validity    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">M1   </td><td class="markdownTableBodyNone">Mass &lt; 5   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">M2   </td><td class="markdownTableBodyNone">5 &lt;= Mass &lt;= 50   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyNone">Valid    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">M3   </td><td class="markdownTableBodyNone">Mass &gt; 50   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">F1   </td><td class="markdownTableBodyNone">Force &lt; 0   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">F2   </td><td class="markdownTableBodyNone">0 &lt;= Force &lt;= 1000   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyNone">Valid    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">F3   </td><td class="markdownTableBodyNone">Force &gt; 1000   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">D1   </td><td class="markdownTableBodyNone">Drag &lt; -100   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">D2   </td><td class="markdownTableBodyNone">-100 &lt;= Drag &lt;= 100   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyNone">Valid    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">D3   </td><td class="markdownTableBodyNone">Drag &gt; 100   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
-</table>
-<h1><a class="anchor" id="autotoc_md28"></a>
-Method Selection</h1>
-<p>Strong Robust ECT was selected because it considers all combinations of valid and invalid equivalence classes under the multiple-fault assumption.</p>
-<p>Robust BVT already evaluates individual boundary conditions under the single-fault assumption. Strong Robust ECT complements this approach by evaluating multiple invalid inputs simultaneously.</p>
-<h1><a class="anchor" id="autotoc_md29"></a>
-Number of Test Cases</h1>
-<p>3 x 3 x 3 = 27 test cases.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Category   </th><th class="markdownTableHeadRight">Number of cases    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">All inputs valid   </td><td class="markdownTableBodyRight">1    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">One invalid input   </td><td class="markdownTableBodyRight">6    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Two invalid inputs   </td><td class="markdownTableBodyRight">12    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Three invalid inputs   </td><td class="markdownTableBodyRight">8    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">27   </td></tr>
-</table>
-<h1><a class="anchor" id="autotoc_md30"></a>
-Expected Results</h1>
-<p>Only the combination M2, F2 and D2 is valid.</p>
-<p>For test case E14:</p>
-<p>Mass = 30 kg Force = 600 N Drag = -20 N</p>
-<p>Expected acceleration = 9.523333333333 m/s^2.</p>
-<p>All other combinations must throw std::invalid_argument.</p>
-<h1><a class="anchor" id="autotoc_md31"></a>
-Test Oracle</h1>
-<p>Expected acceleration is calculated independently from the mathematical specification.</p>
-<p>Numerical comparisons use a tolerance of 1e-9.</p>
-<p>Non-finite floating-point inputs are addressed separately through special case testing.</p>
-<h1><a class="anchor" id="autotoc_md32"></a>
-Implementation and Results</h1>
+<div class="textblock"><p><a class="anchor" id="autotoc_md71"></a> </p>
+<h1><a class="anchor" id="autotoc_md72"></a>
+1. Introduction</h1>
+<p>Equivalence Class Testing (ECT) is a black-box testing technique that divides input domains into partitions whose members are expected to receive equivalent treatment from the software.</p>
+<p>Instead of testing every possible input, representative values are selected from each equivalence class.</p>
+<p>For this function, equivalent treatment refers to input acceptance or rejection. Valid values do not necessarily produce identical numerical acceleration.</p>
+<h1><a class="anchor" id="autotoc_md73"></a>
+2. Function Under Test</h1>
+<p><code>Simulator::calculateAcceleration(mass, force, drag)</code></p>
+<h2><a class="anchor" id="autotoc_md74"></a>
+Source Code</h2>
 <ul>
-<li><a href="equivalence_class.cpp">C++ implementation</a></li>
-<li><a href="test_data/strong_robust.txt">External test data</a></li>
-<li><a href="ect_results.txt">Execution results</a> </li>
+<li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
 </ul>
+<h2><a class="anchor" id="autotoc_md75"></a>
+Mathematical Specification</h2>
+<p>Based on Newton's second law: </p><pre class="fragment">ma = F + Fd + mg
+</pre><p> Therefore: </p><pre class="fragment">a = (F + Fd) / m + g
+</pre><p> For this simulator: </p><pre class="fragment">a = (force + drag) / mass - 9.81
+</pre> <table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Variable   </th><th class="markdownTableHeadNone">Description   </th><th class="markdownTableHeadNone">Unit    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">m   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass   </td><td class="markdownTableBodyNone">kg    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">External force   </td><td class="markdownTableBodyNone">N    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Fd   </td><td class="markdownTableBodyNone">Signed drag force   </td><td class="markdownTableBodyNone">N    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">Gravitational acceleration   </td><td class="markdownTableBodyNone">m/s^2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">a   </td><td class="markdownTableBodyNone">Vertical acceleration   </td><td class="markdownTableBodyNone">m/s^2   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md76"></a>
+3. Assumptions and Constraints</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Motion occurs in one vertical dimension.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Gravity is constant at -9.81 m/s^2.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">All input parameters are doubles.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Mass is valid within [5, 50] kg.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">External force is valid within [0, 1000] N.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Signed drag is valid within [-100, 100] N.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">All range boundaries are inclusive.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">All inputs must be finite.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Invalid inputs throw std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">One representative is selected from each class.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Multiple invalid inputs may occur simultaneously.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Equivalence classes are disjoint and collectively cover the finite input domain.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">Non-finite values are tested separately.   </td></tr>
+</table>
+<p>The numerical ranges are simulator design constraints.</p>
+<p>The input partitions are defined independently for mass, force and drag.</p>
+<p>No additional relationship between the three inputs is imposed by the acceleration function.</p>
+<h1><a class="anchor" id="autotoc_md77"></a>
+4. Equivalence Class Partitioning</h1>
+<p>Each finite input domain is divided into three equivalence classes:</p>
+<ul>
+<li>Invalid lower class.</li>
+<li>Valid class.</li>
+<li>Invalid upper class.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md78"></a>
+4.1 Mass Classes</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Condition   </th><th class="markdownTableHeadRight">Representative (kg)   </th><th class="markdownTableHeadNone">Validity    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M1   </td><td class="markdownTableBodyNone">m &lt; 5   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">M2   </td><td class="markdownTableBodyNone">5 &lt;= m &lt;= 50   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyNone">Valid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M3   </td><td class="markdownTableBodyNone">m &gt; 50   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md79"></a>
+4.2 External Force Classes</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Condition   </th><th class="markdownTableHeadRight">Representative (N)   </th><th class="markdownTableHeadNone">Validity    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F1   </td><td class="markdownTableBodyNone">F &lt; 0   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F2   </td><td class="markdownTableBodyNone">0 &lt;= F &lt;= 1000   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyNone">Valid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F3   </td><td class="markdownTableBodyNone">F &gt; 1000   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md80"></a>
+4.3 Signed Drag Classes</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Condition   </th><th class="markdownTableHeadRight">Representative (N)   </th><th class="markdownTableHeadNone">Validity    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D1   </td><td class="markdownTableBodyNone">Fd &lt; -100   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">D2   </td><td class="markdownTableBodyNone">-100 &lt;= Fd &lt;= 100   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyNone">Valid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D3   </td><td class="markdownTableBodyNone">Fd &gt; 100   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md81"></a>
+5. Equivalence Class Number Lines</h1>
+<p>The following diagrams are schematic and are not drawn to numerical scale.</p>
+<p>The boundary values belong to the valid classes. The marked representative values are the actual values used in the external test data.</p>
+<h2><a class="anchor" id="autotoc_md82"></a>
+5.1 Mass</h2>
+<pre class="fragment">M1: Invalid       M2: Valid       M3: Invalid
+
+      2        5       30      50       75
+&lt;-----x--------[-------x-------]--------x-----&gt;
+
+M1 = (-infinity, 5)
+M2 = [5, 50]
+M3 = (50, infinity)
+</pre> <h2><a class="anchor" id="autotoc_md83"></a>
+5.2 External Force</h2>
+<pre class="fragment">F1: Invalid       F2: Valid       F3: Invalid
+
+     -50       0      600     1000     1500
+&lt;-----x--------[-------x-------]--------x-----&gt;
+
+F1 = (-infinity, 0)
+F2 = [0, 1000]
+F3 = (1000, infinity)
+</pre> <h2><a class="anchor" id="autotoc_md84"></a>
+5.3 Signed Drag Force</h2>
+<pre class="fragment">D1: Invalid       D2: Valid       D3: Invalid
+
+    -150     -100      -20     100      150
+&lt;-----x--------[-------x-------]--------x-----&gt;
+
+D1 = (-infinity, -100)
+D2 = [-100, 100]
+D3 = (100, infinity)
+</pre><p> Legend: </p><pre class="fragment">x = Selected representative
+[ = Inclusive lower boundary
+] = Inclusive upper boundary
+</pre><p> The infinity notation represents unbounded intervals of finite values, not floating-point infinity inputs.</p>
+<h1><a class="anchor" id="autotoc_md85"></a>
+6. Representative Value Selection</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadRight">Representative   </th><th class="markdownTableHeadNone">Justification    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Finite mass below the permitted minimum.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">M2   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyNone">Interior value within the valid mass interval.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">M3   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyNone">Finite mass above the permitted maximum.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F1   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyNone">Finite force below the permitted minimum.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F2   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyNone">Interior value within the valid force interval.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F3   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyNone">Finite force above the permitted maximum.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D1   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyNone">Finite drag below the permitted minimum.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">D2   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyNone">Interior negative value within the valid drag interval.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D3   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyNone">Finite drag above the permitted maximum.   </td></tr>
+</table>
+<p>Representative values are deliberately selected away from the boundaries because individual boundary values are already examined by Robust Boundary Value Testing.</p>
+<p>The representatives are not required to be exact midpoints of their equivalence classes.</p>
+<h1><a class="anchor" id="autotoc_md86"></a>
+7. Equivalence Class Testing Approaches</h1>
+<p>Four common approaches are considered.</p>
+<h2><a class="anchor" id="autotoc_md87"></a>
+7.1 Weak Normal ECT</h2>
+<p>Uses valid equivalence classes under the single-fault assumption.</p>
+<p>For the current partitions, each input has one valid equivalence class. </p><pre class="fragment">Number of tests = max(1, 1, 1)
+                = 1
+</pre> <h2><a class="anchor" id="autotoc_md88"></a>
+7.2 Strong Normal ECT</h2>
+<p>Uses the Cartesian product of valid equivalence classes under the multiple-fault assumption. </p><pre class="fragment">Number of tests = 1 x 1 x 1
+                = 1
+</pre> <h2><a class="anchor" id="autotoc_md89"></a>
+7.3 Weak Robust ECT</h2>
+<p>Includes valid and invalid equivalence classes under the single-fault assumption.</p>
+<p>One input is invalid at a time while the remaining inputs are valid. </p><pre class="fragment">Number of tests = 1 + 2 + 2 + 2
+                = 7
+</pre> <h2><a class="anchor" id="autotoc_md90"></a>
+7.4 Strong Robust ECT</h2>
+<p>Uses the Cartesian product of valid and invalid equivalence classes under the multiple-fault assumption. </p><pre class="fragment">Number of tests = 3 x 3 x 3
+                = 27
+</pre> <h2><a class="anchor" id="autotoc_md91"></a>
+7.5 Technique Comparison</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadRight">Valid Cases   </th><th class="markdownTableHeadRight">Invalid Cases   </th><th class="markdownTableHeadRight">Total    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Weak Normal   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Strong Normal   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Weak Robust   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">6   </td><td class="markdownTableBodyRight">7    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Strong Robust   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">26   </td><td class="markdownTableBodyRight">27   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md92"></a>
+8. Method Selection</h1>
+<p>Strong Robust ECT was selected because the simulator must reject invalid input combinations, including situations where multiple input parameters are invalid simultaneously.</p>
+<p>Robust BVT examines individual boundary conditions under the single-fault assumption.</p>
+<p>Strong Robust ECT complements that technique by examining every combination of the selected finite numeric equivalence classes.</p>
+<h1><a class="anchor" id="autotoc_md93"></a>
+9. Test Case Derivation</h1>
+<p>The selected class sets are: </p><pre class="fragment">M = {M1, M2, M3}
+F = {F1, F2, F3}
+D = {D1, D2, D3}
+</pre><p> The test suite is derived from the Cartesian product: </p><pre class="fragment">M x F x D
+</pre><p> Therefore: </p><pre class="fragment">N = 3 x 3 x 3
+  = 27 test cases
+</pre> <h2><a class="anchor" id="autotoc_md94"></a>
+9.1 Distribution by Invalid Input Count</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Invalid Inputs   </th><th class="markdownTableHeadNone">Derivation   </th><th class="markdownTableHeadRight">Cases    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Zero   </td><td class="markdownTableBodyNone">1 x 1 x 1   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">One   </td><td class="markdownTableBodyNone">3 x 2   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Two   </td><td class="markdownTableBodyNone">3 x 2 x 2   </td><td class="markdownTableBodyRight">12    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Three   </td><td class="markdownTableBodyNone">2 x 2 x 2   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone">1 + 6 + 12 + 8   </td><td class="markdownTableBodyRight">27   </td></tr>
+</table>
+<p>Only M2, F2 and D2 form an entirely valid input combination.</p>
+<h1><a class="anchor" id="autotoc_md95"></a>
+10. Combination Matrices</h1>
+<p>Rows represent external force classes. Columns represent signed drag classes.</p>
+<h2><a class="anchor" id="autotoc_md96"></a>
+10.1 Mass Class M1: Invalid Lower Mass</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Force / Drag   </th><th class="markdownTableHeadNone">D1   </th><th class="markdownTableHeadNone">D2   </th><th class="markdownTableHeadNone">D3    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F1   </td><td class="markdownTableBodyNone">E01 Invalid   </td><td class="markdownTableBodyNone">E02 Invalid   </td><td class="markdownTableBodyNone">E03 Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F2   </td><td class="markdownTableBodyNone">E04 Invalid   </td><td class="markdownTableBodyNone">E05 Invalid   </td><td class="markdownTableBodyNone">E06 Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F3   </td><td class="markdownTableBodyNone">E07 Invalid   </td><td class="markdownTableBodyNone">E08 Invalid   </td><td class="markdownTableBodyNone">E09 Invalid   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md97"></a>
+10.2 Mass Class M2: Valid Mass</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Force / Drag   </th><th class="markdownTableHeadNone">D1   </th><th class="markdownTableHeadNone">D2   </th><th class="markdownTableHeadNone">D3    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F1   </td><td class="markdownTableBodyNone">E10 Invalid   </td><td class="markdownTableBodyNone">E11 Invalid   </td><td class="markdownTableBodyNone">E12 Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F2   </td><td class="markdownTableBodyNone">E13 Invalid   </td><td class="markdownTableBodyNone">E14 Valid   </td><td class="markdownTableBodyNone">E15 Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F3   </td><td class="markdownTableBodyNone">E16 Invalid   </td><td class="markdownTableBodyNone">E17 Invalid   </td><td class="markdownTableBodyNone">E18 Invalid   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md98"></a>
+10.3 Mass Class M3: Invalid Upper Mass</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Force / Drag   </th><th class="markdownTableHeadNone">D1   </th><th class="markdownTableHeadNone">D2   </th><th class="markdownTableHeadNone">D3    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F1   </td><td class="markdownTableBodyNone">E19 Invalid   </td><td class="markdownTableBodyNone">E20 Invalid   </td><td class="markdownTableBodyNone">E21 Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">F2   </td><td class="markdownTableBodyNone">E22 Invalid   </td><td class="markdownTableBodyNone">E23 Invalid   </td><td class="markdownTableBodyNone">E24 Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F3   </td><td class="markdownTableBodyNone">E25 Invalid   </td><td class="markdownTableBodyNone">E26 Invalid   </td><td class="markdownTableBodyNone">E27 Invalid   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md99"></a>
+11. Complete Test Cases</h1>
+<p>Expected numerical acceleration is expressed in m/s^2.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Classes   </th><th class="markdownTableHeadRight">Mass   </th><th class="markdownTableHeadRight">Force   </th><th class="markdownTableHeadRight">Drag   </th><th class="markdownTableHeadRight">Invalid Inputs   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E01   </td><td class="markdownTableBodyNone">M1 F1 D1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E02   </td><td class="markdownTableBodyNone">M1 F1 D2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E03   </td><td class="markdownTableBodyNone">M1 F1 D3   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E04   </td><td class="markdownTableBodyNone">M1 F2 D1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E05   </td><td class="markdownTableBodyNone">M1 F2 D2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E06   </td><td class="markdownTableBodyNone">M1 F2 D3   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E07   </td><td class="markdownTableBodyNone">M1 F3 D1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E08   </td><td class="markdownTableBodyNone">M1 F3 D2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E09   </td><td class="markdownTableBodyNone">M1 F3 D3   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E10   </td><td class="markdownTableBodyNone">M2 F1 D1   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E11   </td><td class="markdownTableBodyNone">M2 F1 D2   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E12   </td><td class="markdownTableBodyNone">M2 F1 D3   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E13   </td><td class="markdownTableBodyNone">M2 F2 D1   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E14   </td><td class="markdownTableBodyNone">M2 F2 D2   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">9.523333    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E15   </td><td class="markdownTableBodyNone">M2 F2 D3   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E16   </td><td class="markdownTableBodyNone">M2 F3 D1   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E17   </td><td class="markdownTableBodyNone">M2 F3 D2   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E18   </td><td class="markdownTableBodyNone">M2 F3 D3   </td><td class="markdownTableBodyRight">30   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E19   </td><td class="markdownTableBodyNone">M3 F1 D1   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E20   </td><td class="markdownTableBodyNone">M3 F1 D2   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E21   </td><td class="markdownTableBodyNone">M3 F1 D3   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E22   </td><td class="markdownTableBodyNone">M3 F2 D1   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E23   </td><td class="markdownTableBodyNone">M3 F2 D2   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E24   </td><td class="markdownTableBodyNone">M3 F2 D3   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">600   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E25   </td><td class="markdownTableBodyNone">M3 F3 D1   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">-150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E26   </td><td class="markdownTableBodyNone">M3 F3 D2   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">-20   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E27   </td><td class="markdownTableBodyNone">M3 F3 D3   </td><td class="markdownTableBodyRight">75   </td><td class="markdownTableBodyRight">1500   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md100"></a>
+12. Test Oracle</h1>
+<p>A test oracle determines whether the actual software behaviour matches the expected behaviour.</p>
+<h2><a class="anchor" id="autotoc_md101"></a>
+12.1 All Valid Inputs: E14</h2>
+<pre class="fragment">Mass = 30 kg
+Force = 600 N
+Drag = -20 N
+
+a = (600 - 20) / 30 - 9.81
+  = 580 / 30 - 9.81
+  = 19.333333333333 - 9.81
+  = 9.523333333333 m/s^2
+</pre><p> Expected result: </p><pre class="fragment">9.523333333333 m/s^2
+</pre> <h2><a class="anchor" id="autotoc_md102"></a>
+12.2 One Invalid Input: E05</h2>
+<pre class="fragment">Mass = 2 kg       Invalid
+Force = 600 N     Valid
+Drag = -20 N      Valid
+</pre><p> Expected result: </p><pre class="fragment">std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md103"></a>
+12.3 Two Invalid Inputs: E02</h2>
+<pre class="fragment">Mass = 2 kg       Invalid
+Force = -50 N     Invalid
+Drag = -20 N      Valid
+</pre><p> Expected result: </p><pre class="fragment">std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md104"></a>
+12.4 Three Invalid Inputs: E27</h2>
+<pre class="fragment">Mass = 75 kg      Invalid
+Force = 1500 N    Invalid
+Drag = 150 N      Invalid
+</pre><p> Expected result: </p><pre class="fragment">std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md105"></a>
+12.5 Validation Order</h2>
+<p>The implementation validates mass first, followed by external force and signed drag.</p>
+<p>When multiple inputs are invalid, the first invalid parameter encountered causes an exception.</p>
+<p>The test oracle verifies the exception type. It does not verify the exception message or require all invalid parameters to be reported.</p>
+<h2><a class="anchor" id="autotoc_md106"></a>
+12.6 Numerical Precision</h2>
+<p>Valid numerical results are compared using Google Test EXPECT_NEAR with an absolute tolerance of 1e-9.</p>
+<p>The documentation table uses rounded values. The external test data retains greater precision.</p>
+<h1><a class="anchor" id="autotoc_md107"></a>
+13. Test Implementation</h1>
+<p>The <a class="el" href="classStrongRobustECT.html" title="Parameterized fixture for equivalence class testing.">StrongRobustECT</a> parameterized fixture loads 27 cases from strong_robust.txt.</p>
+<p>Each external record contains: </p><pre class="fragment">TestID Mass Force Drag ExpectedResult
+</pre><p> The shared <a class="el" href="TestData_8hpp.html" title="Common utilities for black-box testing.">TestData.hpp</a> utility:</p>
+<ul>
+<li>Opens and reads the external test data file.</li>
+<li>Rejects malformed records and extra columns.</li>
+<li>Verifies that the expected number of cases is loaded.</li>
+<li>Uses EXPECT_THROW for invalid input combinations.</li>
+<li>Uses EXPECT_NEAR for valid numerical results.</li>
+<li>Associates each assertion with its test identifier.</li>
+</ul>
+<p>The tests are registered with CTest using the ect label.</p>
+<h2><a class="anchor" id="autotoc_md108"></a>
+Implementation Files</h2>
+<ul>
+<li><a href="equivalence_class.cpp">ECT implementation</a></li>
+<li><a href="TestData.hpp">Shared test utilities</a></li>
+<li><a href="test_data/strong_robust.txt">External test data</a></li>
+<li><a href="CMakeLists.txt">CMake configuration</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md109"></a>
+14. Test Execution</h1>
+<p>From the repository root, using the documented development environment: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+ctest --test-dir build -L "^ect$" --output-on-failure
+</pre><p> Alternatively, run the Google Test executable: </p><pre class="fragment">./build/testing/black_box/equivalence_class_test
+</pre> <h1><a class="anchor" id="autotoc_md110"></a>
+15. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Planned cases   </td><td class="markdownTableBodyRight">27    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed cases   </td><td class="markdownTableBodyRight">27    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">27    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Valid combinations   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Invalid combinations   </td><td class="markdownTableBodyRight">26    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100%    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Selected class combinations exercised   </td><td class="markdownTableBodyRight">27/27   </td></tr>
+</table>
+<ul>
+<li><a href="ect_results.txt">Execution results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md111"></a>
+16. Coverage and Limitations</h1>
+<p>The suite exercises every combination of the nine selected finite numeric equivalence classes across the three input parameters.</p>
+<p>This provides complete coverage of the defined class combinations, not exhaustive coverage of every possible numeric input.</p>
+<p>Limitations:</p>
+<ul>
+<li>Only one representative is selected per class.</li>
+<li>Valid values can produce different numerical results.</li>
+<li>Only one entirely valid combination is examined.</li>
+<li>Exact boundary values are tested separately by BVT.</li>
+<li>NaN and infinity are tested separately.</li>
+<li>Exception messages are not verified.</li>
+<li>Fail-fast validation can mask later invalid inputs.</li>
+<li>Passing every class combination does not prove correctness for every value within each class.</li>
+</ul>
+<p>The suite complements Robust Boundary Value Testing, Decision Table Testing and Special Case Testing.</p>
+<h1><a class="anchor" id="autotoc_md112"></a>
+17. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Equivalence Class Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

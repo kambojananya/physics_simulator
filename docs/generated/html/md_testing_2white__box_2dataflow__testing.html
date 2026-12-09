@@ -93,17 +93,17 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2dataflow__test
   <div class="headertitle"><div class="title">Dataflow Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md134"></a> </p>
-<h1><a class="anchor" id="autotoc_md135"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md239"></a> </p>
+<h1><a class="anchor" id="autotoc_md240"></a>
 Function Under Test</h1>
 <p>Simulator::simulateLanding(height, velocity)</p>
-<h1><a class="anchor" id="autotoc_md136"></a>
+<h1><a class="anchor" id="autotoc_md241"></a>
 Objective</h1>
 <p>Verify the correct definition, use and propagation of variables throughout the landing simulation.</p>
-<h1><a class="anchor" id="autotoc_md137"></a>
+<h1><a class="anchor" id="autotoc_md242"></a>
 Selected Criterion</h1>
 <p>The test design targets All-uses coverage by considering computational uses and predicate uses of reachable variable definitions.</p>
-<h1><a class="anchor" id="autotoc_md138"></a>
+<h1><a class="anchor" id="autotoc_md243"></a>
 Terminology</h1>
 <ul>
 <li>D: Definition of a variable.</li>
@@ -111,7 +111,7 @@ Terminology</h1>
 <li>P-use: Predicate use.</li>
 <li>DU association: A definition reaching a use without an intervening redefinition.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md139"></a>
+<h1><a class="anchor" id="autotoc_md244"></a>
 Definition-Use Table</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -143,7 +143,7 @@ Definition-Use Table</h1>
 </table>
 <p>Predicate uses are associated with the outgoing true and false decision edges.</p>
 <p>Read-modify-write statements contain both a computational use and a new definition.</p>
-<h1><a class="anchor" id="autotoc_md140"></a>
+<h1><a class="anchor" id="autotoc_md245"></a>
 Principal DU Associations</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -189,7 +189,7 @@ Principal DU Associations</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">DU20   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">C   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md141"></a>
+<h1><a class="anchor" id="autotoc_md246"></a>
 Dataflow Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -211,7 +211,7 @@ Dataflow Test Cases</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">Final definitions reach output   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md142"></a>
+<h1><a class="anchor" id="autotoc_md247"></a>
 Traceability Matrix</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -233,7 +233,7 @@ Traceability Matrix</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyNone">DU01-DU03, DU05, DU07-DU20   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md143"></a>
+<h1><a class="anchor" id="autotoc_md248"></a>
 Test Oracle</h1>
 <p>Expected landing time and velocity are calculated using analytical constant-acceleration equations.</p>
 <p>Landing time:</p>
@@ -242,7 +242,7 @@ Test Oracle</h1>
 <p>vf = -sqrt(v^2 + 2gh)</p>
 <p>The final ground position is zero.</p>
 <p>The expected number of simulation steps is the ceiling of the landing time divided by the time step, except for immediate-return scenarios.</p>
-<h1><a class="anchor" id="autotoc_md144"></a>
+<h1><a class="anchor" id="autotoc_md249"></a>
 Coverage</h1>
 <p>The test suite exercises:</p>
 <ul>
@@ -255,7 +255,7 @@ Coverage</h1>
 </ul>
 <p>All 20 listed principal DU associations are addressed by the test design.</p>
 <p>This is a source-level analysis, not an instrumented measurement of complete All-uses coverage for every statement and variable.</p>
-<h1><a class="anchor" id="autotoc_md145"></a>
+<h1><a class="anchor" id="autotoc_md250"></a>
 Implementation and Results</h1>
 <ul>
 <li><a href="dataflow_testing.cpp">C++ implementation</a></li>

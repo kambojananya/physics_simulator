@@ -93,12 +93,12 @@ $(document).ready(function(){initNavTree('md_docs_2use__cases.html',''); initRes
   <div class="headertitle"><div class="title">Extended Use Case Specifications</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md212"></a> </p>
-<h1><a class="anchor" id="autotoc_md213"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md317"></a> </p>
+<h1><a class="anchor" id="autotoc_md318"></a>
 1. Introduction</h1>
 <p>This document describes the functional interactions between the user and the Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>.</p>
 <p>Each extended use case specification identifies the actor, trigger, preconditions, postconditions, main success scenario and alternative flows.</p>
-<h1><a class="anchor" id="autotoc_md214"></a>
+<h1><a class="anchor" id="autotoc_md319"></a>
 2. System Actor</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -106,15 +106,15 @@ $(document).ready(function(){initNavTree('md_docs_2use__cases.html',''); initRes
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">User   </td><td class="markdownTableBodyNone">Supplies simulation parameters, selects operations and observes results   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md215"></a>
+<h1><a class="anchor" id="autotoc_md320"></a>
 3. Use Case Diagram</h1>
 <div class="image">
 <img src="use_case_diagram.png" alt=""/>
 <div class="caption">
 Use Case Diagram</div></div>
-    <h1><a class="anchor" id="autotoc_md216"></a>
+    <h1><a class="anchor" id="autotoc_md321"></a>
 4. Primary Use Cases</h1>
-<h2><a class="anchor" id="autotoc_md217"></a>
+<h2><a class="anchor" id="autotoc_md322"></a>
 UC01 - Calculate Acceleration</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -132,7 +132,7 @@ UC01 - Calculate Acceleration</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Failure condition   </td><td class="markdownTableBodyNone">Invalid input is rejected   </td></tr>
 </table>
-<h3><a class="anchor" id="autotoc_md218"></a>
+<h3><a class="anchor" id="autotoc_md323"></a>
 Main Success Scenario</h3>
 <ol type="1">
 <li>User selects the acceleration command.</li>
@@ -143,25 +143,25 @@ Main Success Scenario</h3>
 <li>System displays the result.</li>
 <li>Application terminates successfully.</li>
 </ol>
-<h3><a class="anchor" id="autotoc_md219"></a>
+<h3><a class="anchor" id="autotoc_md324"></a>
 Alternative Flow</h3>
 <ul>
 <li>3a. Numeric input cannot be interpreted.</li>
 <li>4a. Input is outside its permitted range.</li>
 <li>System displays an error and terminates unsuccessfully.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md220"></a>
+<h3><a class="anchor" id="autotoc_md325"></a>
 Constraints</h3>
 <ul>
 <li>Mass: 5 to 50 kg.</li>
 <li>Force: 0 to 1000 N.</li>
 <li>Drag: -100 to 100 N.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md221"></a>
+<h3><a class="anchor" id="autotoc_md326"></a>
 Related Tests</h3>
 <p>Boundary value, equivalence class, decision table, special case and system testing.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md223"></a>
+<h2><a class="anchor" id="autotoc_md328"></a>
 UC02 - Calculate Aerodynamic Drag</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -179,7 +179,7 @@ UC02 - Calculate Aerodynamic Drag</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Failure condition   </td><td class="markdownTableBodyNone">Invalid physical parameters are rejected   </td></tr>
 </table>
-<h3><a class="anchor" id="autotoc_md224"></a>
+<h3><a class="anchor" id="autotoc_md329"></a>
 Main Success Scenario</h3>
 <ol type="1">
 <li>User selects the drag command.</li>
@@ -191,14 +191,14 @@ Main Success Scenario</h3>
 <li>System calculates the aerodynamic drag.</li>
 <li>System displays the result.</li>
 </ol>
-<h3><a class="anchor" id="autotoc_md225"></a>
+<h3><a class="anchor" id="autotoc_md330"></a>
 Alternative Flow</h3>
 <ul>
 <li>3a. Invalid cannonball dimensions or mass.</li>
 <li>5a. Invalid drag coefficient, density or velocity.</li>
 <li>System reports an error and terminates unsuccessfully.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md226"></a>
+<h3><a class="anchor" id="autotoc_md331"></a>
 Constraints</h3>
 <ul>
 <li>Mass: 5 to 50 kg.</li>
@@ -207,11 +207,11 @@ Constraints</h3>
 <li>Fluid density: finite and greater than zero.</li>
 <li>Velocity: -100 to 100 m/s.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md227"></a>
+<h3><a class="anchor" id="autotoc_md332"></a>
 Related Tests</h3>
 <p>Integration, OOP unit, system and coverage testing.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md229"></a>
+<h2><a class="anchor" id="autotoc_md334"></a>
 UC03 - Simulate Cannonball Landing</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -229,7 +229,7 @@ UC03 - Simulate Cannonball Landing</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Failure condition   </td><td class="markdownTableBodyNone">Invalid initial conditions are rejected   </td></tr>
 </table>
-<h3><a class="anchor" id="autotoc_md230"></a>
+<h3><a class="anchor" id="autotoc_md335"></a>
 Main Success Scenario</h3>
 <ol type="1">
 <li>User selects the landing command.</li>
@@ -241,20 +241,20 @@ Main Success Scenario</h3>
 <li>System calculates the final landing state.</li>
 <li>System displays the landing results.</li>
 </ol>
-<h3><a class="anchor" id="autotoc_md231"></a>
+<h3><a class="anchor" id="autotoc_md336"></a>
 Alternative Flow A - Invalid Input</h3>
 <ul>
 <li>3a. Height or velocity is outside the permitted range.</li>
 <li>System reports an error and terminates unsuccessfully.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md232"></a>
+<h3><a class="anchor" id="autotoc_md337"></a>
 Alternative Flow B - Immediate Landing</h3>
 <ul>
 <li>4a. Initial height is zero and velocity is non-positive.</li>
 <li>System returns the initial landing state.</li>
 <li>No simulation steps are required.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md233"></a>
+<h3><a class="anchor" id="autotoc_md338"></a>
 Constraints</h3>
 <ul>
 <li>Initial height: 0 to 100 m.</li>
@@ -262,11 +262,11 @@ Constraints</h3>
 <li>Gravitational acceleration: -9.81 m/s^2.</li>
 <li>The landing model does not include aerodynamic drag.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md234"></a>
+<h3><a class="anchor" id="autotoc_md339"></a>
 Related Tests</h3>
 <p>Path, dataflow, slice, integration and system testing.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md236"></a>
+<h2><a class="anchor" id="autotoc_md341"></a>
 UC04 - Calculate Motion Step</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -284,7 +284,7 @@ UC04 - Calculate Motion Step</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Failure condition   </td><td class="markdownTableBodyNone">Invalid motion parameters are rejected   </td></tr>
 </table>
-<h3><a class="anchor" id="autotoc_md237"></a>
+<h3><a class="anchor" id="autotoc_md342"></a>
 Main Success Scenario</h3>
 <ol type="1">
 <li>User selects the motion command.</li>
@@ -297,7 +297,7 @@ Main Success Scenario</h3>
 <li>System calculates the updated position.</li>
 <li>System displays the resulting motion state.</li>
 </ol>
-<h3><a class="anchor" id="autotoc_md238"></a>
+<h3><a class="anchor" id="autotoc_md343"></a>
 Alternative Flow</h3>
 <ul>
 <li>3a. <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> parameters are invalid.</li>
@@ -306,18 +306,18 @@ Alternative Flow</h3>
 <li>6a. Acceleration parameters are outside the permitted ranges.</li>
 <li>System displays an error and terminates unsuccessfully.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md239"></a>
+<h3><a class="anchor" id="autotoc_md344"></a>
 Constraints</h3>
 <ul>
 <li>Position must be finite.</li>
 <li>Time step must be greater than zero and no greater than 1 second.</li>
 <li>Calculated drag must satisfy the acceleration function's accepted range.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md240"></a>
+<h3><a class="anchor" id="autotoc_md345"></a>
 Related Tests</h3>
 <p>Integration, system, OOP integration and coverage testing.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md242"></a>
+<h2><a class="anchor" id="autotoc_md347"></a>
 UC05 - Display Application Help</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -333,7 +333,7 @@ UC05 - Display Application Help</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Postconditions   </td><td class="markdownTableBodyNone">Available commands and parameters are displayed   </td></tr>
 </table>
-<h3><a class="anchor" id="autotoc_md243"></a>
+<h3><a class="anchor" id="autotoc_md348"></a>
 Main Success Scenario</h3>
 <ol type="1">
 <li>User starts the application.</li>
@@ -342,17 +342,17 @@ Main Success Scenario</h3>
 <li>System displays required command parameters.</li>
 <li>Application terminates successfully.</li>
 </ol>
-<h3><a class="anchor" id="autotoc_md244"></a>
+<h3><a class="anchor" id="autotoc_md349"></a>
 Alternative Flow</h3>
 <ul>
 <li>User supplies unexpected arguments to the help command.</li>
 <li>System reports an incorrect argument count.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md245"></a>
+<h3><a class="anchor" id="autotoc_md350"></a>
 Related Tests</h3>
 <p>System testing and coverage improvement testing.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md247"></a>
+<h2><a class="anchor" id="autotoc_md352"></a>
 UC06 - Perform Numerical Integration</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -370,7 +370,7 @@ UC06 - Perform Numerical Integration</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Failure condition   </td><td class="markdownTableBodyNone">Invalid method, parameters or numerical result   </td></tr>
 </table>
-<h3><a class="anchor" id="autotoc_md248"></a>
+<h3><a class="anchor" id="autotoc_md353"></a>
 Main Success Scenario</h3>
 <ol type="1">
 <li>User selects the integrate command.</li>
@@ -383,28 +383,28 @@ Main Success Scenario</h3>
 <li>System verifies that the result is finite.</li>
 <li>System displays the displacement.</li>
 </ol>
-<h3><a class="anchor" id="autotoc_md249"></a>
+<h3><a class="anchor" id="autotoc_md354"></a>
 Alternative Flow A - Midpoint</h3>
 <ul>
 <li>User selects midpoint.</li>
 <li>System creates <a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>.</li>
 <li>System evaluates the midpoint integration rule.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md250"></a>
+<h3><a class="anchor" id="autotoc_md355"></a>
 Alternative Flow B - Trapezoid</h3>
 <ul>
 <li>User selects trapezoid.</li>
 <li>System creates <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>.</li>
 <li>System evaluates the trapezoidal integration rule.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md251"></a>
+<h3><a class="anchor" id="autotoc_md356"></a>
 Alternative Flow C - Simpson</h3>
 <ul>
 <li>User selects simpson.</li>
 <li>System creates <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</li>
 <li>System evaluates Simpson's integration rule.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md252"></a>
+<h3><a class="anchor" id="autotoc_md357"></a>
 Exception Flow</h3>
 <ul>
 <li>Unsupported integration method.</li>
@@ -413,19 +413,19 @@ Exception Flow</h3>
 <li>Non-finite displacement result.</li>
 </ul>
 <p>System reports an error and terminates unsuccessfully.</p>
-<h3><a class="anchor" id="autotoc_md253"></a>
+<h3><a class="anchor" id="autotoc_md358"></a>
 Constraints</h3>
 <ul>
 <li>Velocity-model parameters must be finite.</li>
 <li>Integration duration: 0 to 100 seconds.</li>
 <li>Numerical integration uses a single interval.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md254"></a>
+<h3><a class="anchor" id="autotoc_md359"></a>
 Related Tests</h3>
 <p>OOP unit, OOP integration, OOP system and coverage testing.</p>
-<h1><a class="anchor" id="autotoc_md255"></a>
+<h1><a class="anchor" id="autotoc_md360"></a>
 5. Conditional Extensions</h1>
-<h2><a class="anchor" id="autotoc_md256"></a>
+<h2><a class="anchor" id="autotoc_md361"></a>
 EUC01 - Handle Invalid Input</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -439,7 +439,7 @@ EUC01 - Handle Invalid Input</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Expected behaviour   </td><td class="markdownTableBodyNone">Reject request and report the error   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md257"></a>
+<h2><a class="anchor" id="autotoc_md362"></a>
 EUC02 - Handle Immediate Landing</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -453,7 +453,7 @@ EUC02 - Handle Immediate Landing</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Expected behaviour   </td><td class="markdownTableBodyNone">Return landing state without simulation steps   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md258"></a>
+<h2><a class="anchor" id="autotoc_md363"></a>
 EUC03 - Handle Unsupported Integration Method</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -467,7 +467,7 @@ EUC03 - Handle Unsupported Integration Method</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Expected behaviour   </td><td class="markdownTableBodyNone">Reject request and report an unknown integration method   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md259"></a>
+<h2><a class="anchor" id="autotoc_md364"></a>
 EUC04 - Handle Numerical Overflow</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -481,7 +481,7 @@ EUC04 - Handle Numerical Overflow</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Expected behaviour   </td><td class="markdownTableBodyNone">Raise an overflow exception and report the error   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md260"></a>
+<h1><a class="anchor" id="autotoc_md365"></a>
 6. Implementation Limitations</h1>
 <p>The simulator provides independent physics calculation and numerical integration operations rather than a complete continuously coupled aerodynamic solver.</p>
 <p>Extended use case descriptions document successful, alternative and exceptional execution scenarios.</p>

@@ -93,38 +93,176 @@ $(document).ready(function(){initNavTree('md_testing_2black__box_2decision__tabl
   <div class="headertitle"><div class="title">Decision Table-Based Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md11"></a> </p>
-<h1><a class="anchor" id="autotoc_md12"></a>
-Function Under Test</h1>
-<p>Simulator::calculateAcceleration(mass, force, drag)</p>
-<h1><a class="anchor" id="autotoc_md13"></a>
-Objective</h1>
-<p>Verify the actions performed by the acceleration function for different input-validation conditions.</p>
-<h1><a class="anchor" id="autotoc_md14"></a>
-Conditions</h1>
+<div class="textblock"><p><a class="anchor" id="autotoc_md30"></a> </p>
+<h1><a class="anchor" id="autotoc_md31"></a>
+1. Introduction</h1>
+<p>Decision Table-Based Testing is a black-box testing technique used to represent combinations of input conditions and their corresponding actions.</p>
+<p>It is particularly useful when software behaviour depends on multiple logical conditions.</p>
+<p>A decision table consists of:</p>
+<ul>
+<li>Condition stub: Defines the conditions.</li>
+<li>Condition entries: Specifies condition values.</li>
+<li>Action stub: Defines the possible actions.</li>
+<li>Action entries: Identifies the actions to execute.</li>
+<li>Rules: Columns representing condition combinations and their corresponding actions.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md32"></a>
+2. Function Under Test</h1>
+<p><code>Simulator::calculateAcceleration(mass, force, drag)</code></p>
+<h2><a class="anchor" id="autotoc_md33"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
+</ul>
+<h2><a class="anchor" id="autotoc_md34"></a>
+Mathematical Specification</h2>
+<p>Newton's second law: </p><pre class="fragment">ma = F + Fd + mg
+</pre><p> Therefore: </p><pre class="fragment">a = (F + Fd) / m + g
+</pre><p> For this simulator: </p><pre class="fragment">a = (force + drag) / mass - 9.81
+</pre><p> The acceleration function was selected because its behaviour depends on three independent input-validation conditions.</p>
+<h1><a class="anchor" id="autotoc_md35"></a>
+3. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">C1   </td><td class="markdownTableBodyNone">Mass is finite and within [5, 50]    </td></tr>
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Motion occurs in one vertical dimension.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">C2   </td><td class="markdownTableBodyNone">Force is finite and within [0, 1000]    </td></tr>
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Gravity is constant at -9.81 m/s^2.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">C3   </td><td class="markdownTableBodyNone">Drag is finite and within [-100, 100]   </td></tr>
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">All parameters are doubles.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Mass must be finite and within [5, 50] kg.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">External force must be finite and within [0, 1000] N.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Signed drag must be finite and within [-100, 100] N.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">All boundaries are inclusive.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">Acceleration is calculated only when all inputs are valid.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Any invalid input causes std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">Validation occurs in the order mass, force and drag.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Each validation condition has a Boolean outcome.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">The reduced rules are mutually exclusive and collectively exhaustive.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md15"></a>
-Actions</h1>
+<p>The numerical input ranges are simulator design constraints rather than universal physical limits.</p>
+<p>The selected test cases use finite numeric inputs. Non-finite inputs are tested separately through Special Case Testing.</p>
+<h1><a class="anchor" id="autotoc_md36"></a>
+4. Decision Table Testing Approaches</h1>
+<h2><a class="anchor" id="autotoc_md37"></a>
+4.1 Limited-Entry Decision Table</h2>
+<p>A limited-entry decision table represents each condition using Boolean values such as True and False.</p>
+<p>It is appropriate when each condition can be expressed as a binary decision.</p>
+<h2><a class="anchor" id="autotoc_md38"></a>
+4.2 Reduced Limited-Entry Decision Table</h2>
+<p>A reduced limited-entry decision table combines compatible rules using don't-care entries.</p>
+<p>A condition becomes irrelevant when its value cannot change the required action under the remaining conditions.</p>
+<h2><a class="anchor" id="autotoc_md39"></a>
+4.3 Extended-Entry Decision Table</h2>
+<p>An extended-entry decision table permits conditions with more than two possible entries.</p>
+<p>For example, mass could be represented as:</p>
+<ul>
+<li>Below the permitted interval.</li>
+<li>Within the permitted interval.</li>
+<li>Above the permitted interval.</li>
+<li>Non-finite.</li>
+</ul>
+<p>This provides more detailed input classifications than a Boolean valid-or-invalid representation.</p>
+<h2><a class="anchor" id="autotoc_md40"></a>
+4.4 Reduced Extended-Entry Decision Table</h2>
+<p>An extended-entry table can also be reduced when different condition combinations lead to equivalent actions.</p>
+<h2><a class="anchor" id="autotoc_md41"></a>
+4.5 Method Selection</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadNone">Condition Representation   </th><th class="markdownTableHeadNone">Selected    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A1   </td><td class="markdownTableBodyNone">Calculate acceleration    </td></tr>
+<td class="markdownTableBodyNone">Limited-entry   </td><td class="markdownTableBodyNone">Boolean conditions   </td><td class="markdownTableBodyNone">Used for initial analysis    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A2   </td><td class="markdownTableBodyNone">Throw std::invalid_argument   </td></tr>
+<td class="markdownTableBodyNone">Reduced limited-entry   </td><td class="markdownTableBodyNone">Boolean conditions and don't-care entries   </td><td class="markdownTableBodyNone">Yes    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Extended-entry   </td><td class="markdownTableBodyNone">Multiple condition values   </td><td class="markdownTableBodyNone">Not implemented    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Reduced extended-entry   </td><td class="markdownTableBodyNone">Multiple values with rule reduction   </td><td class="markdownTableBodyNone">Not implemented   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md16"></a>
-Complete Decision Table</h1>
+<p>Reduced Limited-Entry Decision Table Testing was selected because the function determines whether each parameter is valid or invalid.</p>
+<p>The detailed numeric partitions are already addressed through Strong Robust Equivalence Class Testing.</p>
+<h1><a class="anchor" id="autotoc_md42"></a>
+5. Condition Definitions</h1>
 <table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Condition   </th><th class="markdownTableHeadNone">True   </th><th class="markdownTableHeadNone">False    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">C1   </td><td class="markdownTableBodyNone">Mass is finite and within [5, 50]   </td><td class="markdownTableBodyNone">Valid mass   </td><td class="markdownTableBodyNone">Invalid mass    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">C2   </td><td class="markdownTableBodyNone">Force is finite and within [0, 1000]   </td><td class="markdownTableBodyNone">Valid force   </td><td class="markdownTableBodyNone">Invalid force    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">C3   </td><td class="markdownTableBodyNone">Drag is finite and within [-100, 100]   </td><td class="markdownTableBodyNone">Valid drag   </td><td class="markdownTableBodyNone">Invalid drag   </td></tr>
+</table>
+<p>Each condition describes the validity of an entire parameter, including its finiteness and permitted numerical range.</p>
+<h1><a class="anchor" id="autotoc_md43"></a>
+6. Action Definitions</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Action   </th><th class="markdownTableHeadNone">Expected Behaviour    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A1   </td><td class="markdownTableBodyNone">Calculate acceleration   </td><td class="markdownTableBodyNone">Return the numerical acceleration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A2   </td><td class="markdownTableBodyNone">Reject invalid input   </td><td class="markdownTableBodyNone">Throw std::invalid_argument   </td></tr>
+</table>
+<p>Exactly one of the specified actions is expected for every input combination.</p>
+<h1><a class="anchor" id="autotoc_md44"></a>
+7. Decision Logic</h1>
+<p>The validation order follows the simulator implementation. </p><pre class="fragment">Start
+  |
+  v
+C1: Is mass valid?
+  |
+  +-- False --&gt; A2: Throw exception
+  |
+  True
+  |
+  v
+C2: Is force valid?
+  |
+  +-- False --&gt; A2: Throw exception
+  |
+  True
+  |
+  v
+C3: Is drag valid?
+  |
+  +-- False --&gt; A2: Throw exception
+  |
+  True
+  |
+  v
+A1: Calculate acceleration
+  |
+  v
+ End
+</pre><p> The function uses fail-fast validation.</p>
+<p>When an invalid parameter is encountered, an exception is thrown immediately.</p>
+<p>Subsequent validation conditions are not evaluated.</p>
+<h1><a class="anchor" id="autotoc_md45"></a>
+8. Boolean Specification</h1>
+<p>The acceleration calculation is permitted when: </p><pre class="fragment">A1 = C1 AND C2 AND C3
+</pre><p> An exception is required when: </p><pre class="fragment">A2 = NOT (C1 AND C2 AND C3)
+</pre><p> Using De Morgan's law: </p><pre class="fragment">A2 = NOT C1 OR NOT C2 OR NOT C3
+</pre><p> Therefore, any invalid parameter is sufficient to reject the calculation.</p>
+<h1><a class="anchor" id="autotoc_md46"></a>
+9. Complete Limited-Entry Decision Table</h1>
+<p>Number of Boolean conditions: </p><pre class="fragment">n = 3
+</pre><p> Number of complete decision rules: </p><pre class="fragment">N = 2^n
+  = 2^3
+  = 8
+</pre> <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Condition/Action   </th><th class="markdownTableHeadNone">R1   </th><th class="markdownTableHeadNone">R2   </th><th class="markdownTableHeadNone">R3   </th><th class="markdownTableHeadNone">R4   </th><th class="markdownTableHeadNone">R5   </th><th class="markdownTableHeadNone">R6   </th><th class="markdownTableHeadNone">R7   </th><th class="markdownTableHeadNone">R8    </th></tr>
 <tr class="markdownTableRowOdd">
@@ -138,12 +276,84 @@ Complete Decision Table</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A2   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td></tr>
 </table>
-<p>Number of complete rules = 2^3 = 8.</p>
-<h1><a class="anchor" id="autotoc_md17"></a>
-Reduced Decision Table</h1>
+<p>Legend:</p>
+<ul>
+<li>T: Condition is true.</li>
+<li>F: Condition is false.</li>
+<li>X: Execute the specified action.</li>
+<li>Blank: Action is not executed.</li>
+</ul>
+<p>The complete table contains:</p>
+<ul>
+<li>One rule resulting in valid acceleration.</li>
+<li>Seven rules resulting in an exception.</li>
+</ul>
+<p>All eight Boolean combinations are feasible.</p>
+<p>The complete decision table represents the logical validity of the supplied inputs, even when the implementation terminates before evaluating subsequent conditions.</p>
+<h1><a class="anchor" id="autotoc_md47"></a>
+10. Rule Reduction</h1>
+<p>Rules can be combined when changing a condition does not change the required action.</p>
+<h2><a class="anchor" id="autotoc_md48"></a>
+10.1 Invalid Mass</h2>
+<p>Complete rules:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Condition/Action   </th><th class="markdownTableHeadNone">R1   </th><th class="markdownTableHeadNone">R2   </th><th class="markdownTableHeadNone">R3   </th><th class="markdownTableHeadNone">R4    </th></tr>
+<th class="markdownTableHeadNone">Rule   </th><th class="markdownTableHeadNone">C1   </th><th class="markdownTableHeadNone">C2   </th><th class="markdownTableHeadNone">C3   </th><th class="markdownTableHeadNone">Action    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">R5   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">A2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">R6   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">A2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">R7   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">A2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">R8   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">A2   </td></tr>
+</table>
+<p>When C1 is false, the function rejects the input regardless of C2 and C3.</p>
+<p>These four rules can be combined: </p><pre class="fragment">C1 = F
+C2 = -
+C3 = -
+Action = A2
+</pre> <h2><a class="anchor" id="autotoc_md49"></a>
+10.2 Invalid External Force</h2>
+<p>Complete rules:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Rule   </th><th class="markdownTableHeadNone">C1   </th><th class="markdownTableHeadNone">C2   </th><th class="markdownTableHeadNone">C3   </th><th class="markdownTableHeadNone">Action    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">R3   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">A2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">R4   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">A2   </td></tr>
+</table>
+<p>When mass is valid but force is invalid, drag validity cannot change the action.</p>
+<p>These two rules can be combined: </p><pre class="fragment">C1 = T
+C2 = F
+C3 = -
+Action = A2
+</pre> <h2><a class="anchor" id="autotoc_md50"></a>
+10.3 Invalid Signed Drag</h2>
+<p>Complete rule:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Rule   </th><th class="markdownTableHeadNone">C1   </th><th class="markdownTableHeadNone">C2   </th><th class="markdownTableHeadNone">C3   </th><th class="markdownTableHeadNone">Action    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">R2   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">A2   </td></tr>
+</table>
+<p>No further reduction is required for this rule within the selected sequential validation representation.</p>
+<h2><a class="anchor" id="autotoc_md51"></a>
+10.4 All Valid Inputs</h2>
+<p>Complete rule:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Rule   </th><th class="markdownTableHeadNone">C1   </th><th class="markdownTableHeadNone">C2   </th><th class="markdownTableHeadNone">C3   </th><th class="markdownTableHeadNone">Action    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">R1   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">A1   </td></tr>
+</table>
+<p>All three conditions must be true before acceleration is calculated.</p>
+<h1><a class="anchor" id="autotoc_md52"></a>
+11. Reduced Limited-Entry Decision Table</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Condition/Action   </th><th class="markdownTableHeadNone">RR1   </th><th class="markdownTableHeadNone">RR2   </th><th class="markdownTableHeadNone">RR3   </th><th class="markdownTableHeadNone">RR4    </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">C1   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">T   </td><td class="markdownTableBodyNone">T    </td></tr>
 <tr class="markdownTableRowEven">
@@ -155,53 +365,202 @@ Reduced Decision Table</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A2   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td><td class="markdownTableBodyNone">X   </td></tr>
 </table>
-<p>T = True</p>
-<p>F = False</p>
+<p>Legend:</p>
 <ul>
-<li>= Don't care</li>
+<li>T: True.</li>
+<li>F: False.</li>
+<li>Dash (-): Don't care.</li>
+<li>X: Execute action.</li>
+<li>Blank: Do not execute action.</li>
 </ul>
-<p>X = Execute action</p>
-<h1><a class="anchor" id="autotoc_md18"></a>
-Rule Reduction</h1>
-<p>The complete table is reduced from eight rules to four rules because a single invalid input is sufficient to reject the acceleration calculation.</p>
-<p>When mass is invalid, the validity of force and drag does not affect the required action.</p>
-<p>When mass is valid but force is invalid, the validity of drag does not affect the action.</p>
-<h1><a class="anchor" id="autotoc_md19"></a>
-Test Cases</h1>
+<h2><a class="anchor" id="autotoc_md53"></a>
+11.1 Complete-to-Reduced Rule Mapping</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Rule   </th><th class="markdownTableHeadRight">Mass   </th><th class="markdownTableHeadRight">Force   </th><th class="markdownTableHeadRight">Drag   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<th class="markdownTableHeadNone">Reduced Rule   </th><th class="markdownTableHeadNone">Complete Rules   </th><th class="markdownTableHeadRight">Combinations Represented   </th><th class="markdownTableHeadNone">Action    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">D01   </td><td class="markdownTableBodyNone">R1   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">400   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">9.69    </td></tr>
+<td class="markdownTableBodyNone">RR1   </td><td class="markdownTableBodyNone">R1   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">A1    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">D02   </td><td class="markdownTableBodyNone">R2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">400   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<td class="markdownTableBodyNone">RR2   </td><td class="markdownTableBodyNone">R5, R6, R7, R8   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyNone">A2    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">D03   </td><td class="markdownTableBodyNone">R3   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<td class="markdownTableBodyNone">RR3   </td><td class="markdownTableBodyNone">R3, R4   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">A2    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">D04   </td><td class="markdownTableBodyNone">R4   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">400   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+<td class="markdownTableBodyNone">RR4   </td><td class="markdownTableBodyNone">R2   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyNone">A2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone">R1-R8   </td><td class="markdownTableBodyRight">8   </td><td class="markdownTableBodyNone"></td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md20"></a>
-Test Oracle</h1>
-<p>For valid inputs:</p>
-<p>a = (force + drag) / mass - 9.81</p>
-<p>Invalid inputs must throw std::invalid_argument.</p>
-<p>Numerical comparisons use a tolerance of 1e-9.</p>
-<h1><a class="anchor" id="autotoc_md21"></a>
-Coverage</h1>
+<p>All eight complete rules are represented.</p>
+<p>The reduced rules do not overlap because they distinguish the first invalid parameter, or the case where all parameters are valid.</p>
+<h2><a class="anchor" id="autotoc_md54"></a>
+11.2 Rule Reduction Percentage</h2>
+<pre class="fragment">Reduction = (8 - 4) / 8 x 100
+          = 50 percent
+</pre><p> The complete table is reduced from eight rules to four mutually exclusive rules.</p>
+<h2><a class="anchor" id="autotoc_md55"></a>
+11.3 Meaning of Don't-Care Entries</h2>
+<p>A don't-care entry means that the value of a condition cannot change the expected action for that reduced rule.</p>
+<p>It does not mean that the corresponding input parameter is omitted.</p>
+<p>The test still supplies a concrete value for every parameter.</p>
+<p>For example, RR2 does not depend on force or drag validity because invalid mass already causes an exception.</p>
+<p>The selected test D02 supplies valid force and drag values to isolate the mass failure.</p>
+<h1><a class="anchor" id="autotoc_md56"></a>
+12. Test Case Derivation</h1>
+<p>One representative test case is selected for each reduced decision rule.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Rule   </th><th class="markdownTableHeadNone">Required Conditions   </th><th class="markdownTableHeadNone">Selected Input Strategy    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RR1   </td><td class="markdownTableBodyNone">T T T   </td><td class="markdownTableBodyNone">Select three valid values    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RR2   </td><td class="markdownTableBodyNone">F - -   </td><td class="markdownTableBodyNone">Select invalid mass and valid remaining values    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RR3   </td><td class="markdownTableBodyNone">T F -   </td><td class="markdownTableBodyNone">Select valid mass, invalid force and valid drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RR4   </td><td class="markdownTableBodyNone">T T F   </td><td class="markdownTableBodyNone">Select valid mass and force with invalid drag   </td></tr>
+</table>
+<p>Number of implemented test cases: </p><pre class="fragment">N = 4 reduced decision rules
+  = 4 test cases
+</pre><p> Valid representative values: </p><pre class="fragment">Mass = 20 kg
+Force = 400 N
+Drag = -10 N
+</pre><p> Invalid representative values: </p><pre class="fragment">Mass = 2 kg
+Force = -50 N
+Drag = 150 N
+</pre><p> These values are representative members of the relevant input classes.</p>
+<h1><a class="anchor" id="autotoc_md57"></a>
+13. Complete Implemented Test Cases</h1>
+<p>Expected acceleration is expressed in m/s^2.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Reduced Rule   </th><th class="markdownTableHeadRight">Mass   </th><th class="markdownTableHeadRight">Force   </th><th class="markdownTableHeadRight">Drag   </th><th class="markdownTableHeadNone">Actual Condition Combination   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D01   </td><td class="markdownTableBodyNone">RR1   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">400   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">T T T   </td><td class="markdownTableBodyNone">9.69    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">D02   </td><td class="markdownTableBodyNone">RR2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">400   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">F T T   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D03   </td><td class="markdownTableBodyNone">RR3   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">-50   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">T F T   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">D04   </td><td class="markdownTableBodyNone">RR4   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">400   </td><td class="markdownTableBodyRight">150   </td><td class="markdownTableBodyNone">T T F   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md58"></a>
+Test Case Justification</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Purpose    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D01   </td><td class="markdownTableBodyNone">Verify acceleration when all inputs are valid.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">D02   </td><td class="markdownTableBodyNone">Verify rejection of invalid mass.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D03   </td><td class="markdownTableBodyNone">Verify rejection of invalid force after valid mass.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">D04   </td><td class="markdownTableBodyNone">Verify rejection of invalid drag after valid mass and force.   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md59"></a>
+14. Test Oracle</h1>
+<h2><a class="anchor" id="autotoc_md60"></a>
+14.1 Valid Input Combination: D01</h2>
+<pre class="fragment">Mass = 20 kg
+Force = 400 N
+Drag = -10 N
+
+a = (400 - 10) / 20 - 9.81
+  = 390 / 20 - 9.81
+  = 19.5 - 9.81
+  = 9.69 m/s^2
+</pre><p> Expected action: </p><pre class="fragment">A1: Return 9.69 m/s^2
+</pre> <h2><a class="anchor" id="autotoc_md61"></a>
+14.2 Invalid Mass: D02</h2>
+<pre class="fragment">Mass = 2 kg
+Valid mass interval = [5, 50] kg
+</pre><p> Expected action: </p><pre class="fragment">A2: Throw std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md62"></a>
+14.3 Invalid Force: D03</h2>
+<pre class="fragment">Force = -50 N
+Valid force interval = [0, 1000] N
+</pre><p> Expected action: </p><pre class="fragment">A2: Throw std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md63"></a>
+14.4 Invalid Drag: D04</h2>
+<pre class="fragment">Drag = 150 N
+Valid drag interval = [-100, 100] N
+</pre><p> Expected action: </p><pre class="fragment">A2: Throw std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md64"></a>
+14.5 Numerical Precision</h2>
+<p>Valid numerical results are compared using Google Test EXPECT_NEAR with an absolute tolerance of 1e-9.</p>
+<p>Invalid input cases use EXPECT_THROW to verify std::invalid_argument.</p>
+<p>Exception messages are not checked.</p>
+<h1><a class="anchor" id="autotoc_md65"></a>
+15. Test Implementation</h1>
+<p>The <a class="el" href="classReducedDecisionTable.html" title="Parameterized fixture for decision table testing.">ReducedDecisionTable</a> parameterized Google Test fixture loads four externally defined test cases.</p>
+<p>Each record contains: </p><pre class="fragment">TestID Mass Force Drag ExpectedResult
+</pre><p> The shared <a class="el" href="TestData_8hpp.html" title="Common utilities for black-box testing.">TestData.hpp</a> utility verifies the external record format and case count.</p>
+<p>Each test executes the acceleration function and checks the expected action.</p>
+<p>The tests are registered with CTest using the decision-table label.</p>
+<h2><a class="anchor" id="autotoc_md66"></a>
+Implementation Files</h2>
 <ul>
-<li>Four reduced decision rules.</li>
-<li>One valid input combination.</li>
-<li>Three invalid input combinations.</li>
-<li>Both specified actions.</li>
-</ul>
-<p>Additional multiple-invalid-input combinations are covered by Strong Robust ECT.</p>
-<h1><a class="anchor" id="autotoc_md22"></a>
-Implementation and Results</h1>
-<ul>
-<li><a href="decision_table.cpp">C++ implementation</a></li>
+<li><a href="decision_table.cpp">Decision table implementation</a></li>
+<li><a href="TestData.hpp">Shared test utilities</a></li>
 <li><a href="test_data/reduced_decision_table.txt">External test data</a></li>
-<li><a href="decision_table_results.txt">Execution results</a> </li>
+<li><a href="CMakeLists.txt">CMake configuration</a></li>
 </ul>
+<h1><a class="anchor" id="autotoc_md67"></a>
+16. Test Execution</h1>
+<p>From the repository root, using the documented development environment: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+ctest --test-dir build -L "^decision-table$" --output-on-failure
+</pre><p> Alternatively, execute the Google Test binary: </p><pre class="fragment">./build/testing/black_box/decision_table_test
+</pre> <h1><a class="anchor" id="autotoc_md68"></a>
+17. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Complete decision rules   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Reduced decision rules   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Planned test cases   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed test cases   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Valid cases   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Invalid cases   </td><td class="markdownTableBodyRight">3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Reduced rule coverage   </td><td class="markdownTableBodyRight">100 percent    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Action coverage   </td><td class="markdownTableBodyRight">100 percent    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100 percent   </td></tr>
+</table>
+<ul>
+<li><a href="decision_table_results.txt">Execution results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md69"></a>
+18. Coverage and Limitations</h1>
+<p>The suite executes one representative test for each reduced rule and exercises both specified actions.</p>
+<p>The reduced table logically represents all eight complete Boolean rules.</p>
+<p>However, the four implemented tests directly exercise only four of the eight complete condition combinations.</p>
+<p>The remaining multiple-invalid-input combinations are addressed through Strong Robust Equivalence Class Testing.</p>
+<p>Limitations:</p>
+<ul>
+<li>Only one representative is selected per reduced rule.</li>
+<li>Don't-care conditions are not exhaustively varied.</li>
+<li>Exception messages are not verified.</li>
+<li>Non-finite inputs are tested separately.</li>
+<li>Boundary values are examined separately through BVT.</li>
+<li>Decision rule coverage is not equivalent to exhaustive numerical input coverage.</li>
+<li>The full table is a design artifact; only the reduced table is implemented as a dedicated suite.</li>
+</ul>
+<p>This technique complements Boundary Value Testing, Equivalence Class Testing and Special Case Testing.</p>
+<h1><a class="anchor" id="autotoc_md70"></a>
+19. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Decision Table-Based Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

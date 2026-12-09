@@ -93,11 +93,11 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2unit_2unit__testing.h
   <div class="headertitle"><div class="title">Object-Oriented Unit Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md110"></a> </p>
-<h1><a class="anchor" id="autotoc_md111"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md215"></a> </p>
+<h1><a class="anchor" id="autotoc_md216"></a>
 Objective</h1>
 <p>Verify individual classes and object-oriented behaviour independently before integration testing.</p>
-<h1><a class="anchor" id="autotoc_md112"></a>
+<h1><a class="anchor" id="autotoc_md217"></a>
 Classes Under Test</h1>
 <ul>
 <li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a></li>
@@ -107,7 +107,7 @@ Classes Under Test</h1>
 <li><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a></li>
 <li><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md113"></a>
+<h1><a class="anchor" id="autotoc_md218"></a>
 Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -143,24 +143,24 @@ Test Cases</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">OU15   </td><td class="markdownTableBodyNone">Runtime selection and object lifetime   </td><td class="markdownTableBodyNone">Correct polymorphic behaviour   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md114"></a>
+<h1><a class="anchor" id="autotoc_md219"></a>
 Object-Oriented Concepts</h1>
-<h2><a class="anchor" id="autotoc_md115"></a>
+<h2><a class="anchor" id="autotoc_md220"></a>
 Encapsulation</h2>
 <p><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> attributes are private and accessed through public member functions.</p>
-<h2><a class="anchor" id="autotoc_md116"></a>
+<h2><a class="anchor" id="autotoc_md221"></a>
 Composition</h2>
 <p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.</p>
-<h2><a class="anchor" id="autotoc_md117"></a>
+<h2><a class="anchor" id="autotoc_md222"></a>
 Abstraction</h2>
 <p><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> defines a common abstract interface for numerical integration algorithms.</p>
-<h2><a class="anchor" id="autotoc_md118"></a>
+<h2><a class="anchor" id="autotoc_md223"></a>
 Inheritance</h2>
 <p>The three numerical integration classes derive from the <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> base class.</p>
-<h2><a class="anchor" id="autotoc_md119"></a>
+<h2><a class="anchor" id="autotoc_md224"></a>
 Polymorphism</h2>
 <p>Virtual functions allow different integration algorithms to execute through a common interface.</p>
-<h1><a class="anchor" id="autotoc_md120"></a>
+<h1><a class="anchor" id="autotoc_md225"></a>
 Numerical Test Oracle</h1>
 <p>For the function f(x) = x^2 over [0, 2]:</p>
 <table class="markdownTable">
@@ -173,10 +173,10 @@ Numerical Test Oracle</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">8/3   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md121"></a>
+<h1><a class="anchor" id="autotoc_md226"></a>
 Execution</h1>
 <pre class="fragment">ctest --test-dir build -L "^oop-unit$" --output-on-failure
-</pre> <h1><a class="anchor" id="autotoc_md122"></a>
+</pre> <h1><a class="anchor" id="autotoc_md227"></a>
 Evidence</h1>
 <ul>
 <li><a href="test.cpp">Test implementation</a></li>

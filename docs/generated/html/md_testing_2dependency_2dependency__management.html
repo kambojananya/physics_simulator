@@ -93,14 +93,14 @@ $(document).ready(function(){initNavTree('md_testing_2dependency_2dependency__ma
   <div class="headertitle"><div class="title">Dependency Management</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md71"></a> </p>
-<h1><a class="anchor" id="autotoc_md72"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md176"></a> </p>
+<h1><a class="anchor" id="autotoc_md177"></a>
 Objective</h1>
 <p>Identify, manage and verify the external dependencies required to build, test, document and package the Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>.</p>
-<h1><a class="anchor" id="autotoc_md73"></a>
+<h1><a class="anchor" id="autotoc_md178"></a>
 Development Environment</h1>
 <p>The project uses a Docker container based on Ubuntu 24.04 to provide a consistent development and testing environment.</p>
-<h1><a class="anchor" id="autotoc_md74"></a>
+<h1><a class="anchor" id="autotoc_md179"></a>
 Dependency Classification</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -138,14 +138,14 @@ Dependency Classification</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CPack   </td><td class="markdownTableBodyNone">Software packaging   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md75"></a>
+<h1><a class="anchor" id="autotoc_md180"></a>
 Dependency Management Strategy</h1>
 <p>Required Ubuntu packages are installed through the project Dockerfile.</p>
 <p>CMake manages compilation, target dependencies and Google Test integration.</p>
 <p>Google Test is resolved through find_package() and linked to the appropriate test executables.</p>
 <p>The dependency manifest identifies the required development packages.</p>
 <p>The installed package versions are recorded to improve traceability.</p>
-<h1><a class="anchor" id="autotoc_md76"></a>
+<h1><a class="anchor" id="autotoc_md181"></a>
 Dependency Verification</h1>
 <p>The automated verification script checks:</p>
 <ul>
@@ -155,18 +155,18 @@ Dependency Verification</h1>
 <li>Availability of Google Test.</li>
 </ul>
 <p>A separate build directory is used to verify that the project builds without relying on previously generated compilation artifacts.</p>
-<h1><a class="anchor" id="autotoc_md77"></a>
+<h1><a class="anchor" id="autotoc_md182"></a>
 Reproducibility Limitations</h1>
 <p>The Dockerfile provides a consistent environment, but package versions may change when the image is rebuilt from Ubuntu repositories.</p>
 <p>The recorded dependency versions describe the verified environment and are not a fully pinned dependency lockfile.</p>
-<h1><a class="anchor" id="autotoc_md78"></a>
+<h1><a class="anchor" id="autotoc_md183"></a>
 Execution</h1>
 <p>From the project root: </p><pre class="fragment">docker run --rm \
     --user "$(id -u):$(id -g)" \
     -v "$(pwd):/project" \
     seng4110:projectf \
     bash testing/dependency/check_dependencies.sh
-</pre> <h1><a class="anchor" id="autotoc_md79"></a>
+</pre> <h1><a class="anchor" id="autotoc_md184"></a>
 Evidence</h1>
 <ul>
 <li><a href="dependencies.txt">Dependency manifest</a></li>

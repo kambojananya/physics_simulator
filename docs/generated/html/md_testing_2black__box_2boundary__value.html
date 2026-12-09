@@ -95,28 +95,113 @@ $(document).ready(function(){initNavTree('md_testing_2black__box_2boundary__valu
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="autotoc_md0"></a> </p>
 <h1><a class="anchor" id="autotoc_md1"></a>
-Function Under Test</h1>
-<p>Simulator::calculateAcceleration(mass, force, drag)</p>
+1. Introduction</h1>
+<p>Boundary Value Testing (BVT) is a black-box testing technique that evaluates software behaviour at the boundaries of its input domains.</p>
+<p>Errors frequently occur at boundaries because of incorrect comparison operators, incorrect range validation and off-by-one mistakes.</p>
+<p>Robust Boundary Value Testing extends traditional Boundary Value Testing by including values outside the valid input boundaries.</p>
 <h1><a class="anchor" id="autotoc_md2"></a>
-Objective</h1>
-<p>Verify the behavior of the acceleration function at valid and invalid input boundaries.</p>
-<h1><a class="anchor" id="autotoc_md3"></a>
-Mathematical Specification</h1>
-<p>a = (force + drag) / mass - 9.81</p>
-<h1><a class="anchor" id="autotoc_md4"></a>
-Input Domains</h1>
+2. Function Under Test</h1>
+<p><code>Simulator::calculateAcceleration(mass, force, drag)</code></p>
+<h2><a class="anchor" id="autotoc_md3"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
+</ul>
+<h2><a class="anchor" id="autotoc_md4"></a>
+Mathematical Specification</h2>
+<p>Based on Newton's second law: </p><pre class="fragment">ma = F + Fd + mg
+</pre><p> Rearranging: </p><pre class="fragment">a = (F + Fd) / m + g
+</pre><p> For this simulator: </p><pre class="fragment">a = (force + drag) / mass - 9.81
+</pre> <table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Symbol   </th><th class="markdownTableHeadNone">Description   </th><th class="markdownTableHeadNone">Unit    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">a   </td><td class="markdownTableBodyNone">Vertical acceleration   </td><td class="markdownTableBodyNone">m/s^2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">m   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass   </td><td class="markdownTableBodyNone">kg    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">F   </td><td class="markdownTableBodyNone">External force   </td><td class="markdownTableBodyNone">N    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Fd   </td><td class="markdownTableBodyNone">Signed drag force   </td><td class="markdownTableBodyNone">N    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">Gravitational acceleration   </td><td class="markdownTableBodyNone">m/s^2   </td></tr>
+</table>
+<p>The function was selected because it contains three input parameters, range validation, exception handling and a mathematical calculation.</p>
+<h1><a class="anchor" id="autotoc_md5"></a>
+3. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Input   </th><th class="markdownTableHeadRight">Minimum   </th><th class="markdownTableHeadRight">Nominal   </th><th class="markdownTableHeadRight">Maximum    </th></tr>
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Mass (kg)   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">50    </td></tr>
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Motion is considered in one vertical dimension.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Force (N)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">1000    </td></tr>
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Gravitational acceleration is constant at -9.81 m/s^2.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Drag (N)   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">100   </td></tr>
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">Mass must be between 5 and 50 kg.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">External force must be between 0 and 1000 N.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">Signed drag must be between -100 and 100 N.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Minimum and maximum boundaries are inclusive.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">All three parameters are finite double values.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">Invalid inputs throw std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">One input is varied while other inputs remain nominal.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">A one-unit boundary sampling increment is selected.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Nominal values are representative valid interior values.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Negative acceleration is a valid output.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md5"></a>
-Boundary Values</h1>
+<p>The numerical input ranges are simulator design constraints rather than universal physical limits.</p>
+<p>The signed drag input represents a supplied force. Its direction is not independently checked against velocity by this function.</p>
+<p>Although the inputs accept decimal values, this test suite uses a sampling increment of one unit. This does not represent the smallest possible floating-point difference.</p>
+<h1><a class="anchor" id="autotoc_md6"></a>
+4. Input Domains</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Input   </th><th class="markdownTableHeadNone">Data Type   </th><th class="markdownTableHeadRight">Minimum   </th><th class="markdownTableHeadRight">Nominal   </th><th class="markdownTableHeadRight">Maximum    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Mass (kg)   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">50    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Force (N)   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">1000    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Drag (N)   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">100   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md7"></a>
+5. Boundary Value Representation</h1>
+<p>The diagrams below are schematic and are not drawn to numerical scale.</p>
+<h2><a class="anchor" id="autotoc_md8"></a>
+5.1 Mass</h2>
+<pre class="fragment">Invalid |          Valid Domain         | Invalid
+        |                               |
+   4    5    6          25       49    50    51
+---o----o----o-----------o--------o-----o-----o---
+ Min-1 Min Min+1      Nominal   Max-1  Max  Max+1
+</pre><p> Valid interval: [5, 50] kg.</p>
+<h2><a class="anchor" id="autotoc_md9"></a>
+5.2 External Force</h2>
+<pre class="fragment">Invalid |          Valid Domain         | Invalid
+        |                               |
+  -1    0    1          500      999   1000  1001
+---o----o----o-----------o--------o-----o-----o---
+ Min-1 Min Min+1      Nominal   Max-1  Max  Max+1
+</pre><p> Valid interval: [0, 1000] N.</p>
+<h2><a class="anchor" id="autotoc_md10"></a>
+5.3 Signed Drag Force</h2>
+<pre class="fragment">Invalid |          Valid Domain         | Invalid
+        |                               |
+ -101  -100  -99          0       99   100   101
+---o----o----o------------o--------o-----o-----o---
+ Min-1 Min Min+1       Nominal   Max-1  Max  Max+1
+</pre><p> Valid interval: [-100, 100] N.</p>
+<h1><a class="anchor" id="autotoc_md11"></a>
+6. Boundary Value Selection</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Input   </th><th class="markdownTableHeadRight">Min-1   </th><th class="markdownTableHeadRight">Min   </th><th class="markdownTableHeadRight">Min+1   </th><th class="markdownTableHeadRight">Nominal   </th><th class="markdownTableHeadRight">Max-1   </th><th class="markdownTableHeadRight">Max   </th><th class="markdownTableHeadRight">Max+1    </th></tr>
@@ -127,76 +212,205 @@ Boundary Values</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Drag   </td><td class="markdownTableBodyRight">-101   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyRight">-99   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">99   </td><td class="markdownTableBodyRight">100   </td><td class="markdownTableBodyRight">101   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md6"></a>
-Method Selection</h1>
-<p>Robust BVT was selected because the simulator must handle both valid and invalid input boundaries.</p>
-<p>The single-fault assumption is applied by varying one input while keeping the remaining inputs at their nominal values.</p>
-<p>Number of test cases = 6n + 1 = 19.</p>
-<h1><a class="anchor" id="autotoc_md7"></a>
-Test Cases</h1>
+<h2><a class="anchor" id="autotoc_md12"></a>
+Boundary Classification</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadRight">Mass   </th><th class="markdownTableHeadRight">Force   </th><th class="markdownTableHeadRight">Drag   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<th class="markdownTableHeadNone">Value   </th><th class="markdownTableHeadNone">Classification    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B01   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">10.19    </td></tr>
+<td class="markdownTableBodyNone">Min-1   </td><td class="markdownTableBodyNone">Invalid lower boundary    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B02   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
+<td class="markdownTableBodyNone">Min   </td><td class="markdownTableBodyNone">Valid minimum    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B03   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">90.19    </td></tr>
+<td class="markdownTableBodyNone">Min+1   </td><td class="markdownTableBodyNone">Valid near-lower boundary    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B04   </td><td class="markdownTableBodyRight">6   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">73.523333    </td></tr>
+<td class="markdownTableBodyNone">Nominal   </td><td class="markdownTableBodyNone">Valid representative interior value    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B05   </td><td class="markdownTableBodyRight">49   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">0.394082    </td></tr>
+<td class="markdownTableBodyNone">Max-1   </td><td class="markdownTableBodyNone">Valid near-upper boundary    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B06   </td><td class="markdownTableBodyRight">50   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">0.19    </td></tr>
+<td class="markdownTableBodyNone">Max   </td><td class="markdownTableBodyNone">Valid maximum    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B07   </td><td class="markdownTableBodyRight">51   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B08   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">-1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B09   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">-9.81    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B10   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">-9.77    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B11   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">999   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">30.15    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B12   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">1000   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">30.19    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B13   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">1001   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B14   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">-101   </td><td class="markdownTableBodyNone">Invalid    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B15   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyNone">6.19    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B16   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">-99   </td><td class="markdownTableBodyNone">6.23    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B17   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">99   </td><td class="markdownTableBodyNone">14.15    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">B18   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">100   </td><td class="markdownTableBodyNone">14.19    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">B19   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">101   </td><td class="markdownTableBodyNone">Invalid   </td></tr>
+<td class="markdownTableBodyNone">Max+1   </td><td class="markdownTableBodyNone">Invalid upper boundary   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md8"></a>
-Test Oracle</h1>
-<p>Valid inputs produce acceleration according to the mathematical specification.</p>
-<p>Invalid inputs must throw std::invalid_argument.</p>
-<p>Numerical comparisons use a tolerance of 1e-9. Values in the documentation table are rounded.</p>
-<h1><a class="anchor" id="autotoc_md9"></a>
-Coverage</h1>
+<h1><a class="anchor" id="autotoc_md13"></a>
+7. Method Selection</h1>
+<p>Four common boundary testing approaches are considered.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadNone">Formula   </th><th class="markdownTableHeadRight">Cases for n = 3    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Normal BVT   </td><td class="markdownTableBodyNone">4n + 1   </td><td class="markdownTableBodyRight">13    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Robust BVT   </td><td class="markdownTableBodyNone">6n + 1   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Worst-Case BVT   </td><td class="markdownTableBodyNone">5^n   </td><td class="markdownTableBodyRight">125    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Robust Worst-Case BVT   </td><td class="markdownTableBodyNone">7^n   </td><td class="markdownTableBodyRight">343   </td></tr>
+</table>
+<p>Robust BVT was selected because the simulator must correctly accept valid boundary values and reject invalid boundary values.</p>
+<p>The single-fault assumption is applied by varying one input at a time while keeping the remaining inputs at their nominal values.</p>
+<p>This provides systematic boundary testing with fewer cases than the worst-case alternatives.</p>
+<h1><a class="anchor" id="autotoc_md14"></a>
+8. Test Case Derivation</h1>
+<p>Number of input variables: </p><pre class="fragment">n = 3
+</pre><p> Six non-nominal values are selected for each input: </p><pre class="fragment">Min-1, Min, Min+1, Max-1, Max, Max+1
+</pre><p> One additional test uses all nominal values.</p>
+<p>Therefore: </p><pre class="fragment">N = 6n + 1
+  = 6(3) + 1
+  = 19 test cases
+</pre> <h2><a class="anchor" id="autotoc_md15"></a>
+Test Case Distribution</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Group   </th><th class="markdownTableHeadNone">Test IDs   </th><th class="markdownTableHeadRight">Valid   </th><th class="markdownTableHeadRight">Invalid   </th><th class="markdownTableHeadRight">Total    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">All nominal   </td><td class="markdownTableBodyNone">B01   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Mass boundaries   </td><td class="markdownTableBodyNone">B02-B07   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Force boundaries   </td><td class="markdownTableBodyNone">B08-B13   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Drag boundaries   </td><td class="markdownTableBodyNone">B14-B19   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone">B01-B19   </td><td class="markdownTableBodyRight">13   </td><td class="markdownTableBodyRight">6   </td><td class="markdownTableBodyRight">19   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md16"></a>
+9. Test Cases</h1>
+<p>Expected numerical outputs are expressed in m/s^2.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadRight">Mass   </th><th class="markdownTableHeadRight">Force   </th><th class="markdownTableHeadRight">Drag   </th><th class="markdownTableHeadNone">Expected   </th><th class="markdownTableHeadNone">Justification    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B01   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">10.19   </td><td class="markdownTableBodyNone">All nominal    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B02   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid   </td><td class="markdownTableBodyNone">Mass below minimum    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B03   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">90.19   </td><td class="markdownTableBodyNone">Minimum mass    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B04   </td><td class="markdownTableBodyRight">6   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">73.523333   </td><td class="markdownTableBodyNone">Mass above minimum    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B05   </td><td class="markdownTableBodyRight">49   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">0.394082   </td><td class="markdownTableBodyNone">Mass below maximum    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B06   </td><td class="markdownTableBodyRight">50   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">0.19   </td><td class="markdownTableBodyNone">Maximum mass    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B07   </td><td class="markdownTableBodyRight">51   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid   </td><td class="markdownTableBodyNone">Mass above maximum    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B08   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">-1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid   </td><td class="markdownTableBodyNone">Force below minimum    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B09   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">-9.81   </td><td class="markdownTableBodyNone">Minimum force    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B10   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">-9.77   </td><td class="markdownTableBodyNone">Force above minimum    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B11   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">999   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">30.15   </td><td class="markdownTableBodyNone">Force below maximum    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B12   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">1000   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">30.19   </td><td class="markdownTableBodyNone">Maximum force    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B13   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">1001   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Invalid   </td><td class="markdownTableBodyNone">Force above maximum    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B14   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">-101   </td><td class="markdownTableBodyNone">Invalid   </td><td class="markdownTableBodyNone">Drag below minimum    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B15   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyNone">6.19   </td><td class="markdownTableBodyNone">Minimum drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B16   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">-99   </td><td class="markdownTableBodyNone">6.23   </td><td class="markdownTableBodyNone">Drag above minimum    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B17   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">99   </td><td class="markdownTableBodyNone">14.15   </td><td class="markdownTableBodyNone">Drag below maximum    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B18   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">100   </td><td class="markdownTableBodyNone">14.19   </td><td class="markdownTableBodyNone">Maximum drag    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B19   </td><td class="markdownTableBodyRight">25   </td><td class="markdownTableBodyRight">500   </td><td class="markdownTableBodyRight">101   </td><td class="markdownTableBodyNone">Invalid   </td><td class="markdownTableBodyNone">Drag above maximum   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md17"></a>
+10. Test Oracle</h1>
+<p>The expected numerical results are calculated from the mathematical specification.</p>
+<h2><a class="anchor" id="autotoc_md18"></a>
+Example 1: Nominal Input (B01)</h2>
+<pre class="fragment">a = (500 + 0) / 25 - 9.81
+  = 20 - 9.81
+  = 10.19 m/s^2
+</pre> <h2><a class="anchor" id="autotoc_md19"></a>
+Example 2: Minimum Mass (B03)</h2>
+<pre class="fragment">a = (500 + 0) / 5 - 9.81
+  = 100 - 9.81
+  = 90.19 m/s^2
+</pre> <h2><a class="anchor" id="autotoc_md20"></a>
+Example 3: Minimum Force (B09)</h2>
+<pre class="fragment">a = (0 + 0) / 25 - 9.81
+  = -9.81 m/s^2
+</pre><p> A negative result represents downward acceleration and is not an invalid output.</p>
+<h2><a class="anchor" id="autotoc_md21"></a>
+Example 4: Minimum Drag (B15)</h2>
+<pre class="fragment">a = (500 - 100) / 25 - 9.81
+  = 16 - 9.81
+  = 6.19 m/s^2
+</pre> <h2><a class="anchor" id="autotoc_md22"></a>
+Example 5: Invalid Mass (B02)</h2>
+<pre class="fragment">mass = 4 kg
+minimum permitted mass = 5 kg
+</pre><p> The expected behaviour is to throw std::invalid_argument without performing the acceleration calculation.</p>
+<h2><a class="anchor" id="autotoc_md23"></a>
+Numerical Precision</h2>
+<p>Numerical comparisons use a tolerance of 1e-9.</p>
+<p>Values in the documentation table are rounded for readability. The external test data retains additional numerical precision where required.</p>
+<h1><a class="anchor" id="autotoc_md24"></a>
+11. Test Implementation</h1>
+<p>Google Test parameterized testing is used to execute the 19 externally defined test cases.</p>
+<p>Each external data row contains: </p><pre class="fragment">TestID Mass Force Drag ExpectedResult
+</pre><p> The expected result is either a numerical acceleration or the INVALID marker.</p>
+<p>The <a class="el" href="classRobustBVT.html" title="Parameterized fixture for Robust BVT.">RobustBVT</a> fixture loads 19 test cases and executes the shared test oracle for each case.</p>
+<p>CTest registers these tests under the bvt label.</p>
+<h2><a class="anchor" id="autotoc_md25"></a>
+Implementation Files</h2>
 <ul>
-<li>13 valid test cases.</li>
-<li>6 invalid test cases.</li>
-<li>Single-fault assumption.</li>
-<li>One-unit boundary increments.</li>
-</ul>
-<p>Multiple-invalid-input combinations are covered separately by Strong Robust Equivalence Class Testing.</p>
-<h1><a class="anchor" id="autotoc_md10"></a>
-Implementation and Results</h1>
-<ul>
-<li><a href="boundary_value.cpp">C++ implementation</a></li>
+<li><a href="boundary_value.cpp">BVT implementation</a></li>
+<li><a href="TestData.hpp">Shared test utilities</a></li>
 <li><a href="test_data/robust_bvt.txt">External test data</a></li>
-<li><a href="bvt_results.txt">Execution results</a> </li>
+<li><a href="CMakeLists.txt">CMake configuration</a></li>
 </ul>
+<h1><a class="anchor" id="autotoc_md26"></a>
+12. Test Execution</h1>
+<p>Run the following commands from the repository root using the documented development environment: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+ctest --test-dir build -L "^bvt$" --output-on-failure
+</pre><p> To execute the Google Test executable directly: </p><pre class="fragment">./build/testing/black_box/boundary_value_test
+</pre> <h1><a class="anchor" id="autotoc_md27"></a>
+13. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Planned test cases   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed test cases   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Valid input cases   </td><td class="markdownTableBodyRight">13    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Invalid input cases   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100%   </td></tr>
+</table>
+<ul>
+<li><a href="bvt_results.txt">Execution results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md28"></a>
+14. Coverage and Limitations</h1>
+<p>This test suite exercises the six selected non-nominal boundary values for each input and one all-nominal case.</p>
+<p>It verifies valid boundary acceptance, invalid boundary rejection and the corresponding numerical outputs.</p>
+<p>Limitations:</p>
+<ul>
+<li>Only one input is varied at a time.</li>
+<li>Simultaneous boundary combinations are not exhaustive.</li>
+<li>The selected one-unit increment does not examine all representable floating-point values near each boundary.</li>
+<li>Passing these tests does not prove that the function is correct for every possible input.</li>
+<li>Non-finite values require additional special-case tests.</li>
+</ul>
+<p>Multiple-invalid-input combinations are addressed by Strong Robust Equivalence Class Testing.</p>
+<h1><a class="anchor" id="autotoc_md29"></a>
+15. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Boundary Value Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

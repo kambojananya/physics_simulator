@@ -93,18 +93,18 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2slice__testing
   <div class="headertitle"><div class="title">Slice Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md146"></a> </p>
-<h1><a class="anchor" id="autotoc_md147"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md251"></a> </p>
+<h1><a class="anchor" id="autotoc_md252"></a>
 Function Under Test</h1>
 <p>Simulator::simulateLanding(height, velocity)</p>
-<h1><a class="anchor" id="autotoc_md148"></a>
+<h1><a class="anchor" id="autotoc_md253"></a>
 Objective</h1>
 <p>Identify and test the statements that influence selected outputs of the landing simulation.</p>
-<h1><a class="anchor" id="autotoc_md149"></a>
+<h1><a class="anchor" id="autotoc_md254"></a>
 Selected Technique</h1>
 <p>Static Backward Slicing was selected because it identifies statements that may affect a selected variable at a particular program point.</p>
 <p>Both data dependencies and control dependencies are considered.</p>
-<h1><a class="anchor" id="autotoc_md150"></a>
+<h1><a class="anchor" id="autotoc_md255"></a>
 Slicing Criteria</h1>
 <p>A slicing criterion is represented as (n, V), where n is the program point and V is the variable of interest.</p>
 <table class="markdownTable">
@@ -118,7 +118,7 @@ Slicing Criteria</h1>
 <td class="markdownTableBodyNone">S3   </td><td class="markdownTableBodyNone">(N13, steps)   </td><td class="markdownTableBodyNone">Simulation step count   </td></tr>
 </table>
 <p>The immediate-return node N8 is also considered when testing the corresponding outputs.</p>
-<h1><a class="anchor" id="autotoc_md151"></a>
+<h1><a class="anchor" id="autotoc_md256"></a>
 Statement Groups</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -153,25 +153,25 @@ Statement Groups</h1>
 <td class="markdownTableBodyNone">N14d   </td><td class="markdownTableBodyNone">Increment steps   </td></tr>
 </table>
 <p>The letter suffixes distinguish individual statements within the original control flow nodes.</p>
-<h1><a class="anchor" id="autotoc_md152"></a>
+<h1><a class="anchor" id="autotoc_md257"></a>
 Backward Slice S1: Landing Time</h1>
 <p>Relevant statement groups:</p>
 <p>N1-N4, N5, N6-N7, N10, N11, N12a, N12b, N14a, N14b, N14c.</p>
 <p>Time depends on the initial conditions, position and velocity updates, landing condition and accumulated time.</p>
 <p>Step counter updates do not influence landing time.</p>
-<h1><a class="anchor" id="autotoc_md153"></a>
+<h1><a class="anchor" id="autotoc_md258"></a>
 Backward Slice S2: Final Velocity</h1>
 <p>Relevant statement groups:</p>
 <p>N1-N4, N5, N6-N7, N10, N11, N12a, N12c, N14a, N14b.</p>
 <p>Final velocity depends on initial velocity, gravity, simulation updates and the final partial time step.</p>
 <p>Elapsed time accumulation and step counter updates do not directly influence velocity.</p>
-<h1><a class="anchor" id="autotoc_md154"></a>
+<h1><a class="anchor" id="autotoc_md259"></a>
 Backward Slice S3: Simulation Steps</h1>
 <p>Relevant statement groups:</p>
 <p>N1-N4, N5, N6-N7, N10, N11, N12e, N14a, N14b, N14d.</p>
 <p>The step count depends on how many times the simulation advances before landing.</p>
 <p>Elapsed time accumulation and the final velocity assignment are not required to calculate the step count.</p>
-<h1><a class="anchor" id="autotoc_md155"></a>
+<h1><a class="anchor" id="autotoc_md260"></a>
 Slice Dependency Matrix</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -205,7 +205,7 @@ Slice Dependency Matrix</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Loop step increment   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">X   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md156"></a>
+<h1><a class="anchor" id="autotoc_md261"></a>
 Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -229,12 +229,12 @@ Test Cases</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">ST09   </td><td class="markdownTableBodyNone">Steps   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">143   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md157"></a>
+<h1><a class="anchor" id="autotoc_md262"></a>
 Test Oracle</h1>
 <p>Landing time and velocity are verified against analytical kinematic equations.</p>
 <p>The number of steps is determined from the simulation time step of 0.01 seconds.</p>
 <p>Numerical comparisons use a tolerance of 1e-8.</p>
-<h1><a class="anchor" id="autotoc_md158"></a>
+<h1><a class="anchor" id="autotoc_md263"></a>
 Coverage</h1>
 <p>The tests exercise:</p>
 <ul>
@@ -246,7 +246,7 @@ Coverage</h1>
 </ul>
 <p>Three output-specific slicing criteria are examined through nine test cases.</p>
 <p>The slices are manually derived static dependency analyses. The tests execute the original function and verify selected outputs rather than executing separately extracted program slices.</p>
-<h1><a class="anchor" id="autotoc_md159"></a>
+<h1><a class="anchor" id="autotoc_md264"></a>
 Implementation and Results</h1>
 <ul>
 <li><a href="slice_testing.cpp">C++ implementation</a></li>

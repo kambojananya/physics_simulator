@@ -93,15 +93,15 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2integration_2integrat
   <div class="headertitle"><div class="title">Object-Oriented Integration Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md90"></a> </p>
-<h1><a class="anchor" id="autotoc_md91"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md195"></a> </p>
+<h1><a class="anchor" id="autotoc_md196"></a>
 Objective</h1>
 <p>Verify interactions between the <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>, <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> and numerical integration class hierarchy.</p>
-<h1><a class="anchor" id="autotoc_md92"></a>
+<h1><a class="anchor" id="autotoc_md197"></a>
 Integration Approach</h1>
 <p>Bottom-up integration is used to combine previously tested object-oriented components.</p>
 <p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> accepts an abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference and invokes its virtual integrate() method.</p>
-<h1><a class="anchor" id="autotoc_md93"></a>
+<h1><a class="anchor" id="autotoc_md198"></a>
 Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -123,7 +123,7 @@ Test Cases</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">OI08   </td><td class="markdownTableBodyNone">Virtual method dispatch   </td><td class="markdownTableBodyNone">Correct result and invocation   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md94"></a>
+<h1><a class="anchor" id="autotoc_md199"></a>
 Test Oracle</h1>
 <p>Velocity is represented by:</p>
 <p>v(t) = v0 + at + qt^2</p>
@@ -131,7 +131,7 @@ Test Oracle</h1>
 <p>d = v0*T + a*T^2/2 + q*T^3/3</p>
 <p>Midpoint and Trapezoid results are calculated using their respective single-interval integration rules.</p>
 <p>Simpson's rule is exact for the selected quadratic velocity function under ideal arithmetic.</p>
-<h1><a class="anchor" id="autotoc_md95"></a>
+<h1><a class="anchor" id="autotoc_md200"></a>
 Coverage</h1>
 <ul>
 <li>Composition.</li>
@@ -142,7 +142,7 @@ Coverage</h1>
 <li>Test double for virtual dispatch.</li>
 </ul>
 <p>Total test cases: 8.</p>
-<h1><a class="anchor" id="autotoc_md96"></a>
+<h1><a class="anchor" id="autotoc_md201"></a>
 Implementation and Results</h1>
 <ul>
 <li><a href="test.cpp">C++ tests</a></li>
