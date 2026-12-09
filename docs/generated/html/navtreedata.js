@@ -952,6 +952,13 @@ var NAVTREE =
       [ "Limitations", "md_packaging_2packaging.html#autotoc_md804", null ],
       [ "Evidence", "md_packaging_2packaging.html#autotoc_md805", null ]
     ] ],
+    [ "Artificial Intelligence Assistance Disclosure", "md_AI.html", [
+      [ "Project Information", "md_AI.html#autotoc_md807", null ],
+      [ "AI Tool", "md_AI.html#autotoc_md808", null ],
+      [ "Areas of Assistance", "md_AI.html#autotoc_md809", null ],
+      [ "Verification", "md_AI.html#autotoc_md810", null ],
+      [ "Responsibility", "md_AI.html#autotoc_md811", null ]
+    ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -975,10 +982,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "Integrator_8cpp.html",
-"md_testing_2black__box_2boundary__value.html#autotoc_md14",
-"md_testing_2integration_2integration__testing.html#autotoc_md256",
-"md_testing_2white__box_2dataflow__testing.html#autotoc_md506",
-"testing_2oop_2unit_2test_8cpp.html#a948524bb8ac6c5831133be9c36b372f6"
+"md_testing_2black__box_2boundary__value.html",
+"md_testing_2integration_2integration__testing.html#autotoc_md250",
+"md_testing_2system_2system__testing.html#autotoc_md500",
+"testing_2oop_2unit_2test_8cpp.html#a315eacb110a6b9e8e801d1ea01f0fd12"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
