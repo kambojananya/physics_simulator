@@ -1,202 +1,353 @@
 # Physics Simulator
 
-## Overview
+**Version:** 1.0.0
 
-This project is a simple physics simulator designed to demonstrate
-rigid body kinematics and dynamics by simulating a cannon launching
-a ball across an empty field.
+**Author:** Ananya Kamboj
 
-The simulator considers projectile mass, initial velocity,
-applied force, aerodynamic drag, and gravity.
+**Course:** SENG 4110 - Software Testing
 
-## Development Tools
+**Institution:** Thompson Rivers University
 
-- C++
-- CMake
-- Google Test
-- Docker
-- Doxygen
-- GitLab CI/CD
+## 1. Overview
 
-## Installation
+The Physics Simulator is a C++ command-line
+application that demonstrates selected principles
+of rigid body kinematics and dynamics.
 
-To be completed.
+The application models vertical motion, gravitational
+acceleration, applied forces, aerodynamic drag
+and numerical integration.
 
-## Build
+The simulator provides a practical software system
+for applying systematic software testing techniques.
 
-To be completed.
+## 2. Features
 
-## Usage
+- Acceleration calculations.
+- Signed aerodynamic drag calculations.
+- Cannonball landing simulation.
+- Integrated motion calculations.
+- Numerical displacement integration.
+- Input validation and exception handling.
+- Command-line help.
+- Interchangeable numerical integration algorithms.
 
-To be completed.
-
-## Testing
-
-See [TESTING.md](TESTING.md) for the test plan and test cases.
-
-## Documentation
-
-Source code documentation will be generated using Doxygen.
-
-## Author
-
-Ananya Kamboj
-
-SENG 4110 - Software Testing
-
-Thompson Rivers University
-
-### Numerical Integration
-
-The simulator supports three interchangeable
-numerical integration algorithms.
-
-    ./build/simulator integrate midpoint 0 0 1 2
-    ./build/simulator integrate trapezoid 0 0 1 2
-    ./build/simulator integrate simpson 0 0 1 2
-
-Arguments:
-
-    integrate method velocity acceleration quadratic duration
-
-The command calculates displacement by integrating
-a prescribed time-dependent velocity function:
-
-    v(t) = v0 + at + qt^2
-
-Supported methods:
-
-- midpoint
-- trapezoid
-- simpson
-
-The integration duration must be within [0, 100]
-seconds. Numerical methods use a single interval.
-
-## Dependency Management
-
-The project uses Docker and Ubuntu 24.04
-to manage its development environment.
-
-All required build, testing, coverage, linting
-and documentation dependencies are installed
-through the Dockerfile.
-
-The dependency manifest, installed versions
-and verification results are available under
-testing/dependency/.
-
-- [Dependency Management](testing/dependency/dependency_management.md)
-- [Required Packages](testing/dependency/dependencies.txt)
-- [Installed Versions](testing/dependency/dependency_versions.txt)
-
-To verify the development environment:
-
-    docker run --rm \
-        --user "$(id -u):$(id -g)" \
-        -v "$(pwd):/project" \
-        seng4110:projectf \
-        bash testing/dependency/check_dependencies.sh
-
-## Software Architecture
-
-The Physics Simulator uses object-oriented
-composition and interchangeable numerical
-integration algorithms.
-
-### UML Class Diagram
+## 3. Software Architecture
 
 ![Class Diagram](docs/images/class_diagram.png)
 
-The Simulator contains a Cannonball object
-and uses the abstract Integrator interface.
+The Simulator contains a Cannonball object and
+uses the abstract Integrator interface.
 
-MidpointIntegrator, TrapezoidIntegrator and
-SimpsonIntegrator provide interchangeable
-numerical integration implementations.
+Three concrete integration classes implement
+different numerical algorithms:
 
-### Testing Architecture
+- MidpointIntegrator.
+- TrapezoidIntegrator.
+- SimpsonIntegrator.
 
-![Testing Architecture](docs/images/testing_architecture.png)
+The architecture demonstrates encapsulation,
+composition, abstraction, inheritance and
+runtime polymorphism.
 
-The complete regression suite consists of
-167 automated tests covering black-box,
-white-box, integration, system, object-oriented
-and coverage improvement testing.
+## 4. Development Environment
 
-## Generated Documentation
+| Component | Technology |
+|---|---|
+| Programming language | C++17 |
+| Operating system | Ubuntu 24.04 |
+| Build system | CMake |
+| Compiler | GCC/G++ |
+| Testing framework | Google Test and CTest |
+| Development environment | Docker |
+| Documentation | Doxygen and Graphviz |
+| Source control | Git and GitLab |
+| Distribution | CPack |
 
-The project uses Doxygen and Graphviz to
-generate source-code documentation and
-architectural diagrams.
+## 5. Installation
 
-Generate the documentation using:
+### 5.1 Clone the Repository
 
-    docker run --rm \
+    git clone ssh://git@gitlab.eng.tru.ca:5000/seng4110-akamboj/projectf.git
+
+    cd projectf
+
+Repository access and GitLab authentication
+are required.
+
+### 5.2 Docker Development Environment
+
+Build the development image:
+
+    docker build -t seng4110:projectf .
+
+Start the development container:
+
+    docker run --rm -it \
         --user "$(id -u):$(id -g)" \
         -v "$(pwd):/project" \
-        seng4110:projectf \
-        bash docs/generate_docs.sh
+        seng4110:projectf bash
 
-Open the generated documentation website:
+All subsequent source-build commands can be
+executed inside this container.
 
-    docs/generated/html/index.html
+### 5.3 Verify Dependencies
 
-The website contains class documentation,
-source-code references, inheritance diagrams,
-collaboration graphs and function call graphs.
+    bash testing/dependency/check_dependencies.sh
 
-## Functional Use Cases
+See [Dependency Management](testing/dependency/dependency_management.md)
+for the required packages and recorded versions.
 
-The simulator provides six primary use cases
-and four documented conditional extensions.
+## 6. Build the Application
 
-![Use Case Diagram](docs/images/use_case_diagram.png)
+From the repository root:
 
-- [Extended Use Case Specifications](docs/use_cases.md)
-- [Requirements Traceability Matrix](docs/traceability_matrix.md)
+    cmake -S . -B build
+    cmake --build build -j2
 
-## Software Packaging and Installation
+The executable is generated at:
 
-The Physics Simulator is distributed using
-CPack in Debian and TAR.GZ package formats.
+    build/simulator
 
-Generated packages are available in:
+Display the available commands:
+
+    ./build/simulator help
+
+## 7. Usage
+
+### 7.1 Calculate Acceleration
+
+Syntax:
+
+    simulator acceleration mass force drag
+
+Example:
+
+    ./build/simulator acceleration 10 100 0
+
+Expected output:
+
+    Acceleration: 0.190000
+
+Formula:
+
+    a = (force + drag) / mass - 9.81
+
+### 7.2 Calculate Aerodynamic Drag
+
+Syntax:
+
+    simulator drag mass radius coefficient density velocity
+
+Example:
+
+    ./build/simulator drag 10 0.1 1 1 10
+
+Expected output:
+
+    Drag: -1.570796
+
+Drag opposes the direction of motion.
+
+### 7.3 Simulate Landing
+
+Syntax:
+
+    simulator landing height velocity
+
+Example:
+
+    ./build/simulator landing 10 0
+
+Expected output:
+
+    Time: 1.427843
+    Velocity: -14.007141
+    Position: 0.000000
+    Steps: 143
+
+### 7.4 Calculate Motion Step
+
+Syntax:
+
+    simulator motion mass radius position velocity force coefficient density dt
+
+Example:
+
+    ./build/simulator motion 10 0.1 10 0 0 0 1.225 0.1
+
+Expected output:
+
+    Position: 9.950950
+    Velocity: -0.981000
+    Acceleration: -9.810000
+    Drag: 0.000000
+
+### 7.5 Numerical Integration
+
+Syntax:
+
+    simulator integrate method velocity acceleration quadratic duration
+
+Examples:
+
+    ./build/simulator integrate midpoint 0 0 1 2
+
+    ./build/simulator integrate trapezoid 0 0 1 2
+
+    ./build/simulator integrate simpson 0 0 1 2
+
+Expected displacement results:
+
+| Algorithm | Displacement |
+|---|---:|
+| Midpoint | 2.000000 |
+| Trapezoid | 4.000000 |
+| Simpson | 2.666667 |
+
+The prescribed velocity function is:
+
+    v(t) = v0 + a*t + q*t^2
+
+The algorithms calculate displacement by
+integrating velocity over the specified duration.
+
+### 7.6 Display Help
+
+    ./build/simulator help
+
+Running the executable without arguments
+also displays help.
+
+## 8. Input Constraints
+
+| Parameter | Permitted Values |
+|---|---|
+| Cannonball mass | [5, 50] kg |
+| Cannonball radius | [0.05, 0.50] m |
+| External force | [0, 1000] N |
+| Acceleration drag input | [-100, 100] N |
+| Drag coefficient | [0, 1] |
+| Fluid density | Positive finite value |
+| Aerodynamic velocity | [-100, 100] m/s |
+| Initial landing height | [0, 100] m |
+| Initial landing velocity | [-20, 20] m/s |
+| Motion position | Finite value |
+| Motion time step | (0, 1] seconds |
+| Integration duration | [0, 100] seconds |
+
+Numerical inputs must be finite.
+
+These ranges are implementation-specific
+constraints rather than universal physical limits.
+
+## 9. Error Handling
+
+Invalid commands and inputs are rejected.
+
+Example:
+
+    ./build/simulator acceleration 1 100 0
+
+Expected standard error:
+
+    Error: Invalid mass
+
+Successful execution returns exit status 0.
+
+Invalid requests return exit status 1.
+
+## 10. Software Installation Packages
+
+The simulator is distributed in DEB and TAR.GZ
+formats using CPack.
+
+Packages are located in:
 
     packaging/dist/
 
-On a compatible Ubuntu or Debian system:
+On a compatible Ubuntu x86-64 environment:
 
     sudo apt install ./packaging/dist/physics-simulator_1.0.0_amd64.deb
 
 Run the installed application:
 
     simulator help
-    simulator acceleration 10 100 0
-    simulator integrate simpson 0 0 1 2
 
-For build and installation instructions, see:
+Uninstall:
 
-- [Software Packaging](packaging/packaging.md)
-- [Package Verification](packaging/reports/installation_results.txt)
+    sudo apt remove physics-simulator
 
-## GitLab CI/CD
+The compressed archive can be extracted
+and executed without Debian package installation,
+provided compatible runtime libraries are available.
 
-The project uses an automated GitLab CI/CD
-pipeline for continuous integration and
-continuous delivery.
+See [Software Packaging](packaging/packaging.md)
+for additional details.
 
-Pipeline stages include:
+## 11. Testing
 
-1. Dependency verification and compilation.
-2. Automated regression testing.
-3. Code-quality verification.
-4. Code coverage analysis.
-5. Documentation generation.
-6. Software packaging and installation testing.
+The project contains 167 registered automated
+regression tests and 10 separate package
+verification checks.
 
-Generated reports and software distributions
-are available through GitLab job artifacts.
+Execute the regression suite:
+
+    ctest --test-dir build --no-tests=error --output-on-failure
+
+Detailed methodologies, test cases and results
+are available in [TESTING.md](TESTING.md).
+
+## 12. Functional Use Cases
+
+![Use Case Diagram](docs/images/use_case_diagram.png)
+
+- [Extended Use Cases](docs/use_cases.md)
+- [Requirements Traceability](docs/traceability_matrix.md)
+
+## 13. Generated Documentation
+
+Generate the documentation inside the Docker
+development environment:
+
+    bash docs/generate_docs.sh
+
+Open the following file using a web browser:
+
+    docs/generated/html/index.html
+
+The generated website provides class documentation,
+source references, inheritance diagrams and
+applicable function dependency graphs.
+
+See [Documentation Guide](docs/documentation.md).
+
+## 14. Continuous Integration and Delivery
+
+GitLab CI/CD automates compilation, testing,
+quality analysis, coverage, documentation
+and software packaging.
 
 - [CI/CD Documentation](testing/ci_cd/ci_cd.md)
 - [Pipeline Configuration](.gitlab-ci.yml)
+
+## 15. Limitations
+
+- The simulator models one-dimensional vertical motion.
+- Landing simulation excludes aerodynamic drag.
+- Motion calculations assume constant acceleration
+  during an individual time step.
+- Numerical integration uses a single interval.
+- Valid aerodynamic inputs may produce drag outside
+  the permitted acceleration input domain.
+- The application uses a command-line interface.
+- Generated binaries require a compatible Linux
+  architecture and runtime environment.
+
+The application is intended primarily as a
+software testing project rather than a complete
+physical trajectory simulation system.
+
+## 16. AI Assistance
+
+See [AI.md](AI.md) for the AI assistance disclosure.

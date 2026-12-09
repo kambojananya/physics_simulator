@@ -93,66 +93,115 @@ $(document).ready(function(){initNavTree('md_docs_2traceability__matrix.html',''
   <div class="headertitle"><div class="title">Requirements Traceability Matrix</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md774"></a> </p>
-<h1><a class="anchor" id="autotoc_md775"></a>
-Objective</h1>
-<p>Establish traceability between implemented functional requirements, use cases and automated testing techniques.</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md778"></a> </p>
+<h1><a class="anchor" id="autotoc_md779"></a>
+1. Objective</h1>
+<p>Connect functional requirements and use cases with systematic testing techniques and implemented automated test cases.</p>
+<h1><a class="anchor" id="autotoc_md780"></a>
+2. Functional Requirements</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Requirement   </th><th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">Testing Technique   </th><th class="markdownTableHeadNone">Test Implementation    </th></tr>
+<th class="markdownTableHeadNone">Requirement   </th><th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">Testing Evidence    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">FR01 - Calculate acceleration   </td><td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">BVT, ECT, decision table, special cases   </td><td class="markdownTableBodyNone">testing/black_box/    </td></tr>
+<td class="markdownTableBodyNone">FR01 - Calculate acceleration   </td><td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">B01-B19, E01-E27, D01-D04, S01-S12, IT03, ST01-ST02    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">FR02 - Calculate aerodynamic drag   </td><td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">Integration, system, coverage   </td><td class="markdownTableBodyNone">testing/integration/, testing/system/, testing/coverage/    </td></tr>
+<td class="markdownTableBodyNone">FR02 - Calculate aerodynamic drag   </td><td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">IT01-IT02, ST03-ST04, CV01-CV04    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">FR03 - Simulate landing   </td><td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">Path, dataflow, slice, system   </td><td class="markdownTableBodyNone">testing/white_box/, testing/system/    </td></tr>
+<td class="markdownTableBodyNone">FR03 - Simulate landing   </td><td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">P01-P08, DF01-DF08, Slice ST01-ST09, System ST05-ST07    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">FR04 - Calculate motion step   </td><td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">Integration, system, OOP integration   </td><td class="markdownTableBodyNone">testing/integration/, testing/system/, testing/oop/integration/    </td></tr>
+<td class="markdownTableBodyNone">FR04 - Calculate motion step   </td><td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">IT04-IT09, ST08-ST09, OI05, CV05-CV07    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">FR05 - Display help   </td><td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">System and coverage   </td><td class="markdownTableBodyNone">testing/system/, testing/coverage/    </td></tr>
+<td class="markdownTableBodyNone">FR05 - Display help   </td><td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">ST16, CV14    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">FR06 - Perform numerical integration   </td><td class="markdownTableBodyNone">UC06   </td><td class="markdownTableBodyNone">OOP unit, integration and system   </td><td class="markdownTableBodyNone">testing/oop/    </td></tr>
+<td class="markdownTableBodyNone">FR06 - Perform numerical integration   </td><td class="markdownTableBodyNone">UC06   </td><td class="markdownTableBodyNone">OU10-OU12, OU15, OI01-OI06, OI08, OS01-OS03    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">FR07 - Reject invalid input   </td><td class="markdownTableBodyNone">EUC01   </td><td class="markdownTableBodyNone">Black-box, system and coverage   </td><td class="markdownTableBodyNone">testing/black_box/, testing/system/, testing/coverage/    </td></tr>
+<td class="markdownTableBodyNone">FR07 - Reject invalid input   </td><td class="markdownTableBodyNone">EUC01   </td><td class="markdownTableBodyNone">Invalid black-box cases, ST10-ST15, OS05-OS06, CV12-CV13    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">FR08 - Handle immediate landing   </td><td class="markdownTableBodyNone">EUC02   </td><td class="markdownTableBodyNone">Path and slice testing   </td><td class="markdownTableBodyNone">testing/white_box/    </td></tr>
+<td class="markdownTableBodyNone">FR08 - Handle immediate landing   </td><td class="markdownTableBodyNone">EUC02   </td><td class="markdownTableBodyNone">P03, P07, DF03, Slice ST01, ST04, ST07, System ST05    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">FR09 - Reject unsupported integration methods   </td><td class="markdownTableBodyNone">EUC03   </td><td class="markdownTableBodyNone">OOP system testing   </td><td class="markdownTableBodyNone">OS04    </td></tr>
+<td class="markdownTableBodyNone">FR09 - Reject unsupported integration methods   </td><td class="markdownTableBodyNone">EUC03   </td><td class="markdownTableBodyNone">OS04    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">FR10 - Detect numerical overflow   </td><td class="markdownTableBodyNone">EUC04   </td><td class="markdownTableBodyNone">Coverage improvement testing   </td><td class="markdownTableBodyNone">CV11   </td></tr>
+<td class="markdownTableBodyNone">FR10 - Detect numerical overflow   </td><td class="markdownTableBodyNone">EUC04   </td><td class="markdownTableBodyNone">CV11   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md776"></a>
-Additional Quality Verification</h1>
+<p>The overflow requirement is verified through the function-level coverage improvement test. A dedicated CLI overflow scenario is outside the selected system test suite.</p>
+<p>Slice and system testing use separate ST identifiers. The suite name distinguishes these test cases.</p>
+<h1><a class="anchor" id="autotoc_md781"></a>
+3. Implementation Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Quality Requirement   </th><th class="markdownTableHeadNone">Verification Method    </th></tr>
+<th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadNone">Implementation Location    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initial unit testing   </td><td class="markdownTableBodyNone">test.cpp    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Boundary value testing   </td><td class="markdownTableBodyNone">testing/black_box/    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Equivalence class testing   </td><td class="markdownTableBodyNone">testing/black_box/    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Decision table testing   </td><td class="markdownTableBodyNone">testing/black_box/    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Special case testing   </td><td class="markdownTableBodyNone">testing/black_box/    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Path testing   </td><td class="markdownTableBodyNone">testing/white_box/    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Dataflow testing   </td><td class="markdownTableBodyNone">testing/white_box/    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Slice testing   </td><td class="markdownTableBodyNone">testing/white_box/    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Integration testing   </td><td class="markdownTableBodyNone">testing/integration/    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">System testing   </td><td class="markdownTableBodyNone">testing/system/    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OOP unit testing   </td><td class="markdownTableBodyNone">testing/oop/unit/    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OOP integration testing   </td><td class="markdownTableBodyNone">testing/oop/integration/    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OOP system testing   </td><td class="markdownTableBodyNone">testing/oop/system/    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Coverage improvement   </td><td class="markdownTableBodyNone">testing/coverage/   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md782"></a>
+4. Quality Requirements</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Quality Requirement   </th><th class="markdownTableHeadNone">Verification    </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Functional correctness   </td><td class="markdownTableBodyNone">167 automated regression tests    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Source-code coverage   </td><td class="markdownTableBodyNone">GCOVR and LCOV    </td></tr>
+<td class="markdownTableBodyNone">Source-code coverage   </td><td class="markdownTableBodyNone">Standard and adjusted GCOVR, LCOV    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Coding standards   </td><td class="markdownTableBodyNone">CPPLINT    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Consistent formatting   </td><td class="markdownTableBodyNone">Clang-format    </td></tr>
+<td class="markdownTableBodyNone">Formatting consistency   </td><td class="markdownTableBodyNone">Clang-format    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Static analysis   </td><td class="markdownTableBodyNone">Clang-tidy    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Reproducible environment   </td><td class="markdownTableBodyNone">Docker and dependency verification    </td></tr>
+<td class="markdownTableBodyNone">Dependency availability   </td><td class="markdownTableBodyNone">Automated dependency verification    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Maintainable documentation   </td><td class="markdownTableBodyNone">Doxygen and Graphviz   </td></tr>
+<td class="markdownTableBodyNone">Clean build reproducibility   </td><td class="markdownTableBodyNone">Separate build and regression execution    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Maintainable documentation   </td><td class="markdownTableBodyNone">Doxygen and Graphviz    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Software distribution   </td><td class="markdownTableBodyNone">10 package verification checks    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Continuous integration   </td><td class="markdownTableBodyNone">Six-stage GitLab pipeline   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md777"></a>
-Evidence</h1>
+<h1><a class="anchor" id="autotoc_md783"></a>
+5. Evidence</h1>
 <ul>
 <li><a class="el" href="md_docs_2use__cases.html">Extended Use Cases</a></li>
 <li><a class="el" href="md_TESTING.html">Testing Plan</a></li>
 <li><a class="el" href="md_testing_2coverage_2final__results.html">Coverage Results</a></li>
-<li><a class="el" href="md_testing_2lint_2lint__testing.html">Linting Results</a></li>
+<li><a class="el" href="md_testing_2lint_2lint__testing.html">Linting Documentation</a></li>
+<li><a class="el" href="md_testing_2dependency_2dependency__management.html">Dependency Management</a></li>
+<li><a href="../packaging/reports/installation_results.txt">Package Verification</a></li>
+<li><a class="el" href="md_testing_2ci__cd_2ci__cd.html">CI/CD Documentation</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md778"></a>
-Scope</h1>
-<p>Traceability is established at the functional requirement and testing-suite level, with individual test identifiers included where explicitly established.</p>
-<p>Coverage and successful execution of selected tests do not establish correctness for every possible input. </p>
+<h1><a class="anchor" id="autotoc_md784"></a>
+6. Limitations</h1>
+<p>Traceability identifies selected requirements, test techniques and representative test cases.</p>
+<p>Some tests support multiple requirements.</p>
+<p>The matrix does not establish exhaustive coverage of every possible functional scenario.</p>
+<p>Successful testing provides evidence for the selected objectives rather than proof of complete program correctness. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

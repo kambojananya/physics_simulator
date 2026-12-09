@@ -93,139 +93,237 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
   <div class="headertitle"><div class="title">Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_README"></a> </p>
+<div class="textblock"><p><a class="anchor" id="md_README"></a> <b>Version:</b> 1.0.0</p>
+<p><b>Author:</b> Ananya Kamboj</p>
+<p><b>Course:</b> SENG 4110 - Software Testing</p>
+<p><b>Institution:</b> Thompson Rivers University</p>
 <h1><a class="anchor" id="autotoc_md674"></a>
-Overview</h1>
-<p>This project is a simple physics simulator designed to demonstrate rigid body kinematics and dynamics by simulating a cannon launching a ball across an empty field.</p>
-<p>The simulator considers projectile mass, initial velocity, applied force, aerodynamic drag, and gravity.</p>
+1. Overview</h1>
+<p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> is a C++ command-line application that demonstrates selected principles of rigid body kinematics and dynamics.</p>
+<p>The application models vertical motion, gravitational acceleration, applied forces, aerodynamic drag and numerical integration.</p>
+<p>The simulator provides a practical software system for applying systematic software testing techniques.</p>
 <h1><a class="anchor" id="autotoc_md675"></a>
-Development Tools</h1>
+2. Features</h1>
 <ul>
-<li>C++</li>
-<li>CMake</li>
-<li>Google Test</li>
-<li>Docker</li>
-<li>Doxygen</li>
-<li>GitLab CI/CD</li>
+<li>Acceleration calculations.</li>
+<li>Signed aerodynamic drag calculations.</li>
+<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> landing simulation.</li>
+<li>Integrated motion calculations.</li>
+<li>Numerical displacement integration.</li>
+<li>Input validation and exception handling.</li>
+<li>Command-line help.</li>
+<li>Interchangeable numerical integration algorithms.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md676"></a>
-Installation</h1>
-<p>To be completed.</p>
-<h1><a class="anchor" id="autotoc_md677"></a>
-Build</h1>
-<p>To be completed.</p>
-<h1><a class="anchor" id="autotoc_md678"></a>
-Usage</h1>
-<p>To be completed.</p>
-<h1><a class="anchor" id="autotoc_md679"></a>
-Testing</h1>
-<p>See <a class="el" href="md_TESTING.html">TESTING.md</a> for the test plan and test cases.</p>
-<h1><a class="anchor" id="autotoc_md680"></a>
-Documentation</h1>
-<p>Source code documentation will be generated using Doxygen.</p>
-<h1><a class="anchor" id="autotoc_md681"></a>
-Author</h1>
-<p>Ananya Kamboj</p>
-<p>SENG 4110 - Software Testing</p>
-<p>Thompson Rivers University</p>
-<h2><a class="anchor" id="autotoc_md682"></a>
-Numerical Integration</h2>
-<p>The simulator supports three interchangeable numerical integration algorithms. </p><pre class="fragment">./build/simulator integrate midpoint 0 0 1 2
-./build/simulator integrate trapezoid 0 0 1 2
-./build/simulator integrate simpson 0 0 1 2
-</pre><p> Arguments: </p><pre class="fragment">integrate method velocity acceleration quadratic duration
-</pre><p> The command calculates displacement by integrating a prescribed time-dependent velocity function: </p><pre class="fragment">v(t) = v0 + at + qt^2
-</pre><p> Supported methods:</p>
-<ul>
-<li>midpoint</li>
-<li>trapezoid</li>
-<li>simpson</li>
-</ul>
-<p>The integration duration must be within [0, 100] seconds. Numerical methods use a single interval.</p>
-<h1><a class="anchor" id="autotoc_md683"></a>
-Dependency Management</h1>
-<p>The project uses Docker and Ubuntu 24.04 to manage its development environment.</p>
-<p>All required build, testing, coverage, linting and documentation dependencies are installed through the Dockerfile.</p>
-<p>The dependency manifest, installed versions and verification results are available under testing/dependency/.</p>
-<ul>
-<li><a class="el" href="md_testing_2dependency_2dependency__management.html">Dependency Management</a></li>
-<li><a href="testing/dependency/dependencies.txt">Required Packages</a></li>
-<li><a href="testing/dependency/dependency_versions.txt">Installed Versions</a></li>
-</ul>
-<p>To verify the development environment: </p><pre class="fragment">docker run --rm \
-    --user "$(id -u):$(id -g)" \
-    -v "$(pwd):/project" \
-    seng4110:projectf \
-    bash testing/dependency/check_dependencies.sh
-</pre> <h1><a class="anchor" id="autotoc_md684"></a>
-Software Architecture</h1>
-<p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> uses object-oriented composition and interchangeable numerical integration algorithms.</p>
-<h2><a class="anchor" id="autotoc_md685"></a>
-UML Class Diagram</h2>
+3. Software Architecture</h1>
 <div class="image">
 <img src="class_diagram.png" alt=""/>
 <div class="caption">
 Class Diagram</div></div>
     <p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object and uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface.</p>
-<p><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>, <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a> and <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a> provide interchangeable numerical integration implementations.</p>
-<h2><a class="anchor" id="autotoc_md686"></a>
-Testing Architecture</h2>
-<div class="image">
-<img src="testing_architecture.png" alt=""/>
-<div class="caption">
-Testing Architecture</div></div>
-    <p>The complete regression suite consists of 167 automated tests covering black-box, white-box, integration, system, object-oriented and coverage improvement testing.</p>
-<h1><a class="anchor" id="autotoc_md687"></a>
-Generated Documentation</h1>
-<p>The project uses Doxygen and Graphviz to generate source-code documentation and architectural diagrams.</p>
-<p>Generate the documentation using: </p><pre class="fragment">docker run --rm \
+<p>Three concrete integration classes implement different numerical algorithms:</p>
+<ul>
+<li><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>.</li>
+<li><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>.</li>
+<li><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</li>
+</ul>
+<p>The architecture demonstrates encapsulation, composition, abstraction, inheritance and runtime polymorphism.</p>
+<h1><a class="anchor" id="autotoc_md677"></a>
+4. Development Environment</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Component   </th><th class="markdownTableHeadNone">Technology    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Programming language   </td><td class="markdownTableBodyNone">C++17    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Operating system   </td><td class="markdownTableBodyNone">Ubuntu 24.04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Build system   </td><td class="markdownTableBodyNone">CMake    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Compiler   </td><td class="markdownTableBodyNone">GCC/G++    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Testing framework   </td><td class="markdownTableBodyNone">Google Test and CTest    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Development environment   </td><td class="markdownTableBodyNone">Docker    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Documentation   </td><td class="markdownTableBodyNone">Doxygen and Graphviz    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Source control   </td><td class="markdownTableBodyNone">Git and GitLab    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Distribution   </td><td class="markdownTableBodyNone">CPack   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md678"></a>
+5. Installation</h1>
+<h2><a class="anchor" id="autotoc_md679"></a>
+5.1 Clone the Repository</h2>
+<pre class="fragment">git clone ssh://git@gitlab.eng.tru.ca:5000/seng4110-akamboj/projectf.git
+
+cd projectf
+</pre><p> Repository access and GitLab authentication are required.</p>
+<h2><a class="anchor" id="autotoc_md680"></a>
+5.2 Docker Development Environment</h2>
+<p>Build the development image: </p><pre class="fragment">docker build -t seng4110:projectf .
+</pre><p> Start the development container: </p><pre class="fragment">docker run --rm -it \
     --user "$(id -u):$(id -g)" \
     -v "$(pwd):/project" \
-    seng4110:projectf \
-    bash docs/generate_docs.sh
-</pre><p> Open the generated documentation website: </p><pre class="fragment">docs/generated/html/index.html
-</pre><p> The website contains class documentation, source-code references, inheritance diagrams, collaboration graphs and function call graphs.</p>
-<h1><a class="anchor" id="autotoc_md688"></a>
-Functional Use Cases</h1>
-<p>The simulator provides six primary use cases and four documented conditional extensions.</p>
+    seng4110:projectf bash
+</pre><p> All subsequent source-build commands can be executed inside this container.</p>
+<h2><a class="anchor" id="autotoc_md681"></a>
+5.3 Verify Dependencies</h2>
+<pre class="fragment">bash testing/dependency/check_dependencies.sh
+</pre><p> See <a class="el" href="md_testing_2dependency_2dependency__management.html">Dependency Management</a> for the required packages and recorded versions.</p>
+<h1><a class="anchor" id="autotoc_md682"></a>
+6. Build the Application</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j2
+</pre><p> The executable is generated at: </p><pre class="fragment">build/simulator
+</pre><p> Display the available commands: </p><pre class="fragment">./build/simulator help
+</pre> <h1><a class="anchor" id="autotoc_md683"></a>
+7. Usage</h1>
+<h2><a class="anchor" id="autotoc_md684"></a>
+7.1 Calculate Acceleration</h2>
+<p>Syntax: </p><pre class="fragment">simulator acceleration mass force drag
+</pre><p> Example: </p><pre class="fragment">./build/simulator acceleration 10 100 0
+</pre><p> Expected output: </p><pre class="fragment">Acceleration: 0.190000
+</pre><p> Formula: </p><pre class="fragment">a = (force + drag) / mass - 9.81
+</pre> <h2><a class="anchor" id="autotoc_md685"></a>
+7.2 Calculate Aerodynamic Drag</h2>
+<p>Syntax: </p><pre class="fragment">simulator drag mass radius coefficient density velocity
+</pre><p> Example: </p><pre class="fragment">./build/simulator drag 10 0.1 1 1 10
+</pre><p> Expected output: </p><pre class="fragment">Drag: -1.570796
+</pre><p> Drag opposes the direction of motion.</p>
+<h2><a class="anchor" id="autotoc_md686"></a>
+7.3 Simulate Landing</h2>
+<p>Syntax: </p><pre class="fragment">simulator landing height velocity
+</pre><p> Example: </p><pre class="fragment">./build/simulator landing 10 0
+</pre><p> Expected output: </p><pre class="fragment">Time: 1.427843
+Velocity: -14.007141
+Position: 0.000000
+Steps: 143
+</pre> <h2><a class="anchor" id="autotoc_md687"></a>
+7.4 Calculate Motion Step</h2>
+<p>Syntax: </p><pre class="fragment">simulator motion mass radius position velocity force coefficient density dt
+</pre><p> Example: </p><pre class="fragment">./build/simulator motion 10 0.1 10 0 0 0 1.225 0.1
+</pre><p> Expected output: </p><pre class="fragment">Position: 9.950950
+Velocity: -0.981000
+Acceleration: -9.810000
+Drag: 0.000000
+</pre> <h2><a class="anchor" id="autotoc_md688"></a>
+7.5 Numerical Integration</h2>
+<p>Syntax: </p><pre class="fragment">simulator integrate method velocity acceleration quadratic duration
+</pre><p> Examples: </p><pre class="fragment">./build/simulator integrate midpoint 0 0 1 2
+
+./build/simulator integrate trapezoid 0 0 1 2
+
+./build/simulator integrate simpson 0 0 1 2
+</pre><p> Expected displacement results:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Algorithm   </th><th class="markdownTableHeadRight">Displacement    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Midpoint   </td><td class="markdownTableBodyRight">2.000000    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Trapezoid   </td><td class="markdownTableBodyRight">4.000000    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">2.666667   </td></tr>
+</table>
+<p>The prescribed velocity function is: </p><pre class="fragment">v(t) = v0 + a*t + q*t^2
+</pre><p> The algorithms calculate displacement by integrating velocity over the specified duration.</p>
+<h2><a class="anchor" id="autotoc_md689"></a>
+7.6 Display Help</h2>
+<pre class="fragment">./build/simulator help
+</pre><p> Running the executable without arguments also displays help.</p>
+<h1><a class="anchor" id="autotoc_md690"></a>
+8. Input Constraints</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter   </th><th class="markdownTableHeadNone">Permitted Values    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass   </td><td class="markdownTableBodyNone">[5, 50] kg    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> radius   </td><td class="markdownTableBodyNone">[0.05, 0.50] m    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">External force   </td><td class="markdownTableBodyNone">[0, 1000] N    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Acceleration drag input   </td><td class="markdownTableBodyNone">[-100, 100] N    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Drag coefficient   </td><td class="markdownTableBodyNone">[0, 1]    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Fluid density   </td><td class="markdownTableBodyNone">Positive finite value    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Aerodynamic velocity   </td><td class="markdownTableBodyNone">[-100, 100] m/s    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Initial landing height   </td><td class="markdownTableBodyNone">[0, 100] m    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initial landing velocity   </td><td class="markdownTableBodyNone">[-20, 20] m/s    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Motion position   </td><td class="markdownTableBodyNone">Finite value    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Motion time step   </td><td class="markdownTableBodyNone">(0, 1] seconds    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Integration duration   </td><td class="markdownTableBodyNone">[0, 100] seconds   </td></tr>
+</table>
+<p>Numerical inputs must be finite.</p>
+<p>These ranges are implementation-specific constraints rather than universal physical limits.</p>
+<h1><a class="anchor" id="autotoc_md691"></a>
+9. Error Handling</h1>
+<p>Invalid commands and inputs are rejected.</p>
+<p>Example: </p><pre class="fragment">./build/simulator acceleration 1 100 0
+</pre><p> Expected standard error: </p><pre class="fragment">Error: Invalid mass
+</pre><p> Successful execution returns exit status 0.</p>
+<p>Invalid requests return exit status 1.</p>
+<h1><a class="anchor" id="autotoc_md692"></a>
+10. Software Installation Packages</h1>
+<p>The simulator is distributed in DEB and TAR.GZ formats using CPack.</p>
+<p>Packages are located in: </p><pre class="fragment">packaging/dist/
+</pre><p> On a compatible Ubuntu x86-64 environment: </p><pre class="fragment">sudo apt install ./packaging/dist/physics-simulator_1.0.0_amd64.deb
+</pre><p> Run the installed application: </p><pre class="fragment">simulator help
+</pre><p> Uninstall: </p><pre class="fragment">sudo apt remove physics-simulator
+</pre><p> The compressed archive can be extracted and executed without Debian package installation, provided compatible runtime libraries are available.</p>
+<p>See <a class="el" href="md_packaging_2packaging.html">Software Packaging</a> for additional details.</p>
+<h1><a class="anchor" id="autotoc_md693"></a>
+11. Testing</h1>
+<p>The project contains 167 registered automated regression tests and 10 separate package verification checks.</p>
+<p>Execute the regression suite: </p><pre class="fragment">ctest --test-dir build --no-tests=error --output-on-failure
+</pre><p> Detailed methodologies, test cases and results are available in <a class="el" href="md_TESTING.html">TESTING.md</a>.</p>
+<h1><a class="anchor" id="autotoc_md694"></a>
+12. Functional Use Cases</h1>
 <div class="image">
 <img src="use_case_diagram.png" alt=""/>
 <div class="caption">
 Use Case Diagram</div></div>
     <ul>
-<li><a class="el" href="md_docs_2use__cases.html">Extended Use Case Specifications</a></li>
-<li><a class="el" href="md_docs_2traceability__matrix.html">Requirements Traceability Matrix</a></li>
+<li><a class="el" href="md_docs_2use__cases.html">Extended Use Cases</a></li>
+<li><a class="el" href="md_docs_2traceability__matrix.html">Requirements Traceability</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md689"></a>
-Software Packaging and Installation</h1>
-<p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> is distributed using CPack in Debian and TAR.GZ package formats.</p>
-<p>Generated packages are available in: </p><pre class="fragment">packaging/dist/
-</pre><p> On a compatible Ubuntu or Debian system: </p><pre class="fragment">sudo apt install ./packaging/dist/physics-simulator_1.0.0_amd64.deb
-</pre><p> Run the installed application: </p><pre class="fragment">simulator help
-simulator acceleration 10 100 0
-simulator integrate simpson 0 0 1 2
-</pre><p> For build and installation instructions, see:</p>
-<ul>
-<li><a class="el" href="md_packaging_2packaging.html">Software Packaging</a></li>
-<li><a href="packaging/reports/installation_results.txt">Package Verification</a></li>
-</ul>
-<h1><a class="anchor" id="autotoc_md690"></a>
-GitLab CI/CD</h1>
-<p>The project uses an automated GitLab CI/CD pipeline for continuous integration and continuous delivery.</p>
-<p>Pipeline stages include:</p>
-<ol type="1">
-<li>Dependency verification and compilation.</li>
-<li>Automated regression testing.</li>
-<li>Code-quality verification.</li>
-<li>Code coverage analysis.</li>
-<li>Documentation generation.</li>
-<li>Software packaging and installation testing.</li>
-</ol>
-<p>Generated reports and software distributions are available through GitLab job artifacts.</p>
+<h1><a class="anchor" id="autotoc_md695"></a>
+13. Generated Documentation</h1>
+<p>Generate the documentation inside the Docker development environment: </p><pre class="fragment">bash docs/generate_docs.sh
+</pre><p> Open the following file using a web browser: </p><pre class="fragment">docs/generated/html/index.html
+</pre><p> The generated website provides class documentation, source references, inheritance diagrams and applicable function dependency graphs.</p>
+<p>See <a class="el" href="md_docs_2documentation.html">Documentation Guide</a>.</p>
+<h1><a class="anchor" id="autotoc_md696"></a>
+14. Continuous Integration and Delivery</h1>
+<p>GitLab CI/CD automates compilation, testing, quality analysis, coverage, documentation and software packaging.</p>
 <ul>
 <li><a class="el" href="md_testing_2ci__cd_2ci__cd.html">CI/CD Documentation</a></li>
-<li><a href=".gitlab-ci.yml">Pipeline Configuration</a> </li>
+<li><a href=".gitlab-ci.yml">Pipeline Configuration</a></li>
 </ul>
+<h1><a class="anchor" id="autotoc_md697"></a>
+15. Limitations</h1>
+<ul>
+<li>The simulator models one-dimensional vertical motion.</li>
+<li>Landing simulation excludes aerodynamic drag.</li>
+<li>Motion calculations assume constant acceleration during an individual time step.</li>
+<li>Numerical integration uses a single interval.</li>
+<li>Valid aerodynamic inputs may produce drag outside the permitted acceleration input domain.</li>
+<li>The application uses a command-line interface.</li>
+<li>Generated binaries require a compatible Linux architecture and runtime environment.</li>
+</ul>
+<p>The application is intended primarily as a software testing project rather than a complete physical trajectory simulation system.</p>
+<h1><a class="anchor" id="autotoc_md698"></a>
+16. AI Assistance</h1>
+<p>See AI.md for the AI assistance disclosure. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->

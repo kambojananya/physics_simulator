@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Physics Simulator: Black-Box Testing</title>
+<title>Physics Simulator: Software Testing Plan</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -90,248 +90,487 @@ $(document).ready(function(){initNavTree('md_TESTING.html',''); initResizable();
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Black-Box Testing</div></div>
+  <div class="headertitle"><div class="title">Software Testing Plan</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md691"></a> </p>
-<h2><a class="anchor" id="autotoc_md692"></a>
-Function Under Test</h2>
-<p>Simulator::calculateAcceleration(mass, force, drag)</p>
-<h2><a class="anchor" id="autotoc_md693"></a>
-Requirements</h2>
-<p>The acceleration function calculates:</p>
-<p>a = (force + drag) / mass - 9.81</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md699"></a> </p>
+<h1><a class="anchor" id="autotoc_md700"></a>
+1. Project Information</h1>
 <table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Item   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Project   </td><td class="markdownTableBodyNone">Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Course   </td><td class="markdownTableBodyNone">SENG 4110 - Software Testing    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Author   </td><td class="markdownTableBodyNone">Ananya Kamboj    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Institution   </td><td class="markdownTableBodyNone">Thompson Rivers University    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Version   </td><td class="markdownTableBodyNone">1.0.0   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md701"></a>
+2. Testing Objectives</h1>
+<p>The objective is to apply systematic software testing techniques to selected nontrivial functions, classes, component interfaces and application use cases.</p>
+<p>The testing activities examine:</p>
+<ul>
+<li>Functional correctness.</li>
+<li>Input validation.</li>
+<li>Boundary conditions.</li>
+<li>Internal control flow.</li>
+<li>Variable definitions and uses.</li>
+<li>Program slices.</li>
+<li>Component interactions.</li>
+<li>Complete application behaviour.</li>
+<li>Object-oriented properties.</li>
+<li>Source-code coverage.</li>
+<li>Software quality and distribution.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md702"></a>
+3. Testing Architecture</h1>
+<div class="image">
+<img src="testing_architecture.png" alt=""/>
+<div class="caption">
+Testing Architecture</div></div>
+    <p>The project uses Google Test for unit and integration testing.</p>
+<p>CTest registers the individual tests and orchestrates regression execution.</p>
+<p>System testing uses external command-line inputs and automated CMake process drivers.</p>
+<h1><a class="anchor" id="autotoc_md703"></a>
+4. Test Environment</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Component   </th><th class="markdownTableHeadNone">Technology    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Language   </td><td class="markdownTableBodyNone">C++17    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Operating system   </td><td class="markdownTableBodyNone">Ubuntu 24.04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Compiler   </td><td class="markdownTableBodyNone">GCC/G++    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Build configuration   </td><td class="markdownTableBodyNone">CMake    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Unit and integration testing   </td><td class="markdownTableBodyNone">Google Test    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Test orchestration   </td><td class="markdownTableBodyNone">CTest    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Environment isolation   </td><td class="markdownTableBodyNone">Docker    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Coverage analysis   </td><td class="markdownTableBodyNone">GCOVR and LCOV    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Static analysis   </td><td class="markdownTableBodyNone">Clang-tidy    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Coding standards   </td><td class="markdownTableBodyNone">CPPLINT    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Formatting   </td><td class="markdownTableBodyNone">Clang-format    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Documentation   </td><td class="markdownTableBodyNone">Doxygen and Graphviz    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Continuous integration   </td><td class="markdownTableBodyNone">GitLab CI/CD    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Packaging   </td><td class="markdownTableBodyNone">CPack   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md704"></a>
+5. Test Scope</h1>
+<p>The testing scope includes:</p>
+<ul>
+<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>.</li>
+<li><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>.</li>
+<li><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>.</li>
+<li><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>.</li>
+<li><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>.</li>
+<li><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</li>
+<li>Command-line interface.</li>
+</ul>
+<p>The selected functions and use cases form a representative subset of the application.</p>
+<p>Exhaustive testing of every possible input and execution sequence is outside the scope.</p>
+<h1><a class="anchor" id="autotoc_md705"></a>
+6. Regression Test Summary</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Testing Technique   </th><th class="markdownTableHeadRight">Registered Cases   </th><th class="markdownTableHeadRight">Recorded Passed    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initial unit testing   </td><td class="markdownTableBodyRight">11   </td><td class="markdownTableBodyRight">11    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Boundary Value Testing   </td><td class="markdownTableBodyRight">19   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Equivalence Class Testing   </td><td class="markdownTableBodyRight">27   </td><td class="markdownTableBodyRight">27    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Decision Table Testing   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Special Case Testing   </td><td class="markdownTableBodyRight">12   </td><td class="markdownTableBodyRight">12    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Path Testing   </td><td class="markdownTableBodyRight">8   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Dataflow Testing   </td><td class="markdownTableBodyRight">8   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Slice Testing   </td><td class="markdownTableBodyRight">9   </td><td class="markdownTableBodyRight">9    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Integration Testing   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">System Testing   </td><td class="markdownTableBodyRight">16   </td><td class="markdownTableBodyRight">16    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OOP Unit Testing   </td><td class="markdownTableBodyRight">15   </td><td class="markdownTableBodyRight">15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OOP Integration Testing   </td><td class="markdownTableBodyRight">8   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OOP System Testing   </td><td class="markdownTableBodyRight">6   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Coverage improvement unit testing   </td><td class="markdownTableBodyRight">11   </td><td class="markdownTableBodyRight">11    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Coverage improvement system testing   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">167   </td><td class="markdownTableBodyRight">167   </td></tr>
+</table>
+<p>Recorded regression pass rate: 100%.</p>
+<p>The 10 package verification checks are separate from the 167 CTest cases.</p>
+<h1><a class="anchor" id="autotoc_md706"></a>
+7. Initial Unit Testing</h1>
+<p>The initial unit tests verify basic object initialization, acceleration calculations and aerodynamic drag behaviour.</p>
+<ul>
+<li><a href="test.cpp">Initial unit tests</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md707"></a>
+8. Black-Box Testing</h1>
+<p>Selected function: </p><pre class="fragment">Simulator::calculateAcceleration(mass, force, drag)
+</pre><p> Mathematical specification: </p><pre class="fragment">a = (force + drag) / mass - 9.81
+</pre> <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Input   </th><th class="markdownTableHeadRight">Minimum   </th><th class="markdownTableHeadRight">Maximum    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Mass (kg)   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">50    </td></tr>
+<td class="markdownTableBodyNone">Mass   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">50    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Force (N)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1000    </td></tr>
+<td class="markdownTableBodyNone">Force   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1000    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Drag (N)   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyRight">100   </td></tr>
+<td class="markdownTableBodyNone">Drag   </td><td class="markdownTableBodyRight">-100   </td><td class="markdownTableBodyRight">100   </td></tr>
 </table>
 <p>All inputs must be finite.</p>
-<p>Invalid inputs must throw std::invalid_argument.</p>
-<h2><a class="anchor" id="autotoc_md694"></a>
-Selected Testing Techniques</h2>
+<p>Invalid inputs throw std::invalid_argument.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadRight">Valid   </th><th class="markdownTableHeadRight">Invalid   </th><th class="markdownTableHeadRight">Total    </th></tr>
+<th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadNone">Selected Approach   </th><th class="markdownTableHeadRight">Cases    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Robust BVT   </td><td class="markdownTableBodyRight">13   </td><td class="markdownTableBodyRight">6   </td><td class="markdownTableBodyRight">19    </td></tr>
+<td class="markdownTableBodyNone">Boundary Value Testing   </td><td class="markdownTableBodyNone">Robust BVT   </td><td class="markdownTableBodyRight">19    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Strong Robust ECT   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">26   </td><td class="markdownTableBodyRight">27    </td></tr>
+<td class="markdownTableBodyNone">Equivalence Class Testing   </td><td class="markdownTableBodyNone">Strong Robust ECT   </td><td class="markdownTableBodyRight">27    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Reduced Decision Table   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">4    </td></tr>
+<td class="markdownTableBodyNone">Decision Table Testing   </td><td class="markdownTableBodyNone">Reduced limited-entry table   </td><td class="markdownTableBodyRight">4    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Special Case Testing   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">11   </td><td class="markdownTableBodyRight">12    </td></tr>
+<td class="markdownTableBodyNone">Special Case Testing   </td><td class="markdownTableBodyNone">Non-finite and fractional values   </td><td class="markdownTableBodyRight">12    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">16   </td><td class="markdownTableBodyRight">46   </td><td class="markdownTableBodyRight">62   </td></tr>
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">62   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md695"></a>
-Justification</h2>
-<p>Robust Boundary Value Testing was selected to verify valid and invalid boundary values under the single-fault assumption.</p>
-<p>Strong Robust Equivalence Class Testing was selected to verify combinations of valid and invalid equivalence classes under the multiple-fault assumption.</p>
-<p>Reduced Decision Table Testing verifies all four reduced input-validation rules.</p>
-<p>Special Case Testing verifies non-finite and fractional numerical inputs.</p>
-<p>These techniques complement one another while avoiding unnecessary exhaustive combinations.</p>
-<h2><a class="anchor" id="autotoc_md696"></a>
-Detailed Test Plans</h2>
+<p>Robust BVT examines boundary values under the single-fault assumption.</p>
+<p>Strong Robust ECT examines combinations of valid and invalid equivalence classes.</p>
+<p>Reduced Decision Table Testing exercises all four reduced validation rules.</p>
+<h2><a class="anchor" id="autotoc_md708"></a>
+Detailed Testing Documents</h2>
 <ul>
 <li><a class="el" href="md_testing_2black__box_2boundary__value.html">Boundary Value Testing</a></li>
 <li><a class="el" href="md_testing_2black__box_2equivalence__class.html">Equivalence Class Testing</a></li>
 <li><a class="el" href="md_testing_2black__box_2decision__table.html">Decision Table Testing</a></li>
 <li><a class="el" href="md_testing_2black__box_2special__cases.html">Special Case Testing</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md697"></a>
-Test Environment</h2>
+<h2><a class="anchor" id="autotoc_md709"></a>
+Execution Evidence</h2>
 <ul>
-<li>C++17</li>
-<li>Google Test</li>
-<li>CMake</li>
-<li>Docker</li>
-<li>Ubuntu 24.04</li>
-</ul>
-<h2><a class="anchor" id="autotoc_md698"></a>
-Test Execution</h2>
-<p>Inside the Docker development environment: </p><pre class="fragment">cmake -S . -B build
-cmake --build build -j
-ctest --test-dir build --output-on-failure
-</pre> <h2><a class="anchor" id="autotoc_md699"></a>
-Execution Results</h2>
-<ul>
-<li><a href="testing/black_box/bvt_results.txt">Robust BVT results</a></li>
-<li><a href="testing/black_box/ect_results.txt">Strong Robust ECT results</a></li>
+<li><a href="testing/black_box/bvt_results.txt">Boundary Value results</a></li>
+<li><a href="testing/black_box/ect_results.txt">Equivalence Class results</a></li>
 <li><a href="testing/black_box/decision_table_results.txt">Decision Table results</a></li>
 <li><a href="testing/black_box/special_results.txt">Special Case results</a></li>
-<li><a href="testing/black_box/test_results.txt">Consolidated results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md700"></a>
-White-Box Testing</h1>
-<h2><a class="anchor" id="autotoc_md701"></a>
-Function Under Test</h2>
-<p>Simulator::simulateLanding(height, velocity)</p>
-<p>The landing simulation was selected because it contains input validation, conditional statements, iterative computations, variable redefinitions and multiple return paths.</p>
-<h2><a class="anchor" id="autotoc_md702"></a>
-Testing Techniques</h2>
+<h1><a class="anchor" id="autotoc_md710"></a>
+9. White-Box Testing</h1>
+<p>Selected function: </p><pre class="fragment">Simulator::simulateLanding(height, velocity)
+</pre><p> This function contains conditional decisions, multiple return paths, iterative calculations and variable redefinitions.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Technique   </th><th class="markdownTableHeadNone">Selected Approach   </th><th class="markdownTableHeadRight">Cases    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Path Testing   </td><td class="markdownTableBodyNone">Basis Path Testing   </td><td class="markdownTableBodyRight">8    </td></tr>
+<td class="markdownTableBodyNone">Path Testing   </td><td class="markdownTableBodyNone">Basis path testing   </td><td class="markdownTableBodyRight">8    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Dataflow Testing   </td><td class="markdownTableBodyNone">All-uses objective   </td><td class="markdownTableBodyRight">8    </td></tr>
+<td class="markdownTableBodyNone">Dataflow Testing   </td><td class="markdownTableBodyNone">Definition-use analysis with all-uses objective   </td><td class="markdownTableBodyRight">8    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Slice Testing   </td><td class="markdownTableBodyNone">Static Backward Slicing   </td><td class="markdownTableBodyRight">9    </td></tr>
+<td class="markdownTableBodyNone">Slice Testing   </td><td class="markdownTableBodyNone">Static backward slicing   </td><td class="markdownTableBodyRight">9    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">25   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md703"></a>
-Path Testing</h2>
-<p>The function-level cyclomatic complexity is 6.</p>
+<p>The selected function-level control flow graph has cyclomatic complexity 6.</p>
 <p>Six basis paths and two supplementary scenarios are tested.</p>
-<h2><a class="anchor" id="autotoc_md704"></a>
-Dataflow Testing</h2>
-<p>Definition-use associations, computational uses, predicate uses and loop-carried definitions are analyzed and tested.</p>
-<h2><a class="anchor" id="autotoc_md705"></a>
-Slice Testing</h2>
-<p>Static backward slices are identified for landing time, final velocity and step count.</p>
-<h2><a class="anchor" id="autotoc_md706"></a>
-Detailed Test Plans</h2>
+<p>Dataflow testing examines selected definition-use associations, predicate uses, computational uses and loop-carried definitions.</p>
+<p>Slice testing examines backward slices for landing time, final velocity and simulation step count.</p>
+<h2><a class="anchor" id="autotoc_md711"></a>
+Detailed Testing Documents</h2>
 <ul>
 <li><a class="el" href="md_testing_2white__box_2path__testing.html">Path Testing</a></li>
 <li><a class="el" href="md_testing_2white__box_2dataflow__testing.html">Dataflow Testing</a></li>
 <li><a class="el" href="md_testing_2white__box_2slice__testing.html">Slice Testing</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md707"></a>
-Test Execution</h2>
-<p>Inside Docker: </p><pre class="fragment">ctest --test-dir build -L "^(path|dataflow|slice)$" --output-on-failure
-</pre> <h2><a class="anchor" id="autotoc_md708"></a>
-Test Results</h2>
+<h2><a class="anchor" id="autotoc_md712"></a>
+Execution Evidence</h2>
 <ul>
 <li><a href="testing/white_box/path_results.txt">Path results</a></li>
 <li><a href="testing/white_box/dataflow_results.txt">Dataflow results</a></li>
 <li><a href="testing/white_box/slice_results.txt">Slice results</a></li>
-<li><a href="testing/white_box/test_results.txt">Consolidated results</a></li>
-</ul>
-<h1><a class="anchor" id="autotoc_md709"></a>
-Code Coverage</h1>
-<p>Code coverage is measured using GCC, GCOVR and LCOV in the Docker development environment.</p>
-<p>Coverage instrumentation is enabled through the optional CMake ENABLE_COVERAGE setting.</p>
-<p>The coverage analysis includes production simulator, integration algorithm and command-line interface source files.</p>
-<h2><a class="anchor" id="autotoc_md710"></a>
-Coverage Metrics</h2>
-<ul>
-<li>Line coverage.</li>
-<li>Function coverage.</li>
-<li>Branch coverage.</li>
-</ul>
-<h2><a class="anchor" id="autotoc_md711"></a>
-Documentation</h2>
-<p><a class="el" href="md_testing_2coverage_2coverage__testing.html">Code Coverage Analysis</a></p>
-<h2><a class="anchor" id="autotoc_md712"></a>
-Results</h2>
-<ul>
-<li><a href="testing/coverage/coverage_summary.txt">Coverage summary</a></li>
-<li><a href="testing/coverage/coverage_metrics.txt">Coverage metrics</a></li>
-<li><a href="testing/coverage/lcov_report/index.html">LCOV HTML report</a></li>
 </ul>
 <h1><a class="anchor" id="autotoc_md713"></a>
-Final Coverage Improvement Results</h1>
-<p>An additional 14 targeted tests were implemented after analyzing the initial coverage reports.</p>
-<p>The complete regression suite contains 167 successfully executed automated tests.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">LCOV Metric   </th><th class="markdownTableHeadRight">Final Result    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Line coverage   </td><td class="markdownTableBodyRight">100.0%    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Function coverage   </td><td class="markdownTableBodyRight">96.0%    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">67.3%   </td></tr>
-</table>
-<p>All previously uncovered production source-code lines were exercised successfully.</p>
-<h2><a class="anchor" id="autotoc_md714"></a>
-Coverage Evidence</h2>
+10. Integration Testing</h1>
+<p>A bottom-up-oriented test design is applied to selected interacting physics components.</p>
+<p>The integration suite examines:</p>
 <ul>
-<li><a class="el" href="md_testing_2coverage_2final__results.html">Final Results</a></li>
-<li><a href="testing/coverage/coverage_summary.txt">Coverage Summary</a></li>
-<li><a href="testing/coverage/adjusted_coverage_metrics.txt">Adjusted Metrics</a></li>
-<li><a href="testing/coverage/lcov_report/index.html">LCOV Report</a></li>
+<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties and cross-sectional area.</li>
+<li>Aerodynamic drag.</li>
+<li>Acceleration calculations.</li>
+<li>Integrated motion calculations.</li>
+<li>Interface validation and exception propagation.</li>
+<li>Cross-function consistency with landing simulation.</li>
+</ul>
+<p>Google Test provides the integration drivers.</p>
+<p>Registered cases: 10.</p>
+<ul>
+<li><a class="el" href="md_testing_2integration_2integration__testing.html">Integration Testing</a></li>
+<li><a href="testing/integration/test_results.txt">Execution Results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md714"></a>
+11. System Testing</h1>
+<p>The complete simulator executable is tested using a black-box, use-case-based approach.</p>
+<p>The automated driver verifies:</p>
+<ul>
+<li>External command-line inputs.</li>
+<li>Expected standard output.</li>
+<li>Expected standard error.</li>
+<li>Expected process exit status.</li>
+</ul>
+<p>Registered cases: 16.</p>
+<ul>
+<li><a class="el" href="md_testing_2system_2system__testing.html">System Testing</a></li>
+<li><a href="testing/system/test_results.txt">Execution Results</a></li>
 </ul>
 <h1><a class="anchor" id="autotoc_md715"></a>
-Linting and Static Analysis</h1>
-<p>Automated source-code quality verification is performed using CPPLINT, clang-format and clang-tidy.</p>
-<p>Regression testing is performed following source-code formatting and quality improvements.</p>
-<p>The project-specific configuration exceptions and static analysis limitations are documented.</p>
+12. Object-Oriented Testing</h1>
+<p>The object-oriented testing suites examine class responsibilities, object relationships and polymorphic behaviour.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Testing Level   </th><th class="markdownTableHeadNone">Main Objective   </th><th class="markdownTableHeadRight">Cases    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Unit   </td><td class="markdownTableBodyNone">Class invariants and object relationships   </td><td class="markdownTableBodyRight">15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Integration   </td><td class="markdownTableBodyNone">Component interactions and virtual dispatch   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">System   </td><td class="markdownTableBodyNone">Runtime algorithm selection through the CLI   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">29   </td></tr>
+</table>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">OOP Concept   </th><th class="markdownTableHeadNone">Primary Test Evidence    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone">OU01-OU04, OI05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Composition   </td><td class="markdownTableBodyNone">OU05-OU06, OI05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">OU07-OU09    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Abstraction   </td><td class="markdownTableBodyNone">OU10-OU12, OI01-OI06    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">OU10-OU12, OU15, OI01-OI06, OI08    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Runtime algorithm selection   </td><td class="markdownTableBodyNone">OS01-OS03    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polymorphic ownership   </td><td class="markdownTableBodyNone">OU15, OI04   </td></tr>
+</table>
+<p>Source inspection establishes language-level class properties.</p>
+<p>Runtime tests verify the corresponding observable behaviour.</p>
 <h2><a class="anchor" id="autotoc_md716"></a>
-Evidence</h2>
+Detailed Testing Documents</h2>
 <ul>
-<li><a class="el" href="md_testing_2lint_2lint__testing.html">Linting documentation</a></li>
-<li><a href="testing/lint/cpplint_final.txt">CPPLINT results</a></li>
-<li><a href="testing/lint/clang_format_results.txt">Clang-format results</a></li>
-<li><a href="testing/lint/clang_tidy_final.txt">Clang-tidy results</a></li>
-<li><a href="testing/lint/regression_results.txt">Regression results</a></li>
+<li><a class="el" href="md_testing_2oop_2oop__testing.html">OOP Overview</a></li>
+<li><a class="el" href="md_testing_2oop_2unit_2unit__testing.html">OOP Unit Testing</a></li>
+<li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">OOP Integration Testing</a></li>
+<li><a class="el" href="md_testing_2oop_2system_2system__testing.html">OOP System Testing</a></li>
+<li><a href="testing/oop/test_results.txt">Consolidated OOP Results</a></li>
 </ul>
 <h1><a class="anchor" id="autotoc_md717"></a>
-Dependency Verification</h1>
-<p>The development environment is verified before executing the automated test suites.</p>
-<p>Dependency verification checks required tools, package installation status and installed versions.</p>
-<p>A separate clean build is used to validate compilation and regression testing independently of existing build artifacts.</p>
-<h2><a class="anchor" id="autotoc_md718"></a>
-Evidence</h2>
-<ul>
-<li><a class="el" href="md_testing_2dependency_2dependency__management.html">Dependency Management</a></li>
-<li><a href="testing/dependency/dependency_results.txt">Dependency Verification</a></li>
-<li><a href="testing/dependency/dependency_versions.txt">Installed Versions</a></li>
-<li><a href="testing/dependency/regression_results.txt">Regression Results</a></li>
-</ul>
-<h1><a class="anchor" id="autotoc_md719"></a>
-Automated Documentation</h1>
-<p>Doxygen and Graphviz are used to generate source-code documentation, UML diagrams and applicable function dependency graphs.</p>
-<p>Testing documentation includes test objectives, test cases, expected results, implementation references and actual execution evidence.</p>
-<h2><a class="anchor" id="autotoc_md720"></a>
-Documentation Resources</h2>
-<ul>
-<li><a class="el" href="md_docs_2documentation.html">Documentation Guide</a></li>
-<li><a href="docs/images/class_diagram.svg">UML Class Diagram</a></li>
-<li><a href="docs/images/testing_architecture.svg">Testing Architecture</a></li>
-<li><a href="docs/generated/html/index.html">Generated Website</a></li>
-</ul>
-<h1><a class="anchor" id="autotoc_md721"></a>
-Use Case-Based Testing and Traceability</h1>
-<p>Extended use case specifications describe preconditions, postconditions, main success scenarios, alternative flows and exception flows.</p>
-<p>The requirements traceability matrix connects functional requirements and use cases with the implemented automated testing suites.</p>
+13. Use Cases and Traceability</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">Description   </th><th class="markdownTableHeadNone">System-Level Evidence    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">Calculate acceleration   </td><td class="markdownTableBodyNone">ST01-ST02    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">Calculate aerodynamic drag   </td><td class="markdownTableBodyNone">ST03-ST04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">Simulate landing   </td><td class="markdownTableBodyNone">ST05-ST07    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">Calculate motion step   </td><td class="markdownTableBodyNone">ST08-ST09    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">Display help   </td><td class="markdownTableBodyNone">ST16, CV14    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UC06   </td><td class="markdownTableBodyNone">Numerical integration   </td><td class="markdownTableBodyNone">OS01-OS03    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EUC01   </td><td class="markdownTableBodyNone">Invalid input handling   </td><td class="markdownTableBodyNone">ST10-ST15, OS05-OS06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EUC02   </td><td class="markdownTableBodyNone">Immediate landing   </td><td class="markdownTableBodyNone">ST05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EUC03   </td><td class="markdownTableBodyNone">Unsupported integration method   </td><td class="markdownTableBodyNone">OS04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EUC04   </td><td class="markdownTableBodyNone">Numerical overflow   </td><td class="markdownTableBodyNone">CV11, unit-level evidence   </td></tr>
+</table>
+<p>The overflow extension is verified at the function level by CV11 rather than by a dedicated CLI overflow scenario.</p>
 <ul>
 <li><a class="el" href="md_docs_2use__cases.html">Extended Use Cases</a></li>
 <li><a href="docs/images/use_case_diagram.svg">Use Case Diagram</a></li>
 <li><a class="el" href="md_docs_2traceability__matrix.html">Requirements Traceability Matrix</a></li>
 </ul>
+<h1><a class="anchor" id="autotoc_md718"></a>
+14. Test Oracles</h1>
+<p>The automated tests use:</p>
+<ul>
+<li>Independent mathematical equations.</li>
+<li>Expected numerical approximations.</li>
+<li>Floating-point comparison tolerances.</li>
+<li>Expected object properties.</li>
+<li>Expected exception types.</li>
+<li>Exact formatted CLI output.</li>
+<li>Expected application exit status.</li>
+<li>Metamorphic relationships.</li>
+<li>Cross-function consistency checks.</li>
+<li>Type traits and recorded virtual invocations.</li>
+</ul>
+<p>The applicable oracle and expected results are documented in each detailed test plan.</p>
+<h1><a class="anchor" id="autotoc_md719"></a>
+15. Code Coverage</h1>
+<p>Fourteen additional targeted tests were introduced following baseline coverage analysis.</p>
+<p>The final recorded local coverage execution passed all 167 registered tests.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Standard GCOVR   </th><th class="markdownTableHeadRight">Adjusted GCOVR   </th><th class="markdownTableHeadRight">LCOV    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Lines   </td><td class="markdownTableBodyRight">100%   </td><td class="markdownTableBodyRight">100%   </td><td class="markdownTableBodyRight">100%    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Functions   </td><td class="markdownTableBodyRight">100%   </td><td class="markdownTableBodyRight">100%   </td><td class="markdownTableBodyRight">96.0%    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Branches   </td><td class="markdownTableBodyRight">67.3%   </td><td class="markdownTableBodyRight">98.1%   </td><td class="markdownTableBodyRight">67.3%   </td></tr>
+</table>
+<p>Final executable lines covered: 178/178.</p>
+<p>Standard branches covered: 218/324.</p>
+<p>Adjusted branches covered: 209/213.</p>
+<p>Adjusted GCOVR additionally excludes throw branches according to its configured reporting option.</p>
+<p>Adjusted coverage is not equivalent to unfiltered branch coverage.</p>
+<ul>
+<li><a class="el" href="md_testing_2coverage_2coverage__testing.html">Coverage Methodology</a></li>
+<li><a class="el" href="md_testing_2coverage_2final__results.html">Final Coverage Results</a></li>
+<li><a href="testing/coverage/coverage_metrics.txt">Standard Metrics</a></li>
+<li><a href="testing/coverage/adjusted_coverage_metrics.txt">Adjusted Metrics</a></li>
+<li><a href="testing/coverage/lcov_report/index.html">LCOV HTML Report</a></li>
+<li><a href="testing/coverage/test_results.txt">Regression Results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md720"></a>
+16. Code Quality Verification</h1>
+<p>CPPLINT, Clang-format and Clang-tidy provide automated source-code quality checks.</p>
+<p>Regression testing follows quality improvements.</p>
+<p>Project-specific warning suppressions and their limitations are documented.</p>
+<ul>
+<li><a class="el" href="md_testing_2lint_2lint__testing.html">Linting Documentation</a></li>
+<li><a href="testing/lint/cpplint_final.txt">CPPLINT Results</a></li>
+<li><a href="testing/lint/clang_format_results.txt">Clang-format Results</a></li>
+<li><a href="testing/lint/clang_tidy_final.txt">Clang-tidy Results</a></li>
+<li><a href="testing/lint/regression_results.txt">Regression Results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md721"></a>
+17. Dependency Management</h1>
+<p>The development environment is verified using the dependency manifest and automated verification script.</p>
+<p>A separate clean build checks compilation and regression testing without relying on previous build artifacts.</p>
+<ul>
+<li><a class="el" href="md_testing_2dependency_2dependency__management.html">Dependency Documentation</a></li>
+<li><a href="testing/dependency/dependency_results.txt">Dependency Verification</a></li>
+<li><a href="testing/dependency/dependency_versions.txt">Installed Versions</a></li>
+<li><a href="testing/dependency/regression_results.txt">Regression Results</a></li>
+</ul>
 <h1><a class="anchor" id="autotoc_md722"></a>
-Software Package Verification</h1>
-<p>Software distribution is verified through 10 additional package-level test cases.</p>
-<p>These tests examine installation, executable behaviour, error handling, documentation, uninstallation, archive extraction and checksum integrity.</p>
-<p>The package verification checks are separate from the 167 automated CTest regression cases.</p>
-<h2><a class="anchor" id="autotoc_md723"></a>
-Evidence</h2>
+18. Software Documentation</h1>
+<p>Doxygen generates the project documentation website from the source code and Markdown files.</p>
+<p>Graphviz generates architectural diagrams and selected testing graphs.</p>
+<ul>
+<li><a class="el" href="md_docs_2documentation.html">Documentation Guide</a></li>
+<li><a href="docs/generated/html/index.html">Generated Website</a></li>
+<li><a href="docs/images/class_diagram.svg">UML Class Diagram</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md723"></a>
+19. Software Package Verification</h1>
+<p>The application is distributed using Debian and compressed archive packages.</p>
+<p>Ten separate package verification checks examine installation, execution, error handling, documentation, removal, archive extraction and SHA256 integrity.</p>
 <ul>
 <li><a class="el" href="md_packaging_2packaging.html">Packaging Documentation</a></li>
-<li><a href="packaging/reports/package_inspection.txt">Package Inspection</a></li>
-<li><a href="packaging/reports/installation_results.txt">Installation Results</a></li>
-<li><a href="packaging/reports/regression_results.txt">Regression Results</a></li>
+<li><a href="packaging/reports/installation_results.txt">Package Verification Results</a></li>
 </ul>
 <h1><a class="anchor" id="autotoc_md724"></a>
-Continuous Integration and Continuous Delivery</h1>
-<p>The GitLab CI/CD pipeline automatically verifies compilation, regression testing, coding standards, static analysis, coverage and documentation.</p>
-<p>Successful builds proceed to software packaging and distribution verification.</p>
-<p>The regression suite contains 167 CTest cases, with 10 additional package verification checks.</p>
-<p>JUnit XML reports provide individual test results through the GitLab pipeline interface.</p>
+20. Continuous Integration and Delivery</h1>
+<p>The six-stage GitLab pipeline automates:</p>
+<ol type="1">
+<li>Dependency verification and compilation.</li>
+<li>Regression testing.</li>
+<li>Code quality verification.</li>
+<li>Coverage analysis.</li>
+<li>Documentation generation.</li>
+<li>Software packaging.</li>
+</ol>
+<p>JUnit XML reports provide individual test results through GitLab.</p>
 <ul>
 <li><a class="el" href="md_testing_2ci__cd_2ci__cd.html">CI/CD Documentation</a></li>
-<li><a href="testing/ci_cd/regression_results.txt">Regression Results</a></li>
-<li><a href="testing/ci_cd/junit.xml">JUnit Report</a> </li>
+<li><a href=".gitlab-ci.yml">Pipeline Configuration</a></li>
 </ul>
+<h1><a class="anchor" id="autotoc_md725"></a>
+21. Test Execution</h1>
+<p>Start the Docker development environment as described in <a class="el" href="README_8md.html">README.md</a>.</p>
+<p>Configure and compile: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j2
+</pre><p> Execute all registered tests: </p><pre class="fragment">ctest --test-dir build --no-tests=error --output-on-failure
+</pre><p> Execute individual suites: </p><pre class="fragment">ctest --test-dir build -L "^bvt$"
+ctest --test-dir build -L "^ect$"
+ctest --test-dir build -L "^decision-table$"
+ctest --test-dir build -L "^special$"
+ctest --test-dir build -L "^path$"
+ctest --test-dir build -L "^dataflow$"
+ctest --test-dir build -L "^slice$"
+ctest --test-dir build -L "^integration$"
+ctest --test-dir build -L "^system$"
+ctest --test-dir build -L "^oop-"
+ctest --test-dir build -L "^coverage$"
+</pre><p> Generate quality and coverage reports: </p><pre class="fragment">bash testing/lint/run_lint.sh
+bash testing/coverage/run_coverage.sh
+</pre><p> Generate documentation: </p><pre class="fragment">bash docs/generate_docs.sh
+</pre><p> Build software distributions: </p><pre class="fragment">bash packaging/build_package.sh
+</pre><p> Package installation tests must be executed inside an isolated disposable container with the required installation privileges.</p>
+<h1><a class="anchor" id="autotoc_md726"></a>
+22. Completion Criteria</h1>
+<ul>
+<li>All registered regression tests pass.</li>
+<li>Expected invalid-input behaviour is verified.</li>
+<li>Selected test methodologies are documented.</li>
+<li>Requirements are traceable to test evidence.</li>
+<li>Coverage measurements are retained.</li>
+<li>Configured code-quality checks pass.</li>
+<li>Dependencies and clean builds are verified.</li>
+<li>Doxygen documentation is generated.</li>
+<li>Software package verification passes.</li>
+<li>The final repository pipeline succeeds.</li>
+</ul>
+<p>Coverage targets and unmet reporting-specific targets are documented in the final coverage report.</p>
+<h1><a class="anchor" id="autotoc_md727"></a>
+23. Testing Limitations</h1>
+<ul>
+<li>The selected tests do not exhaust every input combination or execution sequence.</li>
+<li>Dataflow and slice analysis use selected source-level associations and criteria.</li>
+<li>Coverage tools may include compiler-generated and exception-related branches.</li>
+<li>High code coverage does not prove correctness.</li>
+<li>Static analysis uses documented suppressions.</li>
+<li>Performance and load testing are outside scope.</li>
+<li>Package testing targets a compatible Linux environment.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md728"></a>
+24. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

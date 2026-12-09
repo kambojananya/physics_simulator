@@ -1,302 +1,512 @@
+# Software Testing Plan
 
+## 1. Project Information
 
-## Black-Box Testing
+| Item | Description |
+|---|---|
+| Project | Physics Simulator |
+| Course | SENG 4110 - Software Testing |
+| Author | Ananya Kamboj |
+| Institution | Thompson Rivers University |
+| Version | 1.0.0 |
 
-### Function Under Test
+## 2. Testing Objectives
 
-Simulator::calculateAcceleration(mass, force, drag)
+The objective is to apply systematic software
+testing techniques to selected nontrivial
+functions, classes, component interfaces
+and application use cases.
 
-### Requirements
+The testing activities examine:
 
-The acceleration function calculates:
+- Functional correctness.
+- Input validation.
+- Boundary conditions.
+- Internal control flow.
+- Variable definitions and uses.
+- Program slices.
+- Component interactions.
+- Complete application behaviour.
+- Object-oriented properties.
+- Source-code coverage.
+- Software quality and distribution.
 
-a = (force + drag) / mass - 9.81
+## 3. Testing Architecture
+
+![Testing Architecture](docs/images/testing_architecture.png)
+
+The project uses Google Test for unit and
+integration testing.
+
+CTest registers the individual tests and
+orchestrates regression execution.
+
+System testing uses external command-line
+inputs and automated CMake process drivers.
+
+## 4. Test Environment
+
+| Component | Technology |
+|---|---|
+| Language | C++17 |
+| Operating system | Ubuntu 24.04 |
+| Compiler | GCC/G++ |
+| Build configuration | CMake |
+| Unit and integration testing | Google Test |
+| Test orchestration | CTest |
+| Environment isolation | Docker |
+| Coverage analysis | GCOVR and LCOV |
+| Static analysis | Clang-tidy |
+| Coding standards | CPPLINT |
+| Formatting | Clang-format |
+| Documentation | Doxygen and Graphviz |
+| Continuous integration | GitLab CI/CD |
+| Packaging | CPack |
+
+## 5. Test Scope
+
+The testing scope includes:
+
+- Cannonball.
+- Simulator.
+- Integrator.
+- MidpointIntegrator.
+- TrapezoidIntegrator.
+- SimpsonIntegrator.
+- Command-line interface.
+
+The selected functions and use cases form
+a representative subset of the application.
+
+Exhaustive testing of every possible input
+and execution sequence is outside the scope.
+
+## 6. Regression Test Summary
+
+| Testing Technique | Registered Cases | Recorded Passed |
+|---|---:|---:|
+| Initial unit testing | 11 | 11 |
+| Boundary Value Testing | 19 | 19 |
+| Equivalence Class Testing | 27 | 27 |
+| Decision Table Testing | 4 | 4 |
+| Special Case Testing | 12 | 12 |
+| Path Testing | 8 | 8 |
+| Dataflow Testing | 8 | 8 |
+| Slice Testing | 9 | 9 |
+| Integration Testing | 10 | 10 |
+| System Testing | 16 | 16 |
+| OOP Unit Testing | 15 | 15 |
+| OOP Integration Testing | 8 | 8 |
+| OOP System Testing | 6 | 6 |
+| Coverage improvement unit testing | 11 | 11 |
+| Coverage improvement system testing | 3 | 3 |
+| Total | 167 | 167 |
+
+Recorded regression pass rate: 100%.
+
+The 10 package verification checks are
+separate from the 167 CTest cases.
+
+## 7. Initial Unit Testing
+
+The initial unit tests verify basic object
+initialization, acceleration calculations
+and aerodynamic drag behaviour.
+
+- [Initial unit tests](test.cpp)
+
+## 8. Black-Box Testing
+
+Selected function:
+
+    Simulator::calculateAcceleration(mass, force, drag)
+
+Mathematical specification:
+
+    a = (force + drag) / mass - 9.81
 
 | Input | Minimum | Maximum |
 |---|---:|---:|
-| Mass (kg) | 5 | 50 |
-| Force (N) | 0 | 1000 |
-| Drag (N) | -100 | 100 |
+| Mass | 5 | 50 |
+| Force | 0 | 1000 |
+| Drag | -100 | 100 |
 
 All inputs must be finite.
 
-Invalid inputs must throw std::invalid_argument.
+Invalid inputs throw std::invalid_argument.
 
-### Selected Testing Techniques
+| Technique | Selected Approach | Cases |
+|---|---|---:|
+| Boundary Value Testing | Robust BVT | 19 |
+| Equivalence Class Testing | Strong Robust ECT | 27 |
+| Decision Table Testing | Reduced limited-entry table | 4 |
+| Special Case Testing | Non-finite and fractional values | 12 |
+| Total | | 62 |
 
-| Technique | Valid | Invalid | Total |
-|---|---:|---:|---:|
-| Robust BVT | 13 | 6 | 19 |
-| Strong Robust ECT | 1 | 26 | 27 |
-| Reduced Decision Table | 1 | 3 | 4 |
-| Special Case Testing | 1 | 11 | 12 |
-| Total | 16 | 46 | 62 |
-
-### Justification
-
-Robust Boundary Value Testing was selected to
-verify valid and invalid boundary values under
+Robust BVT examines boundary values under
 the single-fault assumption.
 
-Strong Robust Equivalence Class Testing was
-selected to verify combinations of valid and
-invalid equivalence classes under the
-multiple-fault assumption.
+Strong Robust ECT examines combinations
+of valid and invalid equivalence classes.
 
-Reduced Decision Table Testing verifies all
-four reduced input-validation rules.
+Reduced Decision Table Testing exercises
+all four reduced validation rules.
 
-Special Case Testing verifies non-finite and
-fractional numerical inputs.
-
-These techniques complement one another while
-avoiding unnecessary exhaustive combinations.
-
-### Detailed Test Plans
+### Detailed Testing Documents
 
 - [Boundary Value Testing](testing/black_box/boundary_value.md)
 - [Equivalence Class Testing](testing/black_box/equivalence_class.md)
 - [Decision Table Testing](testing/black_box/decision_table.md)
 - [Special Case Testing](testing/black_box/special_cases.md)
 
-### Test Environment
+### Execution Evidence
 
-- C++17
-- Google Test
-- CMake
-- Docker
-- Ubuntu 24.04
-
-### Test Execution
-
-Inside the Docker development environment:
-
-    cmake -S . -B build
-    cmake --build build -j
-    ctest --test-dir build --output-on-failure
-
-### Execution Results
-
-- [Robust BVT results](testing/black_box/bvt_results.txt)
-- [Strong Robust ECT results](testing/black_box/ect_results.txt)
+- [Boundary Value results](testing/black_box/bvt_results.txt)
+- [Equivalence Class results](testing/black_box/ect_results.txt)
 - [Decision Table results](testing/black_box/decision_table_results.txt)
 - [Special Case results](testing/black_box/special_results.txt)
-- [Consolidated results](testing/black_box/test_results.txt)
 
-## White-Box Testing
+## 9. White-Box Testing
 
-### Function Under Test
+Selected function:
 
-Simulator::simulateLanding(height, velocity)
+    Simulator::simulateLanding(height, velocity)
 
-The landing simulation was selected because
-it contains input validation, conditional
-statements, iterative computations, variable
-redefinitions and multiple return paths.
-
-### Testing Techniques
+This function contains conditional decisions,
+multiple return paths, iterative calculations
+and variable redefinitions.
 
 | Technique | Selected Approach | Cases |
 |---|---|---:|
-| Path Testing | Basis Path Testing | 8 |
-| Dataflow Testing | All-uses objective | 8 |
-| Slice Testing | Static Backward Slicing | 9 |
+| Path Testing | Basis path testing | 8 |
+| Dataflow Testing | Definition-use analysis with all-uses objective | 8 |
+| Slice Testing | Static backward slicing | 9 |
 | Total | | 25 |
 
-### Path Testing
-
-The function-level cyclomatic complexity is 6.
+The selected function-level control flow
+graph has cyclomatic complexity 6.
 
 Six basis paths and two supplementary
 scenarios are tested.
 
-### Dataflow Testing
+Dataflow testing examines selected
+definition-use associations, predicate uses,
+computational uses and loop-carried definitions.
 
-Definition-use associations, computational
-uses, predicate uses and loop-carried
-definitions are analyzed and tested.
+Slice testing examines backward slices
+for landing time, final velocity and
+simulation step count.
 
-### Slice Testing
-
-Static backward slices are identified for
-landing time, final velocity and step count.
-
-### Detailed Test Plans
+### Detailed Testing Documents
 
 - [Path Testing](testing/white_box/path_testing.md)
 - [Dataflow Testing](testing/white_box/dataflow_testing.md)
 - [Slice Testing](testing/white_box/slice_testing.md)
 
-### Test Execution
-
-Inside Docker:
-
-    ctest --test-dir build -L "^(path|dataflow|slice)$" --output-on-failure
-
-### Test Results
+### Execution Evidence
 
 - [Path results](testing/white_box/path_results.txt)
 - [Dataflow results](testing/white_box/dataflow_results.txt)
 - [Slice results](testing/white_box/slice_results.txt)
-- [Consolidated results](testing/white_box/test_results.txt)
 
-## Code Coverage
+## 10. Integration Testing
 
-Code coverage is measured using GCC, GCOVR
-and LCOV in the Docker development environment.
+A bottom-up-oriented test design is applied
+to selected interacting physics components.
 
-Coverage instrumentation is enabled through
-the optional CMake ENABLE_COVERAGE setting.
+The integration suite examines:
 
-The coverage analysis includes production
-simulator, integration algorithm and
-command-line interface source files.
+- Cannonball properties and cross-sectional area.
+- Aerodynamic drag.
+- Acceleration calculations.
+- Integrated motion calculations.
+- Interface validation and exception propagation.
+- Cross-function consistency with landing simulation.
 
-### Coverage Metrics
+Google Test provides the integration drivers.
 
-- Line coverage.
-- Function coverage.
-- Branch coverage.
+Registered cases: 10.
 
-### Documentation
+- [Integration Testing](testing/integration/integration_testing.md)
+- [Execution Results](testing/integration/test_results.txt)
 
-[Code Coverage Analysis](testing/coverage/coverage_testing.md)
+## 11. System Testing
 
-### Results
+The complete simulator executable is tested
+using a black-box, use-case-based approach.
 
-- [Coverage summary](testing/coverage/coverage_summary.txt)
-- [Coverage metrics](testing/coverage/coverage_metrics.txt)
-- [LCOV HTML report](testing/coverage/lcov_report/index.html)
+The automated driver verifies:
 
-## Final Coverage Improvement Results
+- External command-line inputs.
+- Expected standard output.
+- Expected standard error.
+- Expected process exit status.
 
-An additional 14 targeted tests were implemented
-after analyzing the initial coverage reports.
+Registered cases: 16.
 
-The complete regression suite contains 167
-successfully executed automated tests.
+- [System Testing](testing/system/system_testing.md)
+- [Execution Results](testing/system/test_results.txt)
 
-| LCOV Metric | Final Result |
-|---|---:|
-| Line coverage | 100.0% |
-| Function coverage | 96.0% |
-| Branch coverage | 67.3% |
+## 12. Object-Oriented Testing
 
-All previously uncovered production source-code
-lines were exercised successfully.
+The object-oriented testing suites examine
+class responsibilities, object relationships
+and polymorphic behaviour.
 
-### Coverage Evidence
+| Testing Level | Main Objective | Cases |
+|---|---|---:|
+| Unit | Class invariants and object relationships | 15 |
+| Integration | Component interactions and virtual dispatch | 8 |
+| System | Runtime algorithm selection through the CLI | 6 |
+| Total | | 29 |
 
-- [Final Results](testing/coverage/final_results.md)
-- [Coverage Summary](testing/coverage/coverage_summary.txt)
-- [Adjusted Metrics](testing/coverage/adjusted_coverage_metrics.txt)
-- [LCOV Report](testing/coverage/lcov_report/index.html)
+| OOP Concept | Primary Test Evidence |
+|---|---|
+| Encapsulation | OU01-OU04, OI05 |
+| Composition | OU05-OU06, OI05 |
+| Inheritance | OU07-OU09 |
+| Abstraction | OU10-OU12, OI01-OI06 |
+| Polymorphism | OU10-OU12, OU15, OI01-OI06, OI08 |
+| Runtime algorithm selection | OS01-OS03 |
+| Polymorphic ownership | OU15, OI04 |
 
-## Linting and Static Analysis
+Source inspection establishes language-level
+class properties.
 
-Automated source-code quality verification
-is performed using CPPLINT, clang-format
-and clang-tidy.
+Runtime tests verify the corresponding
+observable behaviour.
 
-Regression testing is performed following
-source-code formatting and quality improvements.
+### Detailed Testing Documents
 
-The project-specific configuration exceptions
-and static analysis limitations are documented.
+- [OOP Overview](testing/oop/oop_testing.md)
+- [OOP Unit Testing](testing/oop/unit/unit_testing.md)
+- [OOP Integration Testing](testing/oop/integration/integration_testing.md)
+- [OOP System Testing](testing/oop/system/system_testing.md)
+- [Consolidated OOP Results](testing/oop/test_results.txt)
 
-### Evidence
+## 13. Use Cases and Traceability
 
-- [Linting documentation](testing/lint/lint_testing.md)
-- [CPPLINT results](testing/lint/cpplint_final.txt)
-- [Clang-format results](testing/lint/clang_format_results.txt)
-- [Clang-tidy results](testing/lint/clang_tidy_final.txt)
-- [Regression results](testing/lint/regression_results.txt)
+| Use Case | Description | System-Level Evidence |
+|---|---|---|
+| UC01 | Calculate acceleration | ST01-ST02 |
+| UC02 | Calculate aerodynamic drag | ST03-ST04 |
+| UC03 | Simulate landing | ST05-ST07 |
+| UC04 | Calculate motion step | ST08-ST09 |
+| UC05 | Display help | ST16, CV14 |
+| UC06 | Numerical integration | OS01-OS03 |
+| EUC01 | Invalid input handling | ST10-ST15, OS05-OS06 |
+| EUC02 | Immediate landing | ST05 |
+| EUC03 | Unsupported integration method | OS04 |
+| EUC04 | Numerical overflow | CV11, unit-level evidence |
 
-## Dependency Verification
-
-The development environment is verified before
-executing the automated test suites.
-
-Dependency verification checks required tools,
-package installation status and installed versions.
-
-A separate clean build is used to validate
-compilation and regression testing independently
-of existing build artifacts.
-
-### Evidence
-
-- [Dependency Management](testing/dependency/dependency_management.md)
-- [Dependency Verification](testing/dependency/dependency_results.txt)
-- [Installed Versions](testing/dependency/dependency_versions.txt)
-- [Regression Results](testing/dependency/regression_results.txt)
-
-## Automated Documentation
-
-Doxygen and Graphviz are used to generate
-source-code documentation, UML diagrams
-and applicable function dependency graphs.
-
-Testing documentation includes test objectives,
-test cases, expected results, implementation
-references and actual execution evidence.
-
-### Documentation Resources
-
-- [Documentation Guide](docs/documentation.md)
-- [UML Class Diagram](docs/images/class_diagram.svg)
-- [Testing Architecture](docs/images/testing_architecture.svg)
-- [Generated Website](docs/generated/html/index.html)
-
-## Use Case-Based Testing and Traceability
-
-Extended use case specifications describe
-preconditions, postconditions, main success
-scenarios, alternative flows and exception flows.
-
-The requirements traceability matrix connects
-functional requirements and use cases with
-the implemented automated testing suites.
+The overflow extension is verified at
+the function level by CV11 rather than
+by a dedicated CLI overflow scenario.
 
 - [Extended Use Cases](docs/use_cases.md)
 - [Use Case Diagram](docs/images/use_case_diagram.svg)
 - [Requirements Traceability Matrix](docs/traceability_matrix.md)
 
-## Software Package Verification
+## 14. Test Oracles
 
-Software distribution is verified through
-10 additional package-level test cases.
+The automated tests use:
 
-These tests examine installation, executable
-behaviour, error handling, documentation,
-uninstallation, archive extraction and
-checksum integrity.
+- Independent mathematical equations.
+- Expected numerical approximations.
+- Floating-point comparison tolerances.
+- Expected object properties.
+- Expected exception types.
+- Exact formatted CLI output.
+- Expected application exit status.
+- Metamorphic relationships.
+- Cross-function consistency checks.
+- Type traits and recorded virtual invocations.
 
-The package verification checks are separate
-from the 167 automated CTest regression cases.
+The applicable oracle and expected results
+are documented in each detailed test plan.
 
-### Evidence
+## 15. Code Coverage
+
+Fourteen additional targeted tests were
+introduced following baseline coverage analysis.
+
+The final recorded local coverage execution
+passed all 167 registered tests.
+
+| Metric | Standard GCOVR | Adjusted GCOVR | LCOV |
+|---|---:|---:|---:|
+| Lines | 100% | 100% | 100% |
+| Functions | 100% | 100% | 96.0% |
+| Branches | 67.3% | 98.1% | 67.3% |
+
+Final executable lines covered: 178/178.
+
+Standard branches covered: 218/324.
+
+Adjusted branches covered: 209/213.
+
+Adjusted GCOVR additionally excludes
+throw branches according to its configured
+reporting option.
+
+Adjusted coverage is not equivalent to
+unfiltered branch coverage.
+
+- [Coverage Methodology](testing/coverage/coverage_testing.md)
+- [Final Coverage Results](testing/coverage/final_results.md)
+- [Standard Metrics](testing/coverage/coverage_metrics.txt)
+- [Adjusted Metrics](testing/coverage/adjusted_coverage_metrics.txt)
+- [LCOV HTML Report](testing/coverage/lcov_report/index.html)
+- [Regression Results](testing/coverage/test_results.txt)
+
+## 16. Code Quality Verification
+
+CPPLINT, Clang-format and Clang-tidy
+provide automated source-code quality checks.
+
+Regression testing follows quality improvements.
+
+Project-specific warning suppressions and
+their limitations are documented.
+
+- [Linting Documentation](testing/lint/lint_testing.md)
+- [CPPLINT Results](testing/lint/cpplint_final.txt)
+- [Clang-format Results](testing/lint/clang_format_results.txt)
+- [Clang-tidy Results](testing/lint/clang_tidy_final.txt)
+- [Regression Results](testing/lint/regression_results.txt)
+
+## 17. Dependency Management
+
+The development environment is verified
+using the dependency manifest and automated
+verification script.
+
+A separate clean build checks compilation
+and regression testing without relying on
+previous build artifacts.
+
+- [Dependency Documentation](testing/dependency/dependency_management.md)
+- [Dependency Verification](testing/dependency/dependency_results.txt)
+- [Installed Versions](testing/dependency/dependency_versions.txt)
+- [Regression Results](testing/dependency/regression_results.txt)
+
+## 18. Software Documentation
+
+Doxygen generates the project documentation
+website from the source code and Markdown files.
+
+Graphviz generates architectural diagrams
+and selected testing graphs.
+
+- [Documentation Guide](docs/documentation.md)
+- [Generated Website](docs/generated/html/index.html)
+- [UML Class Diagram](docs/images/class_diagram.svg)
+
+## 19. Software Package Verification
+
+The application is distributed using
+Debian and compressed archive packages.
+
+Ten separate package verification checks
+examine installation, execution, error
+handling, documentation, removal, archive
+extraction and SHA256 integrity.
 
 - [Packaging Documentation](packaging/packaging.md)
-- [Package Inspection](packaging/reports/package_inspection.txt)
-- [Installation Results](packaging/reports/installation_results.txt)
-- [Regression Results](packaging/reports/regression_results.txt)
+- [Package Verification Results](packaging/reports/installation_results.txt)
 
-## Continuous Integration and Continuous Delivery
+## 20. Continuous Integration and Delivery
 
-The GitLab CI/CD pipeline automatically verifies
-compilation, regression testing, coding standards,
-static analysis, coverage and documentation.
+The six-stage GitLab pipeline automates:
 
-Successful builds proceed to software packaging
-and distribution verification.
+1. Dependency verification and compilation.
+2. Regression testing.
+3. Code quality verification.
+4. Coverage analysis.
+5. Documentation generation.
+6. Software packaging.
 
-The regression suite contains 167 CTest cases,
-with 10 additional package verification checks.
-
-JUnit XML reports provide individual test results
-through the GitLab pipeline interface.
+JUnit XML reports provide individual
+test results through GitLab.
 
 - [CI/CD Documentation](testing/ci_cd/ci_cd.md)
-- [Regression Results](testing/ci_cd/regression_results.txt)
-- [JUnit Report](testing/ci_cd/junit.xml)
+- [Pipeline Configuration](.gitlab-ci.yml)
+
+## 21. Test Execution
+
+Start the Docker development environment
+as described in README.md.
+
+Configure and compile:
+
+    cmake -S . -B build
+    cmake --build build -j2
+
+Execute all registered tests:
+
+    ctest --test-dir build --no-tests=error --output-on-failure
+
+Execute individual suites:
+
+    ctest --test-dir build -L "^bvt$"
+    ctest --test-dir build -L "^ect$"
+    ctest --test-dir build -L "^decision-table$"
+    ctest --test-dir build -L "^special$"
+    ctest --test-dir build -L "^path$"
+    ctest --test-dir build -L "^dataflow$"
+    ctest --test-dir build -L "^slice$"
+    ctest --test-dir build -L "^integration$"
+    ctest --test-dir build -L "^system$"
+    ctest --test-dir build -L "^oop-"
+    ctest --test-dir build -L "^coverage$"
+
+Generate quality and coverage reports:
+
+    bash testing/lint/run_lint.sh
+    bash testing/coverage/run_coverage.sh
+
+Generate documentation:
+
+    bash docs/generate_docs.sh
+
+Build software distributions:
+
+    bash packaging/build_package.sh
+
+Package installation tests must be executed
+inside an isolated disposable container
+with the required installation privileges.
+
+## 22. Completion Criteria
+
+- All registered regression tests pass.
+- Expected invalid-input behaviour is verified.
+- Selected test methodologies are documented.
+- Requirements are traceable to test evidence.
+- Coverage measurements are retained.
+- Configured code-quality checks pass.
+- Dependencies and clean builds are verified.
+- Doxygen documentation is generated.
+- Software package verification passes.
+- The final repository pipeline succeeds.
+
+Coverage targets and unmet reporting-specific
+targets are documented in the final coverage report.
+
+## 23. Testing Limitations
+
+- The selected tests do not exhaust every input
+  combination or execution sequence.
+- Dataflow and slice analysis use selected
+  source-level associations and criteria.
+- Coverage tools may include compiler-generated
+  and exception-related branches.
+- High code coverage does not prove correctness.
+- Static analysis uses documented suppressions.
+- Performance and load testing are outside scope.
+- Package testing targets a compatible Linux environment.
+
+## 24. Reference
+
+Paul C. Jorgensen, Software Testing: A Craftsman's
+Approach, Fourth Edition, CRC Press, 2013.

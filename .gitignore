@@ -8,3 +8,5 @@
 /build-dependency/
 
 /build-package/
+
+/packaging/dist/_CPack_Packages/
