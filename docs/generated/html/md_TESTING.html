@@ -93,11 +93,11 @@ $(document).ready(function(){initNavTree('md_TESTING.html',''); initResizable();
   <div class="headertitle"><div class="title">Black-Box Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md283"></a> </p>
-<h2><a class="anchor" id="autotoc_md284"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md330"></a> </p>
+<h2><a class="anchor" id="autotoc_md331"></a>
 Function Under Test</h2>
 <p>Simulator::calculateAcceleration(mass, force, drag)</p>
-<h2><a class="anchor" id="autotoc_md285"></a>
+<h2><a class="anchor" id="autotoc_md332"></a>
 Requirements</h2>
 <p>The acceleration function calculates:</p>
 <p>a = (force + drag) / mass - 9.81</p>
@@ -113,7 +113,7 @@ Requirements</h2>
 </table>
 <p>All inputs must be finite.</p>
 <p>Invalid inputs must throw std::invalid_argument.</p>
-<h2><a class="anchor" id="autotoc_md286"></a>
+<h2><a class="anchor" id="autotoc_md333"></a>
 Selected Testing Techniques</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -129,14 +129,14 @@ Selected Testing Techniques</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">16   </td><td class="markdownTableBodyRight">46   </td><td class="markdownTableBodyRight">62   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md287"></a>
+<h2><a class="anchor" id="autotoc_md334"></a>
 Justification</h2>
 <p>Robust Boundary Value Testing was selected to verify valid and invalid boundary values under the single-fault assumption.</p>
 <p>Strong Robust Equivalence Class Testing was selected to verify combinations of valid and invalid equivalence classes under the multiple-fault assumption.</p>
 <p>Reduced Decision Table Testing verifies all four reduced input-validation rules.</p>
 <p>Special Case Testing verifies non-finite and fractional numerical inputs.</p>
 <p>These techniques complement one another while avoiding unnecessary exhaustive combinations.</p>
-<h2><a class="anchor" id="autotoc_md288"></a>
+<h2><a class="anchor" id="autotoc_md335"></a>
 Detailed Test Plans</h2>
 <ul>
 <li><a class="el" href="md_testing_2black__box_2boundary__value.html">Boundary Value Testing</a></li>
@@ -144,7 +144,7 @@ Detailed Test Plans</h2>
 <li><a class="el" href="md_testing_2black__box_2decision__table.html">Decision Table Testing</a></li>
 <li><a class="el" href="md_testing_2black__box_2special__cases.html">Special Case Testing</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md289"></a>
+<h2><a class="anchor" id="autotoc_md336"></a>
 Test Environment</h2>
 <ul>
 <li>C++17</li>
@@ -153,12 +153,12 @@ Test Environment</h2>
 <li>Docker</li>
 <li>Ubuntu 24.04</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md290"></a>
+<h2><a class="anchor" id="autotoc_md337"></a>
 Test Execution</h2>
 <p>Inside the Docker development environment: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build --output-on-failure
-</pre> <h2><a class="anchor" id="autotoc_md291"></a>
+</pre> <h2><a class="anchor" id="autotoc_md338"></a>
 Execution Results</h2>
 <ul>
 <li><a href="testing/black_box/bvt_results.txt">Robust BVT results</a></li>
@@ -167,13 +167,13 @@ Execution Results</h2>
 <li><a href="testing/black_box/special_results.txt">Special Case results</a></li>
 <li><a href="testing/black_box/test_results.txt">Consolidated results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md292"></a>
+<h1><a class="anchor" id="autotoc_md339"></a>
 White-Box Testing</h1>
-<h2><a class="anchor" id="autotoc_md293"></a>
+<h2><a class="anchor" id="autotoc_md340"></a>
 Function Under Test</h2>
 <p>Simulator::simulateLanding(height, velocity)</p>
 <p>The landing simulation was selected because it contains input validation, conditional statements, iterative computations, variable redefinitions and multiple return paths.</p>
-<h2><a class="anchor" id="autotoc_md294"></a>
+<h2><a class="anchor" id="autotoc_md341"></a>
 Testing Techniques</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -187,27 +187,27 @@ Testing Techniques</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">25   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md295"></a>
+<h2><a class="anchor" id="autotoc_md342"></a>
 Path Testing</h2>
 <p>The function-level cyclomatic complexity is 6.</p>
 <p>Six basis paths and two supplementary scenarios are tested.</p>
-<h2><a class="anchor" id="autotoc_md296"></a>
+<h2><a class="anchor" id="autotoc_md343"></a>
 Dataflow Testing</h2>
 <p>Definition-use associations, computational uses, predicate uses and loop-carried definitions are analyzed and tested.</p>
-<h2><a class="anchor" id="autotoc_md297"></a>
+<h2><a class="anchor" id="autotoc_md344"></a>
 Slice Testing</h2>
 <p>Static backward slices are identified for landing time, final velocity and step count.</p>
-<h2><a class="anchor" id="autotoc_md298"></a>
+<h2><a class="anchor" id="autotoc_md345"></a>
 Detailed Test Plans</h2>
 <ul>
 <li><a class="el" href="md_testing_2white__box_2path__testing.html">Path Testing</a></li>
 <li><a class="el" href="md_testing_2white__box_2dataflow__testing.html">Dataflow Testing</a></li>
 <li><a class="el" href="md_testing_2white__box_2slice__testing.html">Slice Testing</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md299"></a>
+<h2><a class="anchor" id="autotoc_md346"></a>
 Test Execution</h2>
 <p>Inside Docker: </p><pre class="fragment">ctest --test-dir build -L "^(path|dataflow|slice)$" --output-on-failure
-</pre> <h2><a class="anchor" id="autotoc_md300"></a>
+</pre> <h2><a class="anchor" id="autotoc_md347"></a>
 Test Results</h2>
 <ul>
 <li><a href="testing/white_box/path_results.txt">Path results</a></li>
@@ -215,29 +215,29 @@ Test Results</h2>
 <li><a href="testing/white_box/slice_results.txt">Slice results</a></li>
 <li><a href="testing/white_box/test_results.txt">Consolidated results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md301"></a>
+<h1><a class="anchor" id="autotoc_md348"></a>
 Code Coverage</h1>
 <p>Code coverage is measured using GCC, GCOVR and LCOV in the Docker development environment.</p>
 <p>Coverage instrumentation is enabled through the optional CMake ENABLE_COVERAGE setting.</p>
 <p>The coverage analysis includes production simulator, integration algorithm and command-line interface source files.</p>
-<h2><a class="anchor" id="autotoc_md302"></a>
+<h2><a class="anchor" id="autotoc_md349"></a>
 Coverage Metrics</h2>
 <ul>
 <li>Line coverage.</li>
 <li>Function coverage.</li>
 <li>Branch coverage.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md303"></a>
+<h2><a class="anchor" id="autotoc_md350"></a>
 Documentation</h2>
 <p><a class="el" href="md_testing_2coverage_2coverage__testing.html">Code Coverage Analysis</a></p>
-<h2><a class="anchor" id="autotoc_md304"></a>
+<h2><a class="anchor" id="autotoc_md351"></a>
 Results</h2>
 <ul>
 <li><a href="testing/coverage/coverage_summary.txt">Coverage summary</a></li>
 <li><a href="testing/coverage/coverage_metrics.txt">Coverage metrics</a></li>
 <li><a href="testing/coverage/lcov_report/index.html">LCOV HTML report</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md305"></a>
+<h1><a class="anchor" id="autotoc_md352"></a>
 Final Coverage Improvement Results</h1>
 <p>An additional 14 targeted tests were implemented after analyzing the initial coverage reports.</p>
 <p>The complete regression suite contains 167 successfully executed automated tests.</p>
@@ -252,7 +252,7 @@ Final Coverage Improvement Results</h1>
 <td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">67.3%   </td></tr>
 </table>
 <p>All previously uncovered production source-code lines were exercised successfully.</p>
-<h2><a class="anchor" id="autotoc_md306"></a>
+<h2><a class="anchor" id="autotoc_md353"></a>
 Coverage Evidence</h2>
 <ul>
 <li><a class="el" href="md_testing_2coverage_2final__results.html">Final Results</a></li>
@@ -260,12 +260,12 @@ Coverage Evidence</h2>
 <li><a href="testing/coverage/adjusted_coverage_metrics.txt">Adjusted Metrics</a></li>
 <li><a href="testing/coverage/lcov_report/index.html">LCOV Report</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md307"></a>
+<h1><a class="anchor" id="autotoc_md354"></a>
 Linting and Static Analysis</h1>
 <p>Automated source-code quality verification is performed using CPPLINT, clang-format and clang-tidy.</p>
 <p>Regression testing is performed following source-code formatting and quality improvements.</p>
 <p>The project-specific configuration exceptions and static analysis limitations are documented.</p>
-<h2><a class="anchor" id="autotoc_md308"></a>
+<h2><a class="anchor" id="autotoc_md355"></a>
 Evidence</h2>
 <ul>
 <li><a class="el" href="md_testing_2lint_2lint__testing.html">Linting documentation</a></li>
@@ -274,12 +274,12 @@ Evidence</h2>
 <li><a href="testing/lint/clang_tidy_final.txt">Clang-tidy results</a></li>
 <li><a href="testing/lint/regression_results.txt">Regression results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md309"></a>
+<h1><a class="anchor" id="autotoc_md356"></a>
 Dependency Verification</h1>
 <p>The development environment is verified before executing the automated test suites.</p>
 <p>Dependency verification checks required tools, package installation status and installed versions.</p>
 <p>A separate clean build is used to validate compilation and regression testing independently of existing build artifacts.</p>
-<h2><a class="anchor" id="autotoc_md310"></a>
+<h2><a class="anchor" id="autotoc_md357"></a>
 Evidence</h2>
 <ul>
 <li><a class="el" href="md_testing_2dependency_2dependency__management.html">Dependency Management</a></li>
@@ -287,11 +287,11 @@ Evidence</h2>
 <li><a href="testing/dependency/dependency_versions.txt">Installed Versions</a></li>
 <li><a href="testing/dependency/regression_results.txt">Regression Results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md311"></a>
+<h1><a class="anchor" id="autotoc_md358"></a>
 Automated Documentation</h1>
 <p>Doxygen and Graphviz are used to generate source-code documentation, UML diagrams and applicable function dependency graphs.</p>
 <p>Testing documentation includes test objectives, test cases, expected results, implementation references and actual execution evidence.</p>
-<h2><a class="anchor" id="autotoc_md312"></a>
+<h2><a class="anchor" id="autotoc_md359"></a>
 Documentation Resources</h2>
 <ul>
 <li><a class="el" href="md_docs_2documentation.html">Documentation Guide</a></li>
@@ -299,7 +299,7 @@ Documentation Resources</h2>
 <li><a href="docs/images/testing_architecture.svg">Testing Architecture</a></li>
 <li><a href="docs/generated/html/index.html">Generated Website</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md313"></a>
+<h1><a class="anchor" id="autotoc_md360"></a>
 Use Case-Based Testing and Traceability</h1>
 <p>Extended use case specifications describe preconditions, postconditions, main success scenarios, alternative flows and exception flows.</p>
 <p>The requirements traceability matrix connects functional requirements and use cases with the implemented automated testing suites.</p>
@@ -308,12 +308,12 @@ Use Case-Based Testing and Traceability</h1>
 <li><a href="docs/images/use_case_diagram.svg">Use Case Diagram</a></li>
 <li><a class="el" href="md_docs_2traceability__matrix.html">Requirements Traceability Matrix</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md314"></a>
+<h1><a class="anchor" id="autotoc_md361"></a>
 Software Package Verification</h1>
 <p>Software distribution is verified through 10 additional package-level test cases.</p>
 <p>These tests examine installation, executable behaviour, error handling, documentation, uninstallation, archive extraction and checksum integrity.</p>
 <p>The package verification checks are separate from the 167 automated CTest regression cases.</p>
-<h2><a class="anchor" id="autotoc_md315"></a>
+<h2><a class="anchor" id="autotoc_md362"></a>
 Evidence</h2>
 <ul>
 <li><a class="el" href="md_packaging_2packaging.html">Packaging Documentation</a></li>
@@ -321,7 +321,7 @@ Evidence</h2>
 <li><a href="packaging/reports/installation_results.txt">Installation Results</a></li>
 <li><a href="packaging/reports/regression_results.txt">Regression Results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md316"></a>
+<h1><a class="anchor" id="autotoc_md363"></a>
 Continuous Integration and Continuous Delivery</h1>
 <p>The GitLab CI/CD pipeline automatically verifies compilation, regression testing, coding standards, static analysis, coverage and documentation.</p>
 <p>Successful builds proceed to software packaging and distribution verification.</p>

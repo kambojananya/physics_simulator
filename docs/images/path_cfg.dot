@@ -1,0 +1,69 @@
+digraph LandingCFG {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="Control Flow Graph - simulateLanding()",
+        fontsize=18,
+        fontname="Arial"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        color="black",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [
+        color="black",
+        fontname="Arial",
+        fontsize=10
+    ];
+
+    N1 [shape=diamond, label="N1\nHeight valid?"];
+    N2 [label="N2\nThrow invalid height"];
+    N3 [shape=diamond, label="N3\nVelocity valid?"];
+    N4 [label="N4\nThrow invalid velocity"];
+    N5 [label="N5\nInitialize variables"];
+    N6 [shape=diamond, label="N6\nPosition == 0?"];
+    N7 [shape=diamond, label="N7\nVelocity <= 0?"];
+    N8 [label="N8\nReturn immediate landing"];
+    N9 [label="N9\nEnter loop"];
+    N10 [label="N10\nCalculate nextPosition"];
+    N11 [shape=diamond, label="N11\nnextPosition <= 0?"];
+    N12 [label="N12\nCalculate remaining time\nUpdate landing variables"];
+    N13 [label="N13\nReturn landing result"];
+    N14 [label="N14\nAdvance simulation step"];
+    N15 [shape=oval, label="N15\nCommon exit"];
+
+    N1 -> N2 [label="False"];
+    N1 -> N3 [label="True"];
+    N2 -> N15;
+
+    N3 -> N4 [label="False"];
+    N3 -> N5 [label="True"];
+    N4 -> N15;
+
+    N5 -> N6;
+
+    N6 -> N7 [label="True"];
+    N6 -> N9 [label="False"];
+
+    N7 -> N8 [label="True"];
+    N7 -> N9 [label="False"];
+    N8 -> N15;
+
+    N9 -> N10;
+    N10 -> N11;
+
+    N11 -> N12 [label="True"];
+    N11 -> N14 [label="False"];
+
+    N12 -> N13;
+    N13 -> N15;
+
+    N14 -> N9 [label="Repeat"];
+}

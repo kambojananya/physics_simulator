@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Physics Simulator: path_testing</title>
+<title>Physics Simulator: Basis Path Testing</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -90,10 +90,629 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2path__testing.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">path_testing</div></div>
+  <div class="headertitle"><div class="title">Basis Path Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<div class="textblock"><p><a class="anchor" id="autotoc_md251"></a> </p>
+<h1><a class="anchor" id="autotoc_md252"></a>
+1. Introduction</h1>
+<p>Basis Path Testing is a white-box testing technique that derives test cases from the internal control structure of a program.</p>
+<p>A Control Flow Graph (CFG) represents executable statements, decisions and possible transfers of control.</p>
+<p>Cyclomatic complexity determines the number of linearly independent paths in the selected graph.</p>
+<p>Unlike black-box testing, which derives tests from input specifications, Basis Path Testing examines the internal structure of the implementation.</p>
+<h1><a class="anchor" id="autotoc_md253"></a>
+2. Function Under Test</h1>
+<p><code>Simulator::simulateLanding(height, velocity)</code></p>
+<h2><a class="anchor" id="autotoc_md254"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
+</ul>
+<h2><a class="anchor" id="autotoc_md255"></a>
+Function Selection</h2>
+<p>The landing simulation was selected because it contains:</p>
+<ul>
+<li>Input validation.</li>
+<li>Exception handling.</li>
+<li>Nested conditional statements.</li>
+<li>Variable initialization.</li>
+<li>Repeated loop execution.</li>
+<li>Variable updates.</li>
+<li>Multiple return statements.</li>
+<li>Mathematical calculations.</li>
+</ul>
+<p>These characteristics make it suitable for nontrivial structural testing.</p>
+<h1><a class="anchor" id="autotoc_md256"></a>
+3. Objective</h1>
+<p>Verify that the independent execution paths of the landing simulation are exercised and that each selected path produces its expected behaviour.</p>
+<p>Additional test cases examine alternative ground-level and upward-launch scenarios.</p>
+<h1><a class="anchor" id="autotoc_md257"></a>
+4. Input and Output Specification</h1>
+<h2><a class="anchor" id="autotoc_md258"></a>
+4.1 Inputs</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Valid Range   </th><th class="markdownTableHeadNone">Unit    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Height   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">[0, 100]   </td><td class="markdownTableBodyNone">m    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Velocity   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">[-20, 20]   </td><td class="markdownTableBodyNone">m/s   </td></tr>
+</table>
+<p>Both inputs must be finite.</p>
+<h2><a class="anchor" id="autotoc_md259"></a>
+4.2 Outputs</h2>
+<p>The function returns a <a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a> structure.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Field   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">time   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Total landing time in seconds    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Final velocity in m/s    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Final vertical position in metres    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">Number of simulation iterations   </td></tr>
+</table>
+<p>Invalid inputs throw std::invalid_argument.</p>
+<h1><a class="anchor" id="autotoc_md260"></a>
+5. Assumptions and Constraints</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Motion occurs in one vertical dimension.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Gravity has a constant magnitude of 9.81 m/s^2.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">Positive velocity represents upward motion.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Negative velocity represents downward motion.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">Air resistance is excluded from this function.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Ground level is represented by position zero.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">The standard time step is 0.01 seconds.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">The final step is shortened to reach ground level.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Initial height must be finite and within [0, 100].    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">Initial velocity must be finite and within [-20, 20].    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Input range boundaries are inclusive.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Invalid inputs throw std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">Ground-level non-positive velocity returns immediately.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A14   </td><td class="markdownTableBodyNone">Validation helpers are treated as atomic decisions in the CFG.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">All returns and exceptions connect to a common exit node.   </td></tr>
+</table>
+<p>The input ranges and time-step selection are simulator design constraints.</p>
+<h1><a class="anchor" id="autotoc_md261"></a>
+6. Mathematical Specification</h1>
+<p>For constant gravitational acceleration: </p><pre class="fragment">p(t) = h + v0*t - 0.5*g*t^2
+
+v(t) = v0 - g*t
+</pre><p> Where:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Symbol   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">h   </td><td class="markdownTableBodyNone">Initial height    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">v0   </td><td class="markdownTableBodyNone">Initial vertical velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">Positive gravitational magnitude, 9.81 m/s^2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">t   </td><td class="markdownTableBodyNone">Elapsed time    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">p(t)   </td><td class="markdownTableBodyNone">Vertical position    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">v(t)   </td><td class="markdownTableBodyNone">Vertical velocity   </td></tr>
+</table>
+<p>The landing condition is: </p><pre class="fragment">p(t) = 0
+</pre><p> Solving the quadratic equation gives: </p><pre class="fragment">t = (v0 + sqrt(v0^2 + 2*g*h)) / g
+</pre><p> The corresponding landing velocity is: </p><pre class="fragment">vf = v0 - g*t
+</pre><p> Equivalently: </p><pre class="fragment">vf = -sqrt(v0^2 + 2*g*h)
+</pre><p> These formulas apply to valid trajectories that proceed until the cannonball reaches the ground.</p>
+<p>The immediate-return condition at ground level is handled separately.</p>
+<h2><a class="anchor" id="autotoc_md262"></a>
+6.1 Iteration Equations</h2>
+<p>For a normal simulation step: </p><pre class="fragment">nextPosition = position
+               + velocity*dt
+               - 0.5*g*dt^2
+
+nextVelocity = velocity - g*dt
+
+nextTime = time + dt
+
+nextSteps = steps + 1
+</pre><p> When nextPosition is zero or negative, the remaining time until the ground intersection is calculated. </p><pre class="fragment">remaining = (velocity
+             + sqrt(velocity^2 + 2*g*position))
+             / g
+</pre><p> The final step updates time and velocity using the remaining duration instead of the full time step.</p>
+<h1><a class="anchor" id="autotoc_md263"></a>
+7. Numbered Source Code</h1>
+<p>The following node identifiers correspond to the numbered comments in <a class="el" href="Simulator_8cpp.html" title="Implementation of cannonball physics calculations.">Simulator.cpp</a>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Node   </th><th class="markdownTableHeadNone">Source Operation    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">Validate initial height    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N2   </td><td class="markdownTableBodyNone">Throw invalid height exception    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">Validate initial velocity    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N4   </td><td class="markdownTableBodyNone">Throw invalid velocity exception    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">Initialize dt, g, position, time and steps    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">Check whether position equals zero    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">Check whether velocity is non-positive    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">Return immediate landing result    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">Enter unconditional simulation loop    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">Calculate nextPosition    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">Check whether nextPosition is zero or negative    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">Calculate remaining time and update landing variables    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">Return final landing result    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">Advance the simulation by one normal step    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Common artificial exit node   </td></tr>
+</table>
+<p>N15 is introduced for graph analysis. It is not an additional executable statement in the production source code.</p>
+<h1><a class="anchor" id="autotoc_md264"></a>
+8. Control Flow Graph</h1>
+<p><img src="../../docs/images/path_cfg.png" alt="Control Flow Graph of simulateLanding" class="inline"/></p>
+<ul>
+<li><a href="../../docs/images/path_cfg.dot">Graphviz source</a></li>
+</ul>
+<p>The graph represents the control flow of simulateLanding at function level.</p>
+<p>The isValid helper is treated as an atomic Boolean decision at each call site.</p>
+<p>Its internal short-circuit comparisons are not expanded into separate CFG nodes.</p>
+<p>The unconditional while loop does not have a separate false-condition exit.</p>
+<p>The loop terminates through the return statement following the landing decision.</p>
+<h1><a class="anchor" id="autotoc_md265"></a>
+9. Graph Edges</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Edge   </th><th class="markdownTableHeadNone">From   </th><th class="markdownTableHeadNone">To   </th><th class="markdownTableHeadNone">Meaning    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E01   </td><td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">N2   </td><td class="markdownTableBodyNone">Invalid height    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E02   </td><td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">Valid height    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E03   </td><td class="markdownTableBodyNone">N2   </td><td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Height exception exit    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E04   </td><td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">N4   </td><td class="markdownTableBodyNone">Invalid velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E05   </td><td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">Valid velocity    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E06   </td><td class="markdownTableBodyNone">N4   </td><td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Velocity exception exit    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E07   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">Initialization complete    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E08   </td><td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">Starts at ground level    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E09   </td><td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">Starts above ground    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E10   </td><td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">Non-positive initial velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E11   </td><td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">Positive initial velocity    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E12   </td><td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Immediate return    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E13   </td><td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">Begin iteration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E14   </td><td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">Evaluate next position    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E15   </td><td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">Ground intersection detected    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E16   </td><td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">Continue simulation    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E17   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">Landing variables updated    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">E18   </td><td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Normal return    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">E19   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">Repeat simulation loop   </td></tr>
+</table>
+<p>Total nodes: 15.</p>
+<p>Total directed edges: 19.</p>
+<h1><a class="anchor" id="autotoc_md266"></a>
+10. Predicate Nodes</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Predicate   </th><th class="markdownTableHeadNone">Condition    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">Initial height is valid    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">Initial velocity is valid    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">Initial position equals zero    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">Initial velocity is non-positive    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">Calculated next position is non-positive   </td></tr>
+</table>
+<p>Total predicate nodes: 5.</p>
+<p>The graph uses positive validity predicates for readability. The source implements the validation guards using negated validity conditions.</p>
+<h1><a class="anchor" id="autotoc_md267"></a>
+11. Cyclomatic Complexity</h1>
+<h2><a class="anchor" id="autotoc_md268"></a>
+11.1 Edge and Node Method</h2>
+<pre class="fragment">V(G) = E - N + 2P
+</pre><p> Where: </p><pre class="fragment">E = Number of edges = 19
+N = Number of nodes = 15
+P = Connected components = 1
+</pre><p> Therefore: </p><pre class="fragment">V(G) = 19 - 15 + 2(1)
+     = 6
+</pre> <h2><a class="anchor" id="autotoc_md269"></a>
+11.2 Predicate Method</h2>
+<pre class="fragment">V(G) = Number of binary predicates + 1
+     = 5 + 1
+     = 6
+</pre><p> Both methods produce the same complexity.</p>
+<p>Six independent paths are selected for the defined function-level CFG.</p>
+<p>Cyclomatic complexity is not the total number of possible execution paths, because the simulation loop can repeat.</p>
+<h1><a class="anchor" id="autotoc_md270"></a>
+12. Independent Path Derivation</h1>
+<p>An independent path introduces at least one control-flow edge not exercised by the previously selected paths.</p>
+<h2><a class="anchor" id="autotoc_md271"></a>
+IP1: Invalid Height</h2>
+<pre class="fragment">N1 -&gt; N2 -&gt; N15
+</pre><p> Purpose:</p>
+<p>Verify rejection of an invalid initial height.</p>
+<p>Representative test: P01.</p>
+<h2><a class="anchor" id="autotoc_md272"></a>
+IP2: Invalid Velocity</h2>
+<pre class="fragment">N1 -&gt; N3 -&gt; N4 -&gt; N15
+</pre><p> Purpose:</p>
+<p>Verify rejection of an invalid velocity after successful height validation.</p>
+<p>Representative test: P02.</p>
+<p>New edge: N3 -&gt; N4.</p>
+<h2><a class="anchor" id="autotoc_md273"></a>
+IP3: Immediate Landing</h2>
+<pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6 -&gt; N7
+   -&gt; N8 -&gt; N15
+</pre><p> Purpose:</p>
+<p>Verify immediate return when the ball starts at ground level without upward motion.</p>
+<p>Representative test: P03.</p>
+<p>New edge: N7 -&gt; N8.</p>
+<h2><a class="anchor" id="autotoc_md274"></a>
+IP4: Short Upward Launch</h2>
+<pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6 -&gt; N7
+   -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N12
+   -&gt; N13 -&gt; N15
+</pre><p> Purpose:</p>
+<p>Verify that a ball starting at ground level with positive velocity enters the loop and returns to the ground within one iteration.</p>
+<p>Representative test: P04.</p>
+<p>New edge: N7 -&gt; N9.</p>
+<h2><a class="anchor" id="autotoc_md275"></a>
+IP5: Single Iteration from Above Ground</h2>
+<pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6
+   -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N12
+   -&gt; N13 -&gt; N15
+</pre><p> Purpose:</p>
+<p>Verify the path that starts above ground and reaches ground within one iteration.</p>
+<p>Representative test: P05.</p>
+<p>New edge: N6 -&gt; N9.</p>
+<h2><a class="anchor" id="autotoc_md276"></a>
+IP6: Multiple Iterations</h2>
+<pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6
+   -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N14
+   -&gt; N9 -&gt; ...
+   -&gt; N10 -&gt; N11 -&gt; N12
+   -&gt; N13 -&gt; N15
+</pre><p> Purpose:</p>
+<p>Verify repeated simulation steps followed by successful landing.</p>
+<p>Representative test: P06.</p>
+<p>New edges: </p><pre class="fragment">N11 -&gt; N14
+N14 -&gt; N9
+</pre><p> The ellipsis represents repeated normal simulation iterations.</p>
+<p>P06 executes 143 iterations, including 142 normal steps and one final landing step.</p>
+<h1><a class="anchor" id="autotoc_md277"></a>
+13. Feasibility Analysis</h1>
+<p>All six selected independent paths have feasible input combinations.</p>
+<p>Some arbitrary combinations of graph edges cannot occur in a valid execution.</p>
+<p>Examples:</p>
+<ul>
+<li>Invalid height cannot proceed to velocity validation.</li>
+<li>Invalid velocity cannot proceed to initialization.</li>
+<li>The ground-level velocity decision is not reached when initial height is positive.</li>
+<li>Immediate return cannot occur after entering the loop.</li>
+<li>A normal loop continuation cannot occur when nextPosition is zero or negative.</li>
+<li>The unconditional while loop has no false exit.</li>
+</ul>
+<p>The selected tests therefore represent feasible execution paths rather than arbitrary combinations of graph nodes.</p>
+<h1><a class="anchor" id="autotoc_md278"></a>
+14. Complete Test Cases</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadRight">Height   </th><th class="markdownTableHeadRight">Velocity   </th><th class="markdownTableHeadNone">Purpose   </th><th class="markdownTableHeadNone">Expected Outcome    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P01   </td><td class="markdownTableBodyRight">-1.0   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyNone">Invalid height   </td><td class="markdownTableBodyNone">Exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P02   </td><td class="markdownTableBodyRight">10.0   </td><td class="markdownTableBodyRight">21.0   </td><td class="markdownTableBodyNone">Invalid velocity   </td><td class="markdownTableBodyNone">Exception    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P03   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyNone">Immediate landing   </td><td class="markdownTableBodyNone">Zero iterations    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P04   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyRight">0.01   </td><td class="markdownTableBodyNone">Short upward launch   </td><td class="markdownTableBodyNone">One iteration    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P05   </td><td class="markdownTableBodyRight">0.0001   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyNone">Single iteration   </td><td class="markdownTableBodyNone">One iteration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P06   </td><td class="markdownTableBodyRight">10.0   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyNone">Multiple iterations   </td><td class="markdownTableBodyNone">143 iterations    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P07   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyRight">-5.0   </td><td class="markdownTableBodyNone">Downward at ground   </td><td class="markdownTableBodyNone">Zero iterations    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P08   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyRight">10.0   </td><td class="markdownTableBodyNone">Normal upward launch   </td><td class="markdownTableBodyNone">204 iterations   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md279"></a>
+14.1 Basis and Supplementary Tests</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Classification   </th><th class="markdownTableHeadNone">Path    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P01   </td><td class="markdownTableBodyNone">Basis path   </td><td class="markdownTableBodyNone">IP1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P02   </td><td class="markdownTableBodyNone">Basis path   </td><td class="markdownTableBodyNone">IP2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P03   </td><td class="markdownTableBodyNone">Basis path   </td><td class="markdownTableBodyNone">IP3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P04   </td><td class="markdownTableBodyNone">Basis path   </td><td class="markdownTableBodyNone">IP4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P05   </td><td class="markdownTableBodyNone">Basis path   </td><td class="markdownTableBodyNone">IP5    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P06   </td><td class="markdownTableBodyNone">Basis path   </td><td class="markdownTableBodyNone">IP6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P07   </td><td class="markdownTableBodyNone">Supplementary   </td><td class="markdownTableBodyNone">Same structural path as IP3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P08   </td><td class="markdownTableBodyNone">Supplementary   </td><td class="markdownTableBodyNone">Ground-level upward entry with loop repetition   </td></tr>
+</table>
+<p>P07 verifies a different velocity value within the immediate-return path.</p>
+<p>P08 combines the ground-level upward launch path with repeated loop execution.</p>
+<p>Neither supplementary test introduces an additional independent graph edge.</p>
+<h1><a class="anchor" id="autotoc_md280"></a>
+15. Test Oracle</h1>
+<h2><a class="anchor" id="autotoc_md281"></a>
+15.1 P01: Invalid Height</h2>
+<pre class="fragment">Height = -1.0 m
+</pre><p> The height is below the permitted minimum.</p>
+<p>Expected result: </p><pre class="fragment">std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md282"></a>
+15.2 P02: Invalid Velocity</h2>
+<pre class="fragment">Height = 10.0 m
+Velocity = 21.0 m/s
+</pre><p> The height is valid but velocity exceeds the permitted maximum.</p>
+<p>Expected result: </p><pre class="fragment">std::invalid_argument
+</pre> <h2><a class="anchor" id="autotoc_md283"></a>
+15.3 P03: Immediate Landing</h2>
+<pre class="fragment">Height = 0
+Velocity = 0
+</pre><p> Expected result: </p><pre class="fragment">Time = 0
+Velocity = 0
+Position = 0
+Steps = 0
+</pre> <h2><a class="anchor" id="autotoc_md284"></a>
+15.4 P04: Short Upward Launch</h2>
+<pre class="fragment">Height = 0
+Initial velocity = 0.01 m/s
+</pre><p> Landing time: </p><pre class="fragment">t = (2 * 0.01) / 9.81
+  = 0.02 / 9.81
+</pre><p> Landing velocity: </p><pre class="fragment">vf = -0.01 m/s
+</pre><p> Since the landing time is less than 0.01 seconds, one iteration is sufficient.</p>
+<p>Expected result: </p><pre class="fragment">Time = 0.02 / 9.81
+Velocity = -0.01
+Position = 0
+Steps = 1
+</pre> <h2><a class="anchor" id="autotoc_md285"></a>
+15.5 P05: Single Iteration</h2>
+<pre class="fragment">Height = 0.0001 m
+Initial velocity = 0
+</pre><p> Landing time: </p><pre class="fragment">t = sqrt(2 * 0.0001 / 9.81)
+  = sqrt(0.0002 / 9.81)
+</pre><p> Landing velocity: </p><pre class="fragment">vf = -sqrt(2 * 9.81 * 0.0001)
+   = -sqrt(0.001962)
+</pre><p> The landing time is less than one standard simulation time step.</p>
+<p>Expected result: </p><pre class="fragment">Time = sqrt(0.0002 / 9.81)
+Velocity = -sqrt(0.001962)
+Position = 0
+Steps = 1
+</pre> <h2><a class="anchor" id="autotoc_md286"></a>
+15.6 P06: Multiple Iterations</h2>
+<pre class="fragment">Height = 10 m
+Initial velocity = 0
+</pre><p> Landing time: </p><pre class="fragment">t = sqrt(20 / 9.81)
+</pre><p> Landing velocity: </p><pre class="fragment">vf = -sqrt(196.2)
+</pre><p> Expected number of steps: </p><pre class="fragment">steps = ceil(t / 0.01)
+      = 143
+</pre><p> Expected result: </p><pre class="fragment">Time = sqrt(20 / 9.81)
+Velocity = -sqrt(196.2)
+Position = 0
+Steps = 143
+</pre> <h2><a class="anchor" id="autotoc_md287"></a>
+15.7 P07: Downward at Ground</h2>
+<pre class="fragment">Height = 0
+Initial velocity = -5 m/s
+</pre><p> The ball is already at ground level and is not moving upward.</p>
+<p>Expected result: </p><pre class="fragment">Time = 0
+Velocity = -5
+Position = 0
+Steps = 0
+</pre> <h2><a class="anchor" id="autotoc_md288"></a>
+15.8 P08: Normal Upward Launch</h2>
+<pre class="fragment">Height = 0
+Initial velocity = 10 m/s
+</pre><p> Landing time: </p><pre class="fragment">t = 2 * 10 / 9.81
+  = 20 / 9.81
+</pre><p> Landing velocity: </p><pre class="fragment">vf = -10 m/s
+</pre><p> Expected number of steps: </p><pre class="fragment">steps = ceil(t / 0.01)
+      = 204
+</pre><p> Expected result: </p><pre class="fragment">Time = 20 / 9.81
+Velocity = -10
+Position = 0
+Steps = 204
+</pre><p> The ceiling calculation provides the expected step counts for these selected non-integer time-step ratios.</p>
+<p>Floating-point rounding near exact time-step multiples is a separate numerical consideration.</p>
+<h1><a class="anchor" id="autotoc_md289"></a>
+16. Complete Expected Output Table</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Time   </th><th class="markdownTableHeadNone">Final Velocity   </th><th class="markdownTableHeadRight">Position   </th><th class="markdownTableHeadRight">Steps    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P01   </td><td class="markdownTableBodyNone">Exception   </td><td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyRight">N/A   </td><td class="markdownTableBodyRight">N/A    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P02   </td><td class="markdownTableBodyNone">Exception   </td><td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyRight">N/A   </td><td class="markdownTableBodyRight">N/A    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P03   </td><td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P04   </td><td class="markdownTableBodyNone">0.02/9.81   </td><td class="markdownTableBodyNone">-0.01   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P05   </td><td class="markdownTableBodyNone">sqrt(0.0002/9.81)   </td><td class="markdownTableBodyNone">-sqrt(0.001962)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P06   </td><td class="markdownTableBodyNone">sqrt(20/9.81)   </td><td class="markdownTableBodyNone">-sqrt(196.2)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">143    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P07   </td><td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">-5   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P08   </td><td class="markdownTableBodyNone">20/9.81   </td><td class="markdownTableBodyNone">-10   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">204   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md290"></a>
+17. Loop Testing</h1>
+<p>The path suite also examines zero, one and multiple loop iterations.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Loop Execution Category   </th><th class="markdownTableHeadNone">Test Cases    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Zero iterations   </td><td class="markdownTableBodyNone">P03, P07    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">One iteration   </td><td class="markdownTableBodyNone">P04, P05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Multiple iterations   </td><td class="markdownTableBodyNone">P06, P08   </td></tr>
+</table>
+<p>P01 and P02 terminate during input validation and do not reach the loop.</p>
+<p>The suite examines both outcomes of the landing decision:</p>
+<ul>
+<li>Ground intersection detected.</li>
+<li>Another simulation step required.</li>
+</ul>
+<p>This is representative loop testing, not exhaustive testing of every possible iteration count.</p>
+<h1><a class="anchor" id="autotoc_md291"></a>
+18. Predicate Outcome Coverage</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Predicate   </th><th class="markdownTableHeadNone">True Example   </th><th class="markdownTableHeadNone">False Example    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N1: Height valid   </td><td class="markdownTableBodyNone">P02   </td><td class="markdownTableBodyNone">P01    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N3: Velocity valid   </td><td class="markdownTableBodyNone">P03   </td><td class="markdownTableBodyNone">P02    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N6: Position equals zero   </td><td class="markdownTableBodyNone">P03   </td><td class="markdownTableBodyNone">P05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N7: Velocity non-positive   </td><td class="markdownTableBodyNone">P03   </td><td class="markdownTableBodyNone">P04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N11: Next position non-positive   </td><td class="markdownTableBodyNone">P05   </td><td class="markdownTableBodyNone">P06   </td></tr>
+</table>
+<p>Every predicate in the selected CFG has a test exercising each outcome.</p>
+<p>The path derivation also accounts for all 19 graph edges.</p>
+<p>This is analytical coverage of the selected function-level graph, not an independently instrumented edge coverage measurement.</p>
+<h1><a class="anchor" id="autotoc_md292"></a>
+19. Test Implementation</h1>
+<p>The tests are implemented using Google Test.</p>
+<ul>
+<li>EXPECT_THROW verifies exception behaviour.</li>
+<li>EXPECT_NEAR verifies numerical landing results.</li>
+<li>EXPECT_DOUBLE_EQ verifies expected zero values and other directly returned floating-point values.</li>
+<li>EXPECT_EQ verifies exact iteration counts.</li>
+</ul>
+<p>Numerical tolerances:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Tests   </th><th class="markdownTableHeadNone">Absolute Tolerance    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P04, P05   </td><td class="markdownTableBodyNone">1e-9    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P06, P08   </td><td class="markdownTableBodyNone">1e-8   </td></tr>
+</table>
+<p>The tolerance accommodates small floating-point arithmetic errors.</p>
+<p>CTest registers these cases under the path label with a timeout of 10 seconds per test.</p>
+<h2><a class="anchor" id="autotoc_md293"></a>
+Implementation Files</h2>
+<ul>
+<li><a href="path_testing.cpp">Path testing implementation</a></li>
+<li><a href="CMakeLists.txt">CMake configuration</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md294"></a>
+20. Test Execution</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+ctest --test-dir build -L "^path$" --output-on-failure
+</pre><p> To execute the Google Test binary directly: </p><pre class="fragment">./build/testing/white_box/path_testing_test
+</pre> <h1><a class="anchor" id="autotoc_md295"></a>
+21. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Cyclomatic complexity   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Selected independent paths   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Basis path test cases   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Supplementary test cases   </td><td class="markdownTableBodyRight">2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total executed tests   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100 percent    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Selected basis paths represented   </td><td class="markdownTableBodyRight">6/6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Predicate outcomes represented   </td><td class="markdownTableBodyRight">10/10    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Graph edges represented analytically   </td><td class="markdownTableBodyRight">19/19   </td></tr>
+</table>
+<ul>
+<li><a href="path_results.txt">Execution results</a></li>
+</ul>
+<p>The execution report confirms that all eight test assertions passed.</p>
+<p>Structural coverage claims in this document are derived by examining the source code and selected inputs.</p>
+<h1><a class="anchor" id="autotoc_md296"></a>
+22. Coverage and Limitations</h1>
+<p>The suite exercises six selected independent paths and two supplementary scenarios.</p>
+<p>It covers validation failures, immediate returns, single iterations and repeated simulation iterations.</p>
+<p>Limitations:</p>
+<ul>
+<li>The CFG treats validation helpers as atomic.</li>
+<li>Internal short-circuit conditions in isValid are not separately represented.</li>
+<li>Every possible loop iteration count is not examined.</li>
+<li>Exception messages are not verified.</li>
+<li>Non-finite inputs are not explicitly exercised by this dedicated path suite.</li>
+<li>Exact floating-point step-boundary cases are not exhaustively tested.</li>
+<li>Air resistance is not part of this selected landing simulation.</li>
+<li>Passing basis path tests does not prove correctness for every possible input.</li>
+<li>Structural path representation is not equivalent to exhaustive path coverage.</li>
+</ul>
+<p>The technique complements Dataflow Testing and Slice Testing of the same function.</p>
+<h1><a class="anchor" id="autotoc_md297"></a>
+23. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Path Testing and Structural Testing. </p>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <!-- start footer part -->
