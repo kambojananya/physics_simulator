@@ -1,0 +1,79 @@
+digraph OOPUnitUML {
+    graph [
+        rankdir=BT,
+        bgcolor="white",
+        fontname="Arial",
+        fontsize=18,
+        labelloc=t,
+        label="Object-Oriented Class Relationships"
+    ];
+
+    node [
+        shape=record,
+        fontname="Arial",
+        fontsize=10,
+        style=filled,
+        fillcolor="white"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    Simulator [
+        label="{Simulator|Contains Cannonball object|+ getCannonball(): const Cannonball reference\l+ calculateDrag(...): double\l+ calculateMotionStep(...): MotionStepResult\l+ calculateAcceleration(...): double\l+ simulateLanding(...): LandingResult\l+ integrateVelocity(...): double\l}"
+    ];
+
+    Cannonball [
+        label="{Cannonball|Private mass: double\lPrivate radius: double\l|+ getMass(): double\l+ getRadius(): double\l+ getArea(): double\l}"
+    ];
+
+    Integrator [
+        label="{Abstract Integrator|+ virtual destructor\l+ integrate(function, a, b): double = 0\l}",
+        fillcolor="#DBEAFE"
+    ];
+
+    Midpoint [
+        label="{MidpointIntegrator|+ integrate(...): double override\l}",
+        fillcolor="#CCFBF1"
+    ];
+
+    Trapezoid [
+        label="{TrapezoidIntegrator|+ integrate(...): double override\l}",
+        fillcolor="#CCFBF1"
+    ];
+
+    Simpson [
+        label="{SimpsonIntegrator|+ integrate(...): double override\l}",
+        fillcolor="#CCFBF1"
+    ];
+
+    Simulator -> Cannonball [
+        dir=both,
+        arrowtail=diamond,
+        arrowhead=none,
+        label="1 to 1 composition"
+    ];
+
+    Midpoint -> Integrator [
+        arrowhead=empty,
+        label="inherits"
+    ];
+
+    Trapezoid -> Integrator [
+        arrowhead=empty,
+        label="inherits"
+    ];
+
+    Simpson -> Integrator [
+        arrowhead=empty,
+        label="inherits"
+    ];
+
+    Simulator -> Integrator [
+        style=dashed,
+        arrowhead=open,
+        label="uses integration interface"
+    ];
+}
