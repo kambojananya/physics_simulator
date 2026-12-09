@@ -1,0 +1,91 @@
+digraph DataFlow {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="Data-flow Dependencies - simulateLanding()",
+        fontsize=18,
+        fontname="Arial"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    Entry [label="Entry\nD: height, velocity",
+           fillcolor="#DBEAFE"];
+
+    N1 [label="N1\nP-use: height"];
+    N3 [label="N3\nP-use: velocity"];
+
+    N5 [label="N5: Initialization\nD: dt, g, position,\ntime, steps\nC-use: height",
+        fillcolor="#DBEAFE"];
+
+    N6 [label="N6\nP-use: position"];
+    N7 [label="N7\nP-use: velocity"];
+
+    N8 [label="N8: Immediate output\nC-use: time, velocity,\nposition, steps",
+        fillcolor="#DCFCE7"];
+
+    N10 [label="N10: Calculate nextPosition\nD: nextPosition\nC-use: position, velocity, dt, g",
+         fillcolor="#DBEAFE"];
+
+    N11 [label="N11\nP-use: nextPosition"];
+
+    N14 [label="N14: Normal step\nD: position, velocity, time, steps\nC-use: nextPosition, velocity,\ng, dt, time, steps",
+         fillcolor="#FEF3C7"];
+
+    N12 [label="N12: Final step\nD: remaining, position,\nvelocity, time, steps\nC-use: velocity, position,\ng, remaining, time, steps",
+         fillcolor="#DBEAFE"];
+
+    N13 [label="N13: Final output\nC-use: time, velocity,\nposition, steps",
+         fillcolor="#DCFCE7"];
+
+    Entry -> N1 [label="height"];
+    Entry -> N3 [label="velocity"];
+    Entry -> N5 [label="height"];
+    Entry -> N7 [label="velocity"];
+    Entry -> N8 [label="velocity"];
+    Entry -> N10 [label="velocity"];
+    Entry -> N12 [label="velocity"];
+
+    N5 -> N6 [label="position"];
+    N5 -> N8 [label="position, time, steps"];
+    N5 -> N10 [label="position, dt, g"];
+    N5 -> N14 [label="dt, g, time, steps"];
+    N5 -> N12 [label="position, g, time, steps"];
+
+    N10 -> N11 [label="nextPosition"];
+    N10 -> N14 [label="nextPosition"];
+
+    N14 -> N10 [
+        label="position, velocity",
+        color="#B45309",
+        penwidth=2
+    ];
+
+    N14 -> N14 [
+        label="velocity, time, steps",
+        color="#B45309"
+    ];
+
+    N14 -> N12 [
+        label="position, velocity, time, steps",
+        color="#B45309"
+    ];
+
+    N12 -> N12 [label="remaining\nvelocity within N12"];
+
+    N12 -> N13 [
+        label="position, velocity, time, steps"
+    ];
+}

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Physics Simulator: Dataflow Testing</title>
+<title>Physics Simulator: Data-flow Testing</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -90,61 +90,274 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2dataflow__test
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Dataflow Testing</div></div>
+  <div class="headertitle"><div class="title">Data-flow Testing</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="autotoc_md239"></a> </p>
 <h1><a class="anchor" id="autotoc_md240"></a>
-Function Under Test</h1>
-<p>Simulator::simulateLanding(height, velocity)</p>
-<h1><a class="anchor" id="autotoc_md241"></a>
-Objective</h1>
-<p>Verify the correct definition, use and propagation of variables throughout the landing simulation.</p>
-<h1><a class="anchor" id="autotoc_md242"></a>
-Selected Criterion</h1>
-<p>The test design targets All-uses coverage by considering computational uses and predicate uses of reachable variable definitions.</p>
-<h1><a class="anchor" id="autotoc_md243"></a>
-Terminology</h1>
+1. Introduction</h1>
+<p>Data-flow Testing is a white-box testing technique that examines how variables are defined, used, redefined and propagated through a program.</p>
+<p>Unlike Path Testing, which focuses on execution paths, Data-flow Testing focuses on the relationships between variable definitions and their subsequent uses.</p>
+<p>The technique helps identify defects such as:</p>
 <ul>
-<li>D: Definition of a variable.</li>
-<li>C-use: Computational use.</li>
-<li>P-use: Predicate use.</li>
-<li>DU association: A definition reaching a use without an intervening redefinition.</li>
+<li>Incorrect variable initialization.</li>
+<li>Incorrect variable updates.</li>
+<li>Use of outdated values.</li>
+<li>Incorrect propagation of intermediate results.</li>
+<li>Incorrect loop-carried values.</li>
+<li>Incorrect values returned to the caller.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md241"></a>
+2. Function Under Test</h1>
+<p><code>Simulator::simulateLanding(height, velocity)</code></p>
+<h2><a class="anchor" id="autotoc_md242"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
+</ul>
+<p>The function was selected because it contains input definitions, predicate uses, computational uses, repeated variable redefinitions and multiple output paths.</p>
+<h1><a class="anchor" id="autotoc_md243"></a>
+3. Objectives</h1>
+<p>Verify that:</p>
+<ul>
+<li>Input definitions reach their validation decisions.</li>
+<li>Initialized variables reach their intended uses.</li>
+<li>Intermediate values influence subsequent computations.</li>
+<li>Loop-carried definitions reach later iterations.</li>
+<li>Variables are correctly updated during landing.</li>
+<li>Final definitions reach the returned result.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md244"></a>
-Definition-Use Table</h1>
+4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Node   </th><th class="markdownTableHeadNone">Definitions   </th><th class="markdownTableHeadNone">C-uses   </th><th class="markdownTableHeadNone">P-uses    </th></tr>
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">height, velocity   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Motion occurs in one vertical dimension.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">height    </td></tr>
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Gravity has magnitude 9.81 m/s^2.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">velocity    </td></tr>
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">Air resistance is excluded from this function.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">dt, g, position, time, steps   </td><td class="markdownTableBodyNone">height   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Height is finite and within [0, 100] metres.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">position    </td></tr>
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">Velocity is finite and within [-20, 20] m/s.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">velocity    </td></tr>
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Ground level is represented by position zero.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">time, velocity, position, steps   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">The normal simulation time step is 0.01 seconds.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">nextPosition   </td><td class="markdownTableBodyNone">position, velocity, dt, g   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">The final step is shortened to reach ground level.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">nextPosition    </td></tr>
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Invalid inputs throw std::invalid_argument.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">remaining, time, velocity, position, steps   </td><td class="markdownTableBodyNone">velocity, g, position, remaining, time, steps   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">Input parameters are defined at function entry.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">time, velocity, position, steps   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Predicate uses are associated with outgoing decision edges.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">position, velocity, time, steps   </td><td class="markdownTableBodyNone">nextPosition, velocity, g, dt, time, steps   </td><td class="markdownTableBodyNone">-   </td></tr>
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Read-modify-write statements contain a use followed by a definition.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">The analysis is performed at the numbered source-node level.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A14   </td><td class="markdownTableBodyNone">Internal operations of library functions and validation helpers are not expanded.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">Only feasible definition-use associations are considered.   </td></tr>
 </table>
-<p>Predicate uses are associated with the outgoing true and false decision edges.</p>
-<p>Read-modify-write statements contain both a computational use and a new definition.</p>
 <h1><a class="anchor" id="autotoc_md245"></a>
-Principal DU Associations</h1>
+5. Terminology</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Term   </th><th class="markdownTableHeadNone">Meaning    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Definition (D)   </td><td class="markdownTableBodyNone">Assignment or initialization of a variable.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Computational use (C-use)   </td><td class="markdownTableBodyNone">Use of a variable in a calculation or returned result.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Predicate use (P-use)   </td><td class="markdownTableBodyNone">Use of a variable in a decision.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Redefinition   </td><td class="markdownTableBodyNone">Assignment of a new value to an existing variable.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU association   </td><td class="markdownTableBodyNone">A definition reaching a use without an intervening redefinition.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Definition-clear path   </td><td class="markdownTableBodyNone">A path containing no intervening definition of the selected variable.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Loop-carried definition   </td><td class="markdownTableBodyNone">A definition in one iteration that reaches a use in a later iteration.   </td></tr>
+</table>
+<p>For example: </p><pre class="fragment">time += dt
+</pre><p> This statement uses the existing values of time and dt before defining a new value of time.</p>
+<h1><a class="anchor" id="autotoc_md246"></a>
+6. Data-flow Coverage Criteria</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Criterion   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">All-definitions   </td><td class="markdownTableBodyNone">Every reachable definition reaches at least one feasible use.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">All-c-uses   </td><td class="markdownTableBodyNone">Every feasible computational use of each definition is exercised.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">All-p-uses   </td><td class="markdownTableBodyNone">Every feasible predicate use of each definition is exercised.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">All-uses   </td><td class="markdownTableBodyNone">Every feasible computational and predicate use of each definition is exercised.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">All-DU-paths   </td><td class="markdownTableBodyNone">Every feasible definition-clear DU path under the selected path convention is exercised.   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md247"></a>
+6.1 Selected Criterion</h2>
+<p>The test design targets All-uses coverage.</p>
+<p>The analysis considers reachable definitions and their computational and predicate uses within the selected function-level abstraction.</p>
+<p>All-DU-paths is not selected because exhaustive definition-clear path testing requires a more detailed analysis of feasible paths and loops.</p>
+<p>Coverage is evaluated through source inspection and test-path reasoning rather than independent runtime data-flow instrumentation.</p>
+<h1><a class="anchor" id="autotoc_md248"></a>
+7. Variables Under Analysis</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Variable   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Purpose    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">height   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Initial height    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Initial and current vertical velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">dt   </td><td class="markdownTableBodyNone">const double   </td><td class="markdownTableBodyNone">Normal simulation time step    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">const double   </td><td class="markdownTableBodyNone">Positive gravitational magnitude    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Current vertical position    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">time   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">Accumulated simulation time    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">Number of simulation iterations    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">nextPosition   </td><td class="markdownTableBodyNone">const double   </td><td class="markdownTableBodyNone">Predicted position for the current iteration    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">remaining   </td><td class="markdownTableBodyNone">const double   </td><td class="markdownTableBodyNone">Duration of the final shortened step   </td></tr>
+</table>
+<p>The return structure contains the final values of time, velocity, position and steps.</p>
+<h1><a class="anchor" id="autotoc_md249"></a>
+8. Numbered Source Nodes</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Node   </th><th class="markdownTableHeadNone">Operation    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">Define height and velocity parameters    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">Validate height    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N2   </td><td class="markdownTableBodyNone">Throw invalid height exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">Validate velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N4   </td><td class="markdownTableBodyNone">Throw invalid velocity exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">Initialize simulation variables    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">Check whether position equals zero    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">Check whether velocity is non-positive    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">Return immediate landing result    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">Enter unconditional loop    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">Calculate nextPosition    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">Check for ground intersection    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">Calculate remaining time and update landing variables    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">Return final landing result    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">Advance simulation by one normal step    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Artificial common exit   </td></tr>
+</table>
+<p>These identifiers correspond to the numbered source operations used in Basis Path Testing.</p>
+<ul>
+<li><a class="el" href="md_testing_2white__box_2path__testing.html">Basis Path Testing analysis</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md250"></a>
+9. Definition-Use Table</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Node   </th><th class="markdownTableHeadNone">Definitions   </th><th class="markdownTableHeadNone">Computational Uses   </th><th class="markdownTableHeadNone">Predicate Uses    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">height, velocity   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N1   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">height    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N2   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N3   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N4   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">dt, g, position, time, steps   </td><td class="markdownTableBodyNone">height   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N6   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">position    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N7   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">time, velocity, position, steps   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N9   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">nextPosition   </td><td class="markdownTableBodyNone">position, velocity, dt, g   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N11   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">nextPosition    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">remaining, time, velocity, position, steps   </td><td class="markdownTableBodyNone">velocity, g, position, remaining, time, steps   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">time, velocity, position, steps   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">position, velocity, time, steps   </td><td class="markdownTableBodyNone">nextPosition, velocity, g, dt, time, steps   </td><td class="markdownTableBodyNone">None    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td><td class="markdownTableBodyNone">None   </td></tr>
+</table>
+<p>Predicate uses are associated with outgoing True and False edges.</p>
+<p>N12 and N14 contain several individual statements. Uses and definitions within these nodes follow the original source-code statement order.</p>
+<h1><a class="anchor" id="autotoc_md251"></a>
+10. Data-flow Graph</h1>
+<p><img src="../../docs/images/dataflow_graph.png" alt="Data-flow dependencies of simulateLanding" class="inline"/></p>
+<ul>
+<li><a href="../../docs/images/dataflow_graph.dot">Graphviz source</a></li>
+</ul>
+<p>The graph represents definition-use dependencies, including initialization, computation, loop-carried definitions and final output propagation.</p>
+<p>Arrows represent data dependencies rather than ordinary control-flow transfers.</p>
+<p>The control-flow structure is described separately in the Basis Path Testing analysis.</p>
+<h1><a class="anchor" id="autotoc_md252"></a>
+11. Computational and Predicate Use Examples</h1>
+<h2><a class="anchor" id="autotoc_md253"></a>
+11.1 Definition</h2>
+<pre class="fragment">double position = height;
+</pre><p> The variable position is defined using height.</p>
+<h2><a class="anchor" id="autotoc_md254"></a>
+11.2 Computational Use</h2>
+<pre class="fragment">nextPosition = position
+               + velocity * dt
+               - 0.5 * g * dt * dt;
+</pre><p> The variables position, velocity, dt and g are computationally used.</p>
+<p>The variable nextPosition is defined.</p>
+<h2><a class="anchor" id="autotoc_md255"></a>
+11.3 Predicate Use</h2>
+<pre class="fragment">if (nextPosition &lt;= 0.0)
+</pre><p> The value of nextPosition determines whether the simulation has reached the ground.</p>
+<h2><a class="anchor" id="autotoc_md256"></a>
+11.4 Redefinition</h2>
+<pre class="fragment">position = nextPosition;
+</pre><p> The previous definition of position is replaced by the calculated nextPosition.</p>
+<h2><a class="anchor" id="autotoc_md257"></a>
+11.5 Read-Modify-Write</h2>
+<pre class="fragment">velocity -= g * dt;
+time += dt;
+++steps;
+</pre><p> Each statement uses the existing variable value before defining its replacement.</p>
+<h2><a class="anchor" id="autotoc_md258"></a>
+11.6 Final Result Propagation</h2>
+<pre class="fragment">return {time, velocity, position, steps};
+</pre><p> The final definitions of the four variables reach the returned <a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a> structure.</p>
+<h1><a class="anchor" id="autotoc_md259"></a>
+12. Principal Definition-Use Associations</h1>
+<p>The following associations preserve the original DU identifiers used in the test design.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Variable   </th><th class="markdownTableHeadNone">Definition   </th><th class="markdownTableHeadNone">Use   </th><th class="markdownTableHeadNone">Type    </th></tr>
@@ -189,33 +402,178 @@ Principal DU Associations</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">DU20   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">N13   </td><td class="markdownTableBodyNone">C   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md246"></a>
-Dataflow Test Cases</h1>
+<p>These principal associations capture the major data propagation scenarios of the simulation.</p>
+<p>The expanded associations below account for additional reachable uses.</p>
+<h1><a class="anchor" id="autotoc_md260"></a>
+13. Additional DU Associations</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadRight">Height   </th><th class="markdownTableHeadRight">Velocity   </th><th class="markdownTableHeadNone">Objective    </th></tr>
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Variable   </th><th class="markdownTableHeadNone">Definition   </th><th class="markdownTableHeadNone">Use   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Representative Test    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">DF01   </td><td class="markdownTableBodyRight">-5   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Height predicate use    </td></tr>
+<td class="markdownTableBodyNone">DU21   </td><td class="markdownTableBodyNone">dt   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">DF02   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">-21   </td><td class="markdownTableBodyNone">Velocity predicate use    </td></tr>
+<td class="markdownTableBodyNone">DU22   </td><td class="markdownTableBodyNone">dt   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">DF03   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">-2   </td><td class="markdownTableBodyNone">Initial definitions reach return    </td></tr>
+<td class="markdownTableBodyNone">DU23   </td><td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">DF04   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0.01   </td><td class="markdownTableBodyNone">Velocity predicate and computational uses    </td></tr>
+<td class="markdownTableBodyNone">DU24   </td><td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">DF05   </td><td class="markdownTableBodyRight">0.0001   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">First-step landing definitions    </td></tr>
+<td class="markdownTableBodyNone">DU25   </td><td class="markdownTableBodyNone">g   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">DF06   </td><td class="markdownTableBodyRight">0.001   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Loop redefinition    </td></tr>
+<td class="markdownTableBodyNone">DU26   </td><td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF03    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU27   </td><td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DU28   </td><td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU29   </td><td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DU30   </td><td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF07    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU31   </td><td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DU32   </td><td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU33   </td><td class="markdownTableBodyNone">time   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF03    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DU34   </td><td class="markdownTableBodyNone">time   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU35   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N8   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF03    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DU36   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU37   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DU38   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF07    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DU39   </td><td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N12   </td><td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">DF06   </td></tr>
+</table>
+<p>These associations supplement the original 20 principal associations.</p>
+<p>Multiple uses of the same definition within one numbered node are grouped at node level.</p>
+<p>For example, the repeated use of velocity inside the square-root expression at N12 is represented by its association with N12.</p>
+<p>The analysis does not claim statement-level or expression-level exhaustive DU coverage.</p>
+<h1><a class="anchor" id="autotoc_md261"></a>
+14. Predicate-Use Edge Coverage</h1>
+<p>The following table distinguishes the outgoing edges associated with each p-use.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Variable   </th><th class="markdownTableHeadNone">Definition   </th><th class="markdownTableHeadNone">Predicate Edge   </th><th class="markdownTableHeadNone">Representative Test    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">height   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N1 -&gt; N2, invalid   </td><td class="markdownTableBodyNone">DF01    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">height   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N1 -&gt; N3, valid   </td><td class="markdownTableBodyNone">DF02    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N3 -&gt; N4, invalid   </td><td class="markdownTableBodyNone">DF02    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N3 -&gt; N5, valid   </td><td class="markdownTableBodyNone">DF03    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N6 -&gt; N7, ground level   </td><td class="markdownTableBodyNone">DF03    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">N5   </td><td class="markdownTableBodyNone">N6 -&gt; N9, above ground   </td><td class="markdownTableBodyNone">DF05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N7 -&gt; N8, non-positive   </td><td class="markdownTableBodyNone">DF03    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Entry   </td><td class="markdownTableBodyNone">N7 -&gt; N9, positive   </td><td class="markdownTableBodyNone">DF04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">nextPosition   </td><td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">N11 -&gt; N12, landing   </td><td class="markdownTableBodyNone">DF05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">nextPosition   </td><td class="markdownTableBodyNone">N10   </td><td class="markdownTableBodyNone">N11 -&gt; N14, continue   </td><td class="markdownTableBodyNone">DF06   </td></tr>
+</table>
+<p>All ten listed predicate-use edges have representative test cases.</p>
+<p>This is a source-level mapping of feasible predicate uses, not an instrumented coverage report.</p>
+<h1><a class="anchor" id="autotoc_md262"></a>
+15. Definition-Clear Paths</h1>
+<h2><a class="anchor" id="autotoc_md263"></a>
+15.1 Initial Position to First Calculation</h2>
+<p>Variable: </p><pre class="fragment">position
+</pre><p> Definition: </p><pre class="fragment">N5
+</pre><p> Use: </p><pre class="fragment">N10
+</pre><p> Definition-clear path: </p><pre class="fragment">N5 -&gt; N6 -&gt; N9 -&gt; N10
+</pre><p> Representative test: </p><pre class="fragment">DF05
+</pre><p> There is no intervening redefinition of position before its first computational use.</p>
+<h2><a class="anchor" id="autotoc_md264"></a>
+15.2 Initial Velocity to Immediate Return</h2>
+<p>Variable: </p><pre class="fragment">velocity
+</pre><p> Definition: </p><pre class="fragment">Entry
+</pre><p> Use: </p><pre class="fragment">N8
+</pre><p> Definition-clear path: </p><pre class="fragment">Entry -&gt; N1 -&gt; N3 -&gt; N5
+      -&gt; N6 -&gt; N7 -&gt; N8
+</pre><p> Representative test: </p><pre class="fragment">DF03
+</pre> <h2><a class="anchor" id="autotoc_md265"></a>
+15.3 Loop-Carried Position</h2>
+<p>Variable: </p><pre class="fragment">position
+</pre><p> Definition: </p><pre class="fragment">N14
+</pre><p> Use: </p><pre class="fragment">N10
+</pre><p> Definition-clear path: </p><pre class="fragment">N14 -&gt; N9 -&gt; N10
+</pre><p> Representative test: </p><pre class="fragment">DF06
+</pre><p> The newly defined position is used during the following iteration.</p>
+<h2><a class="anchor" id="autotoc_md266"></a>
+15.4 Loop-Carried Time</h2>
+<p>Variable: </p><pre class="fragment">time
+</pre><p> Definition: </p><pre class="fragment">N14
+</pre><p> Use: </p><pre class="fragment">N14
+</pre><p> Definition-clear path: </p><pre class="fragment">N14 -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N14
+</pre><p> Representative test: </p><pre class="fragment">DF07
+</pre><p> The earlier time definition reaches the next read-modify-write operation before a new time value is assigned.</p>
+<h2><a class="anchor" id="autotoc_md267"></a>
+15.5 Final Landing Position</h2>
+<p>Variable: </p><pre class="fragment">position
+</pre><p> Definition: </p><pre class="fragment">N12
+</pre><p> Use: </p><pre class="fragment">N13
+</pre><p> Definition-clear path: </p><pre class="fragment">N12 -&gt; N13
+</pre><p> Representative test: </p><pre class="fragment">DF08
+</pre><p> The final position of zero reaches the returned <a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a> structure.</p>
+<h1><a class="anchor" id="autotoc_md268"></a>
+16. Loop-Carried Definitions</h1>
+<p>During each normal simulation step, N14 updates the following variables: </p><pre class="fragment">position
+velocity
+time
+steps
+</pre><p> These definitions can reach later computational uses.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Variable   </th><th class="markdownTableHeadNone">Definition   </th><th class="markdownTableHeadNone">Subsequent Use    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N10 or N12    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N10, N14 or N12    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">time   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N14 or N12    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">N14   </td><td class="markdownTableBodyNone">N14 or N12   </td></tr>
+</table>
+<p>DF06 examines one normal step followed by a final landing step.</p>
+<p>DF07 examines repeated normal steps and loop-carried redefinitions.</p>
+<p>DF08 examines propagation of loop definitions into the final landing result.</p>
+<h1><a class="anchor" id="autotoc_md269"></a>
+17. Test Case Derivation</h1>
+<p>Test cases are selected to exercise different definition-use scenarios.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadRight">Height   </th><th class="markdownTableHeadRight">Velocity   </th><th class="markdownTableHeadNone">Data-flow Objective    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF01   </td><td class="markdownTableBodyRight">-5   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Height definition reaches invalid predicate edge    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF02   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">-21   </td><td class="markdownTableBodyNone">Velocity definition reaches invalid predicate edge    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF03   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">-2   </td><td class="markdownTableBodyNone">Initial definitions reach immediate return    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF04   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0.01   </td><td class="markdownTableBodyNone">Initial velocity reaches predicate and computational uses    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF05   </td><td class="markdownTableBodyRight">0.0001   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Initial definitions reach first-step landing    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF06   </td><td class="markdownTableBodyRight">0.001   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">Loop definitions reach subsequent uses    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">DF07   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyNone">Repeated loop-carried definitions    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">Final definitions reach output   </td></tr>
+<td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">Final definitions reach returned output   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md247"></a>
-Traceability Matrix</h1>
+<p>Each test is selected according to its data-flow objective rather than solely its input classification.</p>
+<h1><a class="anchor" id="autotoc_md270"></a>
+18. Principal DU Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Principal DU associations exercised    </th></tr>
+<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Principal Associations    </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">DF01   </td><td class="markdownTableBodyNone">DU01    </td></tr>
 <tr class="markdownTableRowEven">
@@ -233,35 +591,186 @@ Traceability Matrix</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyNone">DU01-DU03, DU05, DU07-DU20   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md248"></a>
-Test Oracle</h1>
-<p>Expected landing time and velocity are calculated using analytical constant-acceleration equations.</p>
-<p>Landing time:</p>
-<p>t = (v + sqrt(v^2 + 2gh)) / g</p>
-<p>Landing velocity:</p>
-<p>vf = -sqrt(v^2 + 2gh)</p>
-<p>The final ground position is zero.</p>
-<p>The expected number of simulation steps is the ceiling of the landing time divided by the time step, except for immediate-return scenarios.</p>
-<h1><a class="anchor" id="autotoc_md249"></a>
-Coverage</h1>
-<p>The test suite exercises:</p>
+<p>Additional associations DU21-DU39 are mapped individually in Section 13.</p>
+<p>The matrix lists source-level associations expected to be exercised by the selected test cases.</p>
+<p>The tests verify returned behaviour rather than directly recording runtime DU traces.</p>
+<h1><a class="anchor" id="autotoc_md271"></a>
+19. Mathematical Test Oracle</h1>
+<p>For constant gravitational acceleration: </p><pre class="fragment">p(t) = h + v0*t - 0.5*g*t^2
+
+v(t) = v0 - g*t
+</pre><p> At landing: </p><pre class="fragment">p(t) = 0
+</pre><p> Therefore: </p><pre class="fragment">t = (v0 + sqrt(v0^2 + 2*g*h)) / g
+
+vf = -sqrt(v0^2 + 2*g*h)
+</pre><p> For the selected non-immediate trajectories: </p><pre class="fragment">Expected steps = ceil(t / 0.01)
+</pre><p> The immediate-return scenario has zero simulation steps and preserves the initial non-positive velocity.</p>
+<p>The mathematical oracle is independent of the iterative simulation algorithm.</p>
+<h1><a class="anchor" id="autotoc_md272"></a>
+20. Worked Data-flow Example</h1>
+<p>Consider DF06: </p><pre class="fragment">Initial height = 0.001 m
+Initial velocity = 0 m/s
+dt = 0.01 seconds
+g = 9.81 m/s^2
+</pre> <h2><a class="anchor" id="autotoc_md273"></a>
+Initial Definitions at N5</h2>
+<pre class="fragment">position = 0.001
+time = 0
+steps = 0
+</pre> <h2><a class="anchor" id="autotoc_md274"></a>
+First Iteration at N10</h2>
+<pre class="fragment">nextPosition = 0.001
+               + 0 * 0.01
+               - 0.5 * 9.81 * 0.01^2
+
+             = 0.0005095 m
+</pre><p> The predicted position is positive.</p>
+<p>N11 therefore selects the continuation edge.</p>
+<h2><a class="anchor" id="autotoc_md275"></a>
+Redefinitions at N14</h2>
+<pre class="fragment">position = 0.0005095 m
+velocity = -0.0981 m/s
+time = 0.01 seconds
+steps = 1
+</pre> <h2><a class="anchor" id="autotoc_md276"></a>
+Second Iteration at N10</h2>
+<p>The new definitions reach the next calculation. </p><pre class="fragment">nextPosition = 0.0005095
+               - 0.0981 * 0.01
+               - 0.5 * 9.81 * 0.01^2
+
+             = -0.000962 m
+</pre><p> The predicted position is negative.</p>
+<p>N11 selects the landing branch.</p>
+<h2><a class="anchor" id="autotoc_md277"></a>
+Final Definitions at N12</h2>
+<p>The exact remaining landing time is calculated.</p>
+<p>The final values of position, velocity, time and steps are updated.</p>
+<h2><a class="anchor" id="autotoc_md278"></a>
+Returned Result at N13</h2>
+<pre class="fragment">Landing time = sqrt(0.002 / 9.81)
+Landing velocity = -sqrt(0.01962)
+Position = 0
+Steps = 2
+</pre><p> This example demonstrates initial definitions, computational uses, predicate uses, loop-carried definitions and final output propagation.</p>
+<h1><a class="anchor" id="autotoc_md279"></a>
+21. Expected Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Expected Time   </th><th class="markdownTableHeadNone">Expected Velocity   </th><th class="markdownTableHeadRight">Position   </th><th class="markdownTableHeadNone">Steps    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF01   </td><td class="markdownTableBodyNone">Exception   </td><td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyRight">N/A   </td><td class="markdownTableBodyNone">N/A    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF02   </td><td class="markdownTableBodyNone">Exception   </td><td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyRight">N/A   </td><td class="markdownTableBodyNone">N/A    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF03   </td><td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">-2   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF04   </td><td class="markdownTableBodyNone">0.02/9.81   </td><td class="markdownTableBodyNone">-0.01   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF05   </td><td class="markdownTableBodyNone">sqrt(0.0002/9.81)   </td><td class="markdownTableBodyNone">-sqrt(0.001962)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF06   </td><td class="markdownTableBodyNone">sqrt(0.002/9.81)   </td><td class="markdownTableBodyNone">-sqrt(0.01962)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF07   </td><td class="markdownTableBodyNone">(5+sqrt(221.2))/9.81   </td><td class="markdownTableBodyNone">-sqrt(221.2)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">203    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyNone">(-10+sqrt(492.4))/9.81   </td><td class="markdownTableBodyNone">-sqrt(492.4)   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyNone">125   </td></tr>
+</table>
+<p>Invalid inputs must throw std::invalid_argument.</p>
+<p>DF06 additionally verifies that the landing time is greater than one normal time step and less than two normal time steps.</p>
+<p>DF07 additionally verifies that more than two simulation steps occur.</p>
+<h1><a class="anchor" id="autotoc_md280"></a>
+22. Test Implementation</h1>
+<p>Google Test is used to verify the results.</p>
+<p>The expectedTime and expectedVelocity helper functions calculate analytical reference values.</p>
+<p>Assertions include:</p>
+<ul>
+<li>EXPECT_THROW for invalid inputs.</li>
+<li>EXPECT_NEAR for approximate numerical results.</li>
+<li>EXPECT_DOUBLE_EQ for directly returned values.</li>
+<li>EXPECT_EQ for exact iteration counts.</li>
+<li>EXPECT_GT and EXPECT_LT for timing constraints.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md281"></a>
+Numerical Tolerances</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Tests   </th><th class="markdownTableHeadNone">Absolute Tolerance    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DF04, DF05, DF06   </td><td class="markdownTableBodyNone">1e-9    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DF07, DF08   </td><td class="markdownTableBodyNone">1e-8   </td></tr>
+</table>
+<p>DF03 uses direct floating-point equality assertions for the immediate-return result.</p>
+<p>CTest registers the cases using the dataflow label and a timeout of 10 seconds.</p>
+<h2><a class="anchor" id="autotoc_md282"></a>
+Implementation Files</h2>
+<ul>
+<li><a href="dataflow_testing.cpp">Data-flow implementation</a></li>
+<li><a href="CMakeLists.txt">CMake configuration</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md283"></a>
+23. Test Execution</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+ctest --test-dir build -L "^dataflow$" --output-on-failure
+</pre><p> Alternatively: </p><pre class="fragment">./build/testing/white_box/dataflow_testing_test
+</pre> <h1><a class="anchor" id="autotoc_md284"></a>
+24. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Planned cases   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed cases   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Invalid input cases   </td><td class="markdownTableBodyRight">2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Valid input cases   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Principal DU associations analyzed   </td><td class="markdownTableBodyRight">20    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Additional DU associations analyzed   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Predicate-use edges analyzed   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Test pass rate   </td><td class="markdownTableBodyRight">100 percent   </td></tr>
+</table>
+<ul>
+<li><a href="dataflow_results.txt">Execution results</a></li>
+</ul>
+<p>The execution report confirms that all eight test cases passed.</p>
+<p>The DU associations are evaluated through analytical source-level mapping.</p>
+<p>They are not independent runtime measurements of data-flow coverage.</p>
+<h1><a class="anchor" id="autotoc_md285"></a>
+25. Coverage and Limitations</h1>
+<p>The test design addresses:</p>
 <ul>
 <li>Input definitions and validation.</li>
 <li>Computational and predicate uses.</li>
 <li>Initial definitions reaching output.</li>
 <li>Loop-carried definitions.</li>
-<li>Variable redefinitions.</li>
+<li>Repeated variable redefinitions.</li>
 <li>Final result propagation.</li>
 </ul>
-<p>All 20 listed principal DU associations are addressed by the test design.</p>
-<p>This is a source-level analysis, not an instrumented measurement of complete All-uses coverage for every statement and variable.</p>
-<h1><a class="anchor" id="autotoc_md250"></a>
-Implementation and Results</h1>
+<p>Limitations:</p>
 <ul>
-<li><a href="dataflow_testing.cpp">C++ implementation</a></li>
-<li><a href="dataflow_results.txt">Execution results</a></li>
-<li><a class="el" href="md_testing_2white__box_2path__testing.html">Control flow graph</a> </li>
+<li>All-uses is the selected design criterion.</li>
+<li>Complete statement-level All-uses coverage has not been independently instrumented.</li>
+<li>Multiple uses within individual numbered nodes may be grouped together.</li>
+<li>All possible definition-clear paths are not exhaustively enumerated.</li>
+<li>All possible loop iteration counts are not examined.</li>
+<li>Library and validation helper internals are excluded from the graph.</li>
+<li>Returned results provide indirect evidence of internal variable propagation.</li>
+<li>Passing the tests does not prove absence of every possible data-flow anomaly.</li>
 </ul>
+<p>The analysis complements Basis Path Testing and Backward Slice Testing.</p>
+<h1><a class="anchor" id="autotoc_md286"></a>
+26. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Data-flow Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

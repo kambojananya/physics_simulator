@@ -25,25 +25,25 @@
 var NAVTREE =
 [
   [ "Physics Simulator", "index.html", [
-    [ "Overview", "index.html#autotoc_md313", null ],
-    [ "Development Tools", "index.html#autotoc_md314", null ],
-    [ "Installation", "index.html#autotoc_md315", null ],
-    [ "Build", "index.html#autotoc_md316", null ],
-    [ "Usage", "index.html#autotoc_md317", null ],
-    [ "Testing", "index.html#autotoc_md318", null ],
-    [ "Documentation", "index.html#autotoc_md319", null ],
-    [ "Author", "index.html#autotoc_md320", [
-      [ "Numerical Integration", "index.html#autotoc_md321", null ]
+    [ "Overview", "index.html#autotoc_md349", null ],
+    [ "Development Tools", "index.html#autotoc_md350", null ],
+    [ "Installation", "index.html#autotoc_md351", null ],
+    [ "Build", "index.html#autotoc_md352", null ],
+    [ "Usage", "index.html#autotoc_md353", null ],
+    [ "Testing", "index.html#autotoc_md354", null ],
+    [ "Documentation", "index.html#autotoc_md355", null ],
+    [ "Author", "index.html#autotoc_md356", [
+      [ "Numerical Integration", "index.html#autotoc_md357", null ]
     ] ],
-    [ "Dependency Management", "index.html#autotoc_md322", null ],
-    [ "Software Architecture", "index.html#autotoc_md323", [
-      [ "UML Class Diagram", "index.html#autotoc_md324", null ],
-      [ "Testing Architecture", "index.html#autotoc_md325", null ]
+    [ "Dependency Management", "index.html#autotoc_md358", null ],
+    [ "Software Architecture", "index.html#autotoc_md359", [
+      [ "UML Class Diagram", "index.html#autotoc_md360", null ],
+      [ "Testing Architecture", "index.html#autotoc_md361", null ]
     ] ],
-    [ "Generated Documentation", "index.html#autotoc_md326", null ],
-    [ "Functional Use Cases", "index.html#autotoc_md327", null ],
-    [ "Software Packaging and Installation", "index.html#autotoc_md328", null ],
-    [ "GitLab CI/CD", "index.html#autotoc_md329", null ],
+    [ "Generated Documentation", "index.html#autotoc_md362", null ],
+    [ "Functional Use Cases", "index.html#autotoc_md363", null ],
+    [ "Software Packaging and Installation", "index.html#autotoc_md364", null ],
+    [ "GitLab CI/CD", "index.html#autotoc_md365", null ],
     [ "Robust Boundary Value Testing", "md_testing_2black__box_2boundary__value.html", [
       [ "1. Introduction", "md_testing_2black__box_2boundary__value.html#autotoc_md1", null ],
       [ "2. Function Under Test", "md_testing_2black__box_2boundary__value.html#autotoc_md2", [
@@ -328,213 +328,255 @@ var NAVTREE =
         [ "Results", "md_testing_2system_2system__testing.html#autotoc_md238", null ]
       ] ]
     ] ],
-    [ "Dataflow Testing", "md_testing_2white__box_2dataflow__testing.html", [
-      [ "Function Under Test", "md_testing_2white__box_2dataflow__testing.html#autotoc_md240", null ],
-      [ "Objective", "md_testing_2white__box_2dataflow__testing.html#autotoc_md241", null ],
-      [ "Selected Criterion", "md_testing_2white__box_2dataflow__testing.html#autotoc_md242", null ],
-      [ "Terminology", "md_testing_2white__box_2dataflow__testing.html#autotoc_md243", null ],
-      [ "Definition-Use Table", "md_testing_2white__box_2dataflow__testing.html#autotoc_md244", null ],
-      [ "Principal DU Associations", "md_testing_2white__box_2dataflow__testing.html#autotoc_md245", null ],
-      [ "Dataflow Test Cases", "md_testing_2white__box_2dataflow__testing.html#autotoc_md246", null ],
-      [ "Traceability Matrix", "md_testing_2white__box_2dataflow__testing.html#autotoc_md247", null ],
-      [ "Test Oracle", "md_testing_2white__box_2dataflow__testing.html#autotoc_md248", null ],
-      [ "Coverage", "md_testing_2white__box_2dataflow__testing.html#autotoc_md249", null ],
-      [ "Implementation and Results", "md_testing_2white__box_2dataflow__testing.html#autotoc_md250", null ]
+    [ "Data-flow Testing", "md_testing_2white__box_2dataflow__testing.html", [
+      [ "1. Introduction", "md_testing_2white__box_2dataflow__testing.html#autotoc_md240", null ],
+      [ "2. Function Under Test", "md_testing_2white__box_2dataflow__testing.html#autotoc_md241", [
+        [ "Source Code", "md_testing_2white__box_2dataflow__testing.html#autotoc_md242", null ]
+      ] ],
+      [ "3. Objectives", "md_testing_2white__box_2dataflow__testing.html#autotoc_md243", null ],
+      [ "4. Assumptions and Constraints", "md_testing_2white__box_2dataflow__testing.html#autotoc_md244", null ],
+      [ "5. Terminology", "md_testing_2white__box_2dataflow__testing.html#autotoc_md245", null ],
+      [ "6. Data-flow Coverage Criteria", "md_testing_2white__box_2dataflow__testing.html#autotoc_md246", [
+        [ "6.1 Selected Criterion", "md_testing_2white__box_2dataflow__testing.html#autotoc_md247", null ]
+      ] ],
+      [ "7. Variables Under Analysis", "md_testing_2white__box_2dataflow__testing.html#autotoc_md248", null ],
+      [ "8. Numbered Source Nodes", "md_testing_2white__box_2dataflow__testing.html#autotoc_md249", null ],
+      [ "9. Definition-Use Table", "md_testing_2white__box_2dataflow__testing.html#autotoc_md250", null ],
+      [ "10. Data-flow Graph", "md_testing_2white__box_2dataflow__testing.html#autotoc_md251", null ],
+      [ "11. Computational and Predicate Use Examples", "md_testing_2white__box_2dataflow__testing.html#autotoc_md252", [
+        [ "11.1 Definition", "md_testing_2white__box_2dataflow__testing.html#autotoc_md253", null ],
+        [ "11.2 Computational Use", "md_testing_2white__box_2dataflow__testing.html#autotoc_md254", null ],
+        [ "11.3 Predicate Use", "md_testing_2white__box_2dataflow__testing.html#autotoc_md255", null ],
+        [ "11.4 Redefinition", "md_testing_2white__box_2dataflow__testing.html#autotoc_md256", null ],
+        [ "11.5 Read-Modify-Write", "md_testing_2white__box_2dataflow__testing.html#autotoc_md257", null ],
+        [ "11.6 Final Result Propagation", "md_testing_2white__box_2dataflow__testing.html#autotoc_md258", null ]
+      ] ],
+      [ "12. Principal Definition-Use Associations", "md_testing_2white__box_2dataflow__testing.html#autotoc_md259", null ],
+      [ "13. Additional DU Associations", "md_testing_2white__box_2dataflow__testing.html#autotoc_md260", null ],
+      [ "14. Predicate-Use Edge Coverage", "md_testing_2white__box_2dataflow__testing.html#autotoc_md261", null ],
+      [ "15. Definition-Clear Paths", "md_testing_2white__box_2dataflow__testing.html#autotoc_md262", [
+        [ "15.1 Initial Position to First Calculation", "md_testing_2white__box_2dataflow__testing.html#autotoc_md263", null ],
+        [ "15.2 Initial Velocity to Immediate Return", "md_testing_2white__box_2dataflow__testing.html#autotoc_md264", null ],
+        [ "15.3 Loop-Carried Position", "md_testing_2white__box_2dataflow__testing.html#autotoc_md265", null ],
+        [ "15.4 Loop-Carried Time", "md_testing_2white__box_2dataflow__testing.html#autotoc_md266", null ],
+        [ "15.5 Final Landing Position", "md_testing_2white__box_2dataflow__testing.html#autotoc_md267", null ]
+      ] ],
+      [ "16. Loop-Carried Definitions", "md_testing_2white__box_2dataflow__testing.html#autotoc_md268", null ],
+      [ "17. Test Case Derivation", "md_testing_2white__box_2dataflow__testing.html#autotoc_md269", null ],
+      [ "18. Principal DU Traceability", "md_testing_2white__box_2dataflow__testing.html#autotoc_md270", null ],
+      [ "19. Mathematical Test Oracle", "md_testing_2white__box_2dataflow__testing.html#autotoc_md271", null ],
+      [ "20. Worked Data-flow Example", "md_testing_2white__box_2dataflow__testing.html#autotoc_md272", [
+        [ "Initial Definitions at N5", "md_testing_2white__box_2dataflow__testing.html#autotoc_md273", null ],
+        [ "First Iteration at N10", "md_testing_2white__box_2dataflow__testing.html#autotoc_md274", null ],
+        [ "Redefinitions at N14", "md_testing_2white__box_2dataflow__testing.html#autotoc_md275", null ],
+        [ "Second Iteration at N10", "md_testing_2white__box_2dataflow__testing.html#autotoc_md276", null ],
+        [ "Final Definitions at N12", "md_testing_2white__box_2dataflow__testing.html#autotoc_md277", null ],
+        [ "Returned Result at N13", "md_testing_2white__box_2dataflow__testing.html#autotoc_md278", null ]
+      ] ],
+      [ "21. Expected Test Results", "md_testing_2white__box_2dataflow__testing.html#autotoc_md279", null ],
+      [ "22. Test Implementation", "md_testing_2white__box_2dataflow__testing.html#autotoc_md280", [
+        [ "Numerical Tolerances", "md_testing_2white__box_2dataflow__testing.html#autotoc_md281", null ],
+        [ "Implementation Files", "md_testing_2white__box_2dataflow__testing.html#autotoc_md282", null ]
+      ] ],
+      [ "23. Test Execution", "md_testing_2white__box_2dataflow__testing.html#autotoc_md283", null ],
+      [ "24. Test Results", "md_testing_2white__box_2dataflow__testing.html#autotoc_md284", null ],
+      [ "25. Coverage and Limitations", "md_testing_2white__box_2dataflow__testing.html#autotoc_md285", null ],
+      [ "26. Reference", "md_testing_2white__box_2dataflow__testing.html#autotoc_md286", null ]
     ] ],
     [ "Basis Path Testing", "md_testing_2white__box_2path__testing.html", [
-      [ "1. Introduction", "md_testing_2white__box_2path__testing.html#autotoc_md252", null ],
-      [ "2. Function Under Test", "md_testing_2white__box_2path__testing.html#autotoc_md253", [
-        [ "Source Code", "md_testing_2white__box_2path__testing.html#autotoc_md254", null ],
-        [ "Function Selection", "md_testing_2white__box_2path__testing.html#autotoc_md255", null ]
+      [ "1. Introduction", "md_testing_2white__box_2path__testing.html#autotoc_md288", null ],
+      [ "2. Function Under Test", "md_testing_2white__box_2path__testing.html#autotoc_md289", [
+        [ "Source Code", "md_testing_2white__box_2path__testing.html#autotoc_md290", null ],
+        [ "Function Selection", "md_testing_2white__box_2path__testing.html#autotoc_md291", null ]
       ] ],
-      [ "3. Objective", "md_testing_2white__box_2path__testing.html#autotoc_md256", null ],
-      [ "4. Input and Output Specification", "md_testing_2white__box_2path__testing.html#autotoc_md257", [
-        [ "4.1 Inputs", "md_testing_2white__box_2path__testing.html#autotoc_md258", null ],
-        [ "4.2 Outputs", "md_testing_2white__box_2path__testing.html#autotoc_md259", null ]
+      [ "3. Objective", "md_testing_2white__box_2path__testing.html#autotoc_md292", null ],
+      [ "4. Input and Output Specification", "md_testing_2white__box_2path__testing.html#autotoc_md293", [
+        [ "4.1 Inputs", "md_testing_2white__box_2path__testing.html#autotoc_md294", null ],
+        [ "4.2 Outputs", "md_testing_2white__box_2path__testing.html#autotoc_md295", null ]
       ] ],
-      [ "5. Assumptions and Constraints", "md_testing_2white__box_2path__testing.html#autotoc_md260", null ],
-      [ "6. Mathematical Specification", "md_testing_2white__box_2path__testing.html#autotoc_md261", [
-        [ "6.1 Iteration Equations", "md_testing_2white__box_2path__testing.html#autotoc_md262", null ]
+      [ "5. Assumptions and Constraints", "md_testing_2white__box_2path__testing.html#autotoc_md296", null ],
+      [ "6. Mathematical Specification", "md_testing_2white__box_2path__testing.html#autotoc_md297", [
+        [ "6.1 Iteration Equations", "md_testing_2white__box_2path__testing.html#autotoc_md298", null ]
       ] ],
-      [ "7. Numbered Source Code", "md_testing_2white__box_2path__testing.html#autotoc_md263", null ],
-      [ "8. Control Flow Graph", "md_testing_2white__box_2path__testing.html#autotoc_md264", null ],
-      [ "9. Graph Edges", "md_testing_2white__box_2path__testing.html#autotoc_md265", null ],
-      [ "10. Predicate Nodes", "md_testing_2white__box_2path__testing.html#autotoc_md266", null ],
-      [ "11. Cyclomatic Complexity", "md_testing_2white__box_2path__testing.html#autotoc_md267", [
-        [ "11.1 Edge and Node Method", "md_testing_2white__box_2path__testing.html#autotoc_md268", null ],
-        [ "11.2 Predicate Method", "md_testing_2white__box_2path__testing.html#autotoc_md269", null ]
+      [ "7. Numbered Source Code", "md_testing_2white__box_2path__testing.html#autotoc_md299", null ],
+      [ "8. Control Flow Graph", "md_testing_2white__box_2path__testing.html#autotoc_md300", null ],
+      [ "9. Graph Edges", "md_testing_2white__box_2path__testing.html#autotoc_md301", null ],
+      [ "10. Predicate Nodes", "md_testing_2white__box_2path__testing.html#autotoc_md302", null ],
+      [ "11. Cyclomatic Complexity", "md_testing_2white__box_2path__testing.html#autotoc_md303", [
+        [ "11.1 Edge and Node Method", "md_testing_2white__box_2path__testing.html#autotoc_md304", null ],
+        [ "11.2 Predicate Method", "md_testing_2white__box_2path__testing.html#autotoc_md305", null ]
       ] ],
-      [ "12. Independent Path Derivation", "md_testing_2white__box_2path__testing.html#autotoc_md270", [
-        [ "IP1: Invalid Height", "md_testing_2white__box_2path__testing.html#autotoc_md271", null ],
-        [ "IP2: Invalid Velocity", "md_testing_2white__box_2path__testing.html#autotoc_md272", null ],
-        [ "IP3: Immediate Landing", "md_testing_2white__box_2path__testing.html#autotoc_md273", null ],
-        [ "IP4: Short Upward Launch", "md_testing_2white__box_2path__testing.html#autotoc_md274", null ],
-        [ "IP5: Single Iteration from Above Ground", "md_testing_2white__box_2path__testing.html#autotoc_md275", null ],
-        [ "IP6: Multiple Iterations", "md_testing_2white__box_2path__testing.html#autotoc_md276", null ]
+      [ "12. Independent Path Derivation", "md_testing_2white__box_2path__testing.html#autotoc_md306", [
+        [ "IP1: Invalid Height", "md_testing_2white__box_2path__testing.html#autotoc_md307", null ],
+        [ "IP2: Invalid Velocity", "md_testing_2white__box_2path__testing.html#autotoc_md308", null ],
+        [ "IP3: Immediate Landing", "md_testing_2white__box_2path__testing.html#autotoc_md309", null ],
+        [ "IP4: Short Upward Launch", "md_testing_2white__box_2path__testing.html#autotoc_md310", null ],
+        [ "IP5: Single Iteration from Above Ground", "md_testing_2white__box_2path__testing.html#autotoc_md311", null ],
+        [ "IP6: Multiple Iterations", "md_testing_2white__box_2path__testing.html#autotoc_md312", null ]
       ] ],
-      [ "13. Feasibility Analysis", "md_testing_2white__box_2path__testing.html#autotoc_md277", null ],
-      [ "14. Complete Test Cases", "md_testing_2white__box_2path__testing.html#autotoc_md278", [
-        [ "14.1 Basis and Supplementary Tests", "md_testing_2white__box_2path__testing.html#autotoc_md279", null ]
+      [ "13. Feasibility Analysis", "md_testing_2white__box_2path__testing.html#autotoc_md313", null ],
+      [ "14. Complete Test Cases", "md_testing_2white__box_2path__testing.html#autotoc_md314", [
+        [ "14.1 Basis and Supplementary Tests", "md_testing_2white__box_2path__testing.html#autotoc_md315", null ]
       ] ],
-      [ "15. Test Oracle", "md_testing_2white__box_2path__testing.html#autotoc_md280", [
-        [ "15.1 P01: Invalid Height", "md_testing_2white__box_2path__testing.html#autotoc_md281", null ],
-        [ "15.2 P02: Invalid Velocity", "md_testing_2white__box_2path__testing.html#autotoc_md282", null ],
-        [ "15.3 P03: Immediate Landing", "md_testing_2white__box_2path__testing.html#autotoc_md283", null ],
-        [ "15.4 P04: Short Upward Launch", "md_testing_2white__box_2path__testing.html#autotoc_md284", null ],
-        [ "15.5 P05: Single Iteration", "md_testing_2white__box_2path__testing.html#autotoc_md285", null ],
-        [ "15.6 P06: Multiple Iterations", "md_testing_2white__box_2path__testing.html#autotoc_md286", null ],
-        [ "15.7 P07: Downward at Ground", "md_testing_2white__box_2path__testing.html#autotoc_md287", null ],
-        [ "15.8 P08: Normal Upward Launch", "md_testing_2white__box_2path__testing.html#autotoc_md288", null ]
+      [ "15. Test Oracle", "md_testing_2white__box_2path__testing.html#autotoc_md316", [
+        [ "15.1 P01: Invalid Height", "md_testing_2white__box_2path__testing.html#autotoc_md317", null ],
+        [ "15.2 P02: Invalid Velocity", "md_testing_2white__box_2path__testing.html#autotoc_md318", null ],
+        [ "15.3 P03: Immediate Landing", "md_testing_2white__box_2path__testing.html#autotoc_md319", null ],
+        [ "15.4 P04: Short Upward Launch", "md_testing_2white__box_2path__testing.html#autotoc_md320", null ],
+        [ "15.5 P05: Single Iteration", "md_testing_2white__box_2path__testing.html#autotoc_md321", null ],
+        [ "15.6 P06: Multiple Iterations", "md_testing_2white__box_2path__testing.html#autotoc_md322", null ],
+        [ "15.7 P07: Downward at Ground", "md_testing_2white__box_2path__testing.html#autotoc_md323", null ],
+        [ "15.8 P08: Normal Upward Launch", "md_testing_2white__box_2path__testing.html#autotoc_md324", null ]
       ] ],
-      [ "16. Complete Expected Output Table", "md_testing_2white__box_2path__testing.html#autotoc_md289", null ],
-      [ "17. Loop Testing", "md_testing_2white__box_2path__testing.html#autotoc_md290", null ],
-      [ "18. Predicate Outcome Coverage", "md_testing_2white__box_2path__testing.html#autotoc_md291", null ],
-      [ "19. Test Implementation", "md_testing_2white__box_2path__testing.html#autotoc_md292", [
-        [ "Implementation Files", "md_testing_2white__box_2path__testing.html#autotoc_md293", null ]
+      [ "16. Complete Expected Output Table", "md_testing_2white__box_2path__testing.html#autotoc_md325", null ],
+      [ "17. Loop Testing", "md_testing_2white__box_2path__testing.html#autotoc_md326", null ],
+      [ "18. Predicate Outcome Coverage", "md_testing_2white__box_2path__testing.html#autotoc_md327", null ],
+      [ "19. Test Implementation", "md_testing_2white__box_2path__testing.html#autotoc_md328", [
+        [ "Implementation Files", "md_testing_2white__box_2path__testing.html#autotoc_md329", null ]
       ] ],
-      [ "20. Test Execution", "md_testing_2white__box_2path__testing.html#autotoc_md294", null ],
-      [ "21. Test Results", "md_testing_2white__box_2path__testing.html#autotoc_md295", null ],
-      [ "22. Coverage and Limitations", "md_testing_2white__box_2path__testing.html#autotoc_md296", null ],
-      [ "23. Reference", "md_testing_2white__box_2path__testing.html#autotoc_md297", null ]
+      [ "20. Test Execution", "md_testing_2white__box_2path__testing.html#autotoc_md330", null ],
+      [ "21. Test Results", "md_testing_2white__box_2path__testing.html#autotoc_md331", null ],
+      [ "22. Coverage and Limitations", "md_testing_2white__box_2path__testing.html#autotoc_md332", null ],
+      [ "23. Reference", "md_testing_2white__box_2path__testing.html#autotoc_md333", null ]
     ] ],
     [ "Slice Testing", "md_testing_2white__box_2slice__testing.html", [
-      [ "Function Under Test", "md_testing_2white__box_2slice__testing.html#autotoc_md299", null ],
-      [ "Objective", "md_testing_2white__box_2slice__testing.html#autotoc_md300", null ],
-      [ "Selected Technique", "md_testing_2white__box_2slice__testing.html#autotoc_md301", null ],
-      [ "Slicing Criteria", "md_testing_2white__box_2slice__testing.html#autotoc_md302", null ],
-      [ "Statement Groups", "md_testing_2white__box_2slice__testing.html#autotoc_md303", null ],
-      [ "Backward Slice S1: Landing Time", "md_testing_2white__box_2slice__testing.html#autotoc_md304", null ],
-      [ "Backward Slice S2: Final Velocity", "md_testing_2white__box_2slice__testing.html#autotoc_md305", null ],
-      [ "Backward Slice S3: Simulation Steps", "md_testing_2white__box_2slice__testing.html#autotoc_md306", null ],
-      [ "Slice Dependency Matrix", "md_testing_2white__box_2slice__testing.html#autotoc_md307", null ],
-      [ "Test Cases", "md_testing_2white__box_2slice__testing.html#autotoc_md308", null ],
-      [ "Test Oracle", "md_testing_2white__box_2slice__testing.html#autotoc_md309", null ],
-      [ "Coverage", "md_testing_2white__box_2slice__testing.html#autotoc_md310", null ],
-      [ "Implementation and Results", "md_testing_2white__box_2slice__testing.html#autotoc_md311", null ]
+      [ "Function Under Test", "md_testing_2white__box_2slice__testing.html#autotoc_md335", null ],
+      [ "Objective", "md_testing_2white__box_2slice__testing.html#autotoc_md336", null ],
+      [ "Selected Technique", "md_testing_2white__box_2slice__testing.html#autotoc_md337", null ],
+      [ "Slicing Criteria", "md_testing_2white__box_2slice__testing.html#autotoc_md338", null ],
+      [ "Statement Groups", "md_testing_2white__box_2slice__testing.html#autotoc_md339", null ],
+      [ "Backward Slice S1: Landing Time", "md_testing_2white__box_2slice__testing.html#autotoc_md340", null ],
+      [ "Backward Slice S2: Final Velocity", "md_testing_2white__box_2slice__testing.html#autotoc_md341", null ],
+      [ "Backward Slice S3: Simulation Steps", "md_testing_2white__box_2slice__testing.html#autotoc_md342", null ],
+      [ "Slice Dependency Matrix", "md_testing_2white__box_2slice__testing.html#autotoc_md343", null ],
+      [ "Test Cases", "md_testing_2white__box_2slice__testing.html#autotoc_md344", null ],
+      [ "Test Oracle", "md_testing_2white__box_2slice__testing.html#autotoc_md345", null ],
+      [ "Coverage", "md_testing_2white__box_2slice__testing.html#autotoc_md346", null ],
+      [ "Implementation and Results", "md_testing_2white__box_2slice__testing.html#autotoc_md347", null ]
     ] ],
     [ "Black-Box Testing", "md_TESTING.html", [
-      [ "White-Box Testing", "md_TESTING.html#autotoc_md339", [
-        [ "Function Under Test", "md_TESTING.html#autotoc_md331", null ],
-        [ "Requirements", "md_TESTING.html#autotoc_md332", null ],
-        [ "Selected Testing Techniques", "md_TESTING.html#autotoc_md333", null ],
-        [ "Justification", "md_TESTING.html#autotoc_md334", null ],
-        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md335", null ],
-        [ "Test Environment", "md_TESTING.html#autotoc_md336", null ],
-        [ "Test Execution", "md_TESTING.html#autotoc_md337", null ],
-        [ "Execution Results", "md_TESTING.html#autotoc_md338", null ],
-        [ "Function Under Test", "md_TESTING.html#autotoc_md340", null ],
-        [ "Testing Techniques", "md_TESTING.html#autotoc_md341", null ],
-        [ "Path Testing", "md_TESTING.html#autotoc_md342", null ],
-        [ "Dataflow Testing", "md_TESTING.html#autotoc_md343", null ],
-        [ "Slice Testing", "md_TESTING.html#autotoc_md344", null ],
-        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md345", null ],
-        [ "Test Execution", "md_TESTING.html#autotoc_md346", null ],
-        [ "Test Results", "md_TESTING.html#autotoc_md347", null ]
+      [ "White-Box Testing", "md_TESTING.html#autotoc_md375", [
+        [ "Function Under Test", "md_TESTING.html#autotoc_md367", null ],
+        [ "Requirements", "md_TESTING.html#autotoc_md368", null ],
+        [ "Selected Testing Techniques", "md_TESTING.html#autotoc_md369", null ],
+        [ "Justification", "md_TESTING.html#autotoc_md370", null ],
+        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md371", null ],
+        [ "Test Environment", "md_TESTING.html#autotoc_md372", null ],
+        [ "Test Execution", "md_TESTING.html#autotoc_md373", null ],
+        [ "Execution Results", "md_TESTING.html#autotoc_md374", null ],
+        [ "Function Under Test", "md_TESTING.html#autotoc_md376", null ],
+        [ "Testing Techniques", "md_TESTING.html#autotoc_md377", null ],
+        [ "Path Testing", "md_TESTING.html#autotoc_md378", null ],
+        [ "Dataflow Testing", "md_TESTING.html#autotoc_md379", null ],
+        [ "Slice Testing", "md_TESTING.html#autotoc_md380", null ],
+        [ "Detailed Test Plans", "md_TESTING.html#autotoc_md381", null ],
+        [ "Test Execution", "md_TESTING.html#autotoc_md382", null ],
+        [ "Test Results", "md_TESTING.html#autotoc_md383", null ]
       ] ],
-      [ "Code Coverage", "md_TESTING.html#autotoc_md348", [
-        [ "Coverage Metrics", "md_TESTING.html#autotoc_md349", null ],
-        [ "Documentation", "md_TESTING.html#autotoc_md350", null ],
-        [ "Results", "md_TESTING.html#autotoc_md351", null ]
+      [ "Code Coverage", "md_TESTING.html#autotoc_md384", [
+        [ "Coverage Metrics", "md_TESTING.html#autotoc_md385", null ],
+        [ "Documentation", "md_TESTING.html#autotoc_md386", null ],
+        [ "Results", "md_TESTING.html#autotoc_md387", null ]
       ] ],
-      [ "Final Coverage Improvement Results", "md_TESTING.html#autotoc_md352", [
-        [ "Coverage Evidence", "md_TESTING.html#autotoc_md353", null ]
+      [ "Final Coverage Improvement Results", "md_TESTING.html#autotoc_md388", [
+        [ "Coverage Evidence", "md_TESTING.html#autotoc_md389", null ]
       ] ],
-      [ "Linting and Static Analysis", "md_TESTING.html#autotoc_md354", [
-        [ "Evidence", "md_TESTING.html#autotoc_md355", null ]
+      [ "Linting and Static Analysis", "md_TESTING.html#autotoc_md390", [
+        [ "Evidence", "md_TESTING.html#autotoc_md391", null ]
       ] ],
-      [ "Dependency Verification", "md_TESTING.html#autotoc_md356", [
-        [ "Evidence", "md_TESTING.html#autotoc_md357", null ]
+      [ "Dependency Verification", "md_TESTING.html#autotoc_md392", [
+        [ "Evidence", "md_TESTING.html#autotoc_md393", null ]
       ] ],
-      [ "Automated Documentation", "md_TESTING.html#autotoc_md358", [
-        [ "Documentation Resources", "md_TESTING.html#autotoc_md359", null ]
+      [ "Automated Documentation", "md_TESTING.html#autotoc_md394", [
+        [ "Documentation Resources", "md_TESTING.html#autotoc_md395", null ]
       ] ],
-      [ "Use Case-Based Testing and Traceability", "md_TESTING.html#autotoc_md360", null ],
-      [ "Software Package Verification", "md_TESTING.html#autotoc_md361", [
-        [ "Evidence", "md_TESTING.html#autotoc_md362", null ]
+      [ "Use Case-Based Testing and Traceability", "md_TESTING.html#autotoc_md396", null ],
+      [ "Software Package Verification", "md_TESTING.html#autotoc_md397", [
+        [ "Evidence", "md_TESTING.html#autotoc_md398", null ]
       ] ],
-      [ "Continuous Integration and Continuous Delivery", "md_TESTING.html#autotoc_md363", null ]
+      [ "Continuous Integration and Continuous Delivery", "md_TESTING.html#autotoc_md399", null ]
     ] ],
     [ "Extended Use Case Specifications", "md_docs_2use__cases.html", [
-      [ "1. Introduction", "md_docs_2use__cases.html#autotoc_md365", null ],
-      [ "2. System Actor", "md_docs_2use__cases.html#autotoc_md366", null ],
-      [ "3. Use Case Diagram", "md_docs_2use__cases.html#autotoc_md367", null ],
-      [ "4. Primary Use Cases", "md_docs_2use__cases.html#autotoc_md368", [
-        [ "UC01 - Calculate Acceleration", "md_docs_2use__cases.html#autotoc_md369", [
-          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md370", null ],
-          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md371", null ],
-          [ "Constraints", "md_docs_2use__cases.html#autotoc_md372", null ],
-          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md373", null ]
+      [ "1. Introduction", "md_docs_2use__cases.html#autotoc_md401", null ],
+      [ "2. System Actor", "md_docs_2use__cases.html#autotoc_md402", null ],
+      [ "3. Use Case Diagram", "md_docs_2use__cases.html#autotoc_md403", null ],
+      [ "4. Primary Use Cases", "md_docs_2use__cases.html#autotoc_md404", [
+        [ "UC01 - Calculate Acceleration", "md_docs_2use__cases.html#autotoc_md405", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md406", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md407", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md408", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md409", null ]
         ] ],
-        [ "UC02 - Calculate Aerodynamic Drag", "md_docs_2use__cases.html#autotoc_md375", [
-          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md376", null ],
-          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md377", null ],
-          [ "Constraints", "md_docs_2use__cases.html#autotoc_md378", null ],
-          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md379", null ]
+        [ "UC02 - Calculate Aerodynamic Drag", "md_docs_2use__cases.html#autotoc_md411", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md412", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md413", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md414", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md415", null ]
         ] ],
-        [ "UC03 - Simulate Cannonball Landing", "md_docs_2use__cases.html#autotoc_md381", [
-          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md382", null ],
-          [ "Alternative Flow A - Invalid Input", "md_docs_2use__cases.html#autotoc_md383", null ],
-          [ "Alternative Flow B - Immediate Landing", "md_docs_2use__cases.html#autotoc_md384", null ],
-          [ "Constraints", "md_docs_2use__cases.html#autotoc_md385", null ],
-          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md386", null ]
+        [ "UC03 - Simulate Cannonball Landing", "md_docs_2use__cases.html#autotoc_md417", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md418", null ],
+          [ "Alternative Flow A - Invalid Input", "md_docs_2use__cases.html#autotoc_md419", null ],
+          [ "Alternative Flow B - Immediate Landing", "md_docs_2use__cases.html#autotoc_md420", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md421", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md422", null ]
         ] ],
-        [ "UC04 - Calculate Motion Step", "md_docs_2use__cases.html#autotoc_md388", [
-          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md389", null ],
-          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md390", null ],
-          [ "Constraints", "md_docs_2use__cases.html#autotoc_md391", null ],
-          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md392", null ]
+        [ "UC04 - Calculate Motion Step", "md_docs_2use__cases.html#autotoc_md424", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md425", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md426", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md427", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md428", null ]
         ] ],
-        [ "UC05 - Display Application Help", "md_docs_2use__cases.html#autotoc_md394", [
-          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md395", null ],
-          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md396", null ],
-          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md397", null ]
+        [ "UC05 - Display Application Help", "md_docs_2use__cases.html#autotoc_md430", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md431", null ],
+          [ "Alternative Flow", "md_docs_2use__cases.html#autotoc_md432", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md433", null ]
         ] ],
-        [ "UC06 - Perform Numerical Integration", "md_docs_2use__cases.html#autotoc_md399", [
-          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md400", null ],
-          [ "Alternative Flow A - Midpoint", "md_docs_2use__cases.html#autotoc_md401", null ],
-          [ "Alternative Flow B - Trapezoid", "md_docs_2use__cases.html#autotoc_md402", null ],
-          [ "Alternative Flow C - Simpson", "md_docs_2use__cases.html#autotoc_md403", null ],
-          [ "Exception Flow", "md_docs_2use__cases.html#autotoc_md404", null ],
-          [ "Constraints", "md_docs_2use__cases.html#autotoc_md405", null ],
-          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md406", null ]
+        [ "UC06 - Perform Numerical Integration", "md_docs_2use__cases.html#autotoc_md435", [
+          [ "Main Success Scenario", "md_docs_2use__cases.html#autotoc_md436", null ],
+          [ "Alternative Flow A - Midpoint", "md_docs_2use__cases.html#autotoc_md437", null ],
+          [ "Alternative Flow B - Trapezoid", "md_docs_2use__cases.html#autotoc_md438", null ],
+          [ "Alternative Flow C - Simpson", "md_docs_2use__cases.html#autotoc_md439", null ],
+          [ "Exception Flow", "md_docs_2use__cases.html#autotoc_md440", null ],
+          [ "Constraints", "md_docs_2use__cases.html#autotoc_md441", null ],
+          [ "Related Tests", "md_docs_2use__cases.html#autotoc_md442", null ]
         ] ]
       ] ],
-      [ "5. Conditional Extensions", "md_docs_2use__cases.html#autotoc_md407", [
-        [ "EUC01 - Handle Invalid Input", "md_docs_2use__cases.html#autotoc_md408", null ],
-        [ "EUC02 - Handle Immediate Landing", "md_docs_2use__cases.html#autotoc_md409", null ],
-        [ "EUC03 - Handle Unsupported Integration Method", "md_docs_2use__cases.html#autotoc_md410", null ],
-        [ "EUC04 - Handle Numerical Overflow", "md_docs_2use__cases.html#autotoc_md411", null ]
+      [ "5. Conditional Extensions", "md_docs_2use__cases.html#autotoc_md443", [
+        [ "EUC01 - Handle Invalid Input", "md_docs_2use__cases.html#autotoc_md444", null ],
+        [ "EUC02 - Handle Immediate Landing", "md_docs_2use__cases.html#autotoc_md445", null ],
+        [ "EUC03 - Handle Unsupported Integration Method", "md_docs_2use__cases.html#autotoc_md446", null ],
+        [ "EUC04 - Handle Numerical Overflow", "md_docs_2use__cases.html#autotoc_md447", null ]
       ] ],
-      [ "6. Implementation Limitations", "md_docs_2use__cases.html#autotoc_md412", null ]
+      [ "6. Implementation Limitations", "md_docs_2use__cases.html#autotoc_md448", null ]
     ] ],
     [ "Requirements Traceability Matrix", "md_docs_2traceability__matrix.html", [
-      [ "Objective", "md_docs_2traceability__matrix.html#autotoc_md414", null ],
-      [ "Additional Quality Verification", "md_docs_2traceability__matrix.html#autotoc_md415", null ],
-      [ "Evidence", "md_docs_2traceability__matrix.html#autotoc_md416", null ],
-      [ "Scope", "md_docs_2traceability__matrix.html#autotoc_md417", null ]
+      [ "Objective", "md_docs_2traceability__matrix.html#autotoc_md450", null ],
+      [ "Additional Quality Verification", "md_docs_2traceability__matrix.html#autotoc_md451", null ],
+      [ "Evidence", "md_docs_2traceability__matrix.html#autotoc_md452", null ],
+      [ "Scope", "md_docs_2traceability__matrix.html#autotoc_md453", null ]
     ] ],
     [ "Software Documentation", "md_docs_2documentation.html", [
-      [ "Objective", "md_docs_2documentation.html#autotoc_md419", null ],
-      [ "Documentation Tools", "md_docs_2documentation.html#autotoc_md420", null ],
-      [ "Documentation Scope", "md_docs_2documentation.html#autotoc_md421", null ],
-      [ "Object-Oriented Architecture", "md_docs_2documentation.html#autotoc_md422", null ],
-      [ "Generated Diagrams", "md_docs_2documentation.html#autotoc_md423", null ],
-      [ "Generation Procedure", "md_docs_2documentation.html#autotoc_md424", null ],
-      [ "Evidence", "md_docs_2documentation.html#autotoc_md425", null ],
-      [ "Maintenance", "md_docs_2documentation.html#autotoc_md426", null ]
+      [ "Objective", "md_docs_2documentation.html#autotoc_md455", null ],
+      [ "Documentation Tools", "md_docs_2documentation.html#autotoc_md456", null ],
+      [ "Documentation Scope", "md_docs_2documentation.html#autotoc_md457", null ],
+      [ "Object-Oriented Architecture", "md_docs_2documentation.html#autotoc_md458", null ],
+      [ "Generated Diagrams", "md_docs_2documentation.html#autotoc_md459", null ],
+      [ "Generation Procedure", "md_docs_2documentation.html#autotoc_md460", null ],
+      [ "Evidence", "md_docs_2documentation.html#autotoc_md461", null ],
+      [ "Maintenance", "md_docs_2documentation.html#autotoc_md462", null ]
     ] ],
     [ "Software Packaging and Distribution", "md_packaging_2packaging.html", [
-      [ "Objective", "md_packaging_2packaging.html#autotoc_md428", null ],
-      [ "Packaging Tools", "md_packaging_2packaging.html#autotoc_md429", null ],
-      [ "Distribution Formats", "md_packaging_2packaging.html#autotoc_md430", null ],
-      [ "Package Version", "md_packaging_2packaging.html#autotoc_md431", null ],
-      [ "Packaging Process", "md_packaging_2packaging.html#autotoc_md432", null ],
-      [ "Package Verification", "md_packaging_2packaging.html#autotoc_md433", null ],
-      [ "Installation Testing", "md_packaging_2packaging.html#autotoc_md434", null ],
-      [ "Build Instructions", "md_packaging_2packaging.html#autotoc_md435", null ],
-      [ "Installation Instructions", "md_packaging_2packaging.html#autotoc_md436", null ],
-      [ "Limitations", "md_packaging_2packaging.html#autotoc_md437", null ],
-      [ "Evidence", "md_packaging_2packaging.html#autotoc_md438", null ]
+      [ "Objective", "md_packaging_2packaging.html#autotoc_md464", null ],
+      [ "Packaging Tools", "md_packaging_2packaging.html#autotoc_md465", null ],
+      [ "Distribution Formats", "md_packaging_2packaging.html#autotoc_md466", null ],
+      [ "Package Version", "md_packaging_2packaging.html#autotoc_md467", null ],
+      [ "Packaging Process", "md_packaging_2packaging.html#autotoc_md468", null ],
+      [ "Package Verification", "md_packaging_2packaging.html#autotoc_md469", null ],
+      [ "Installation Testing", "md_packaging_2packaging.html#autotoc_md470", null ],
+      [ "Build Instructions", "md_packaging_2packaging.html#autotoc_md471", null ],
+      [ "Installation Instructions", "md_packaging_2packaging.html#autotoc_md472", null ],
+      [ "Limitations", "md_packaging_2packaging.html#autotoc_md473", null ],
+      [ "Evidence", "md_packaging_2packaging.html#autotoc_md474", null ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -560,7 +602,7 @@ var NAVTREEINDEX =
 [
 "Integrator_8cpp.html",
 "md_testing_2black__box_2boundary__value.html#autotoc_md2",
-"md_testing_2white__box_2path__testing.html#autotoc_md261"
+"md_testing_2white__box_2dataflow__testing.html#autotoc_md261"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

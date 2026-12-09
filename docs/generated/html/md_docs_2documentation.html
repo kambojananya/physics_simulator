@@ -93,11 +93,11 @@ $(document).ready(function(){initNavTree('md_docs_2documentation.html',''); init
   <div class="headertitle"><div class="title">Software Documentation</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md418"></a> </p>
-<h1><a class="anchor" id="autotoc_md419"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md454"></a> </p>
+<h1><a class="anchor" id="autotoc_md455"></a>
 Objective</h1>
 <p>Provide maintainable, automatically generated documentation for the Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>.</p>
-<h1><a class="anchor" id="autotoc_md420"></a>
+<h1><a class="anchor" id="autotoc_md456"></a>
 Documentation Tools</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -111,7 +111,7 @@ Documentation Tools</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">HTML   </td><td class="markdownTableBodyNone">Browsable documentation website   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md421"></a>
+<h1><a class="anchor" id="autotoc_md457"></a>
 Documentation Scope</h1>
 <ul>
 <li>Production source code.</li>
@@ -123,26 +123,26 @@ Documentation Scope</h1>
 <li>Project architecture.</li>
 <li>Testing methodology.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md422"></a>
+<h1><a class="anchor" id="autotoc_md458"></a>
 Object-Oriented Architecture</h1>
 <p>The architecture demonstrates encapsulation, composition, abstraction, inheritance and runtime polymorphism.</p>
 <p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object and uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface.</p>
 <p>Three concrete numerical integration classes implement the common integration operation.</p>
-<h1><a class="anchor" id="autotoc_md423"></a>
+<h1><a class="anchor" id="autotoc_md459"></a>
 Generated Diagrams</h1>
 <ul>
 <li><a href="images/class_diagram.svg">Class Diagram</a></li>
 <li><a href="images/testing_architecture.svg">Testing Architecture</a></li>
 </ul>
 <p>Doxygen also generates applicable inheritance, collaboration, include dependency and call graphs.</p>
-<h1><a class="anchor" id="autotoc_md424"></a>
+<h1><a class="anchor" id="autotoc_md460"></a>
 Generation Procedure</h1>
 <p>From the project root: </p><pre class="fragment">docker run --rm \
     --user "$(id -u):$(id -g)" \
     -v "$(pwd):/project" \
     seng4110:projectf \
     bash docs/generate_docs.sh
-</pre> <h1><a class="anchor" id="autotoc_md425"></a>
+</pre> <h1><a class="anchor" id="autotoc_md461"></a>
 Evidence</h1>
 <ul>
 <li>[Doxygen Configuration](Doxyfile)</li>
@@ -150,7 +150,7 @@ Evidence</h1>
 <li><a href="reports/doxygen_results.txt">Generation Results</a></li>
 <li><a href="generated/html/index.html">Documentation Website</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md426"></a>
+<h1><a class="anchor" id="autotoc_md462"></a>
 Maintenance</h1>
 <p>Documentation should be regenerated after changes to the production or testing source code.</p>
 <p>Doxygen output is derived from the current source implementation and its comments.</p>
