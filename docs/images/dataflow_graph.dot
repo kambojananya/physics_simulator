@@ -57,6 +57,7 @@ digraph DataFlow {
     Entry -> N8 [label="velocity"];
     Entry -> N10 [label="velocity"];
     Entry -> N12 [label="velocity"];
+    Entry -> N14 [label="velocity"];
 
     N5 -> N6 [label="position"];
     N5 -> N8 [label="position, time, steps"];

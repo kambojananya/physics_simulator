@@ -1,0 +1,54 @@
+digraph Slice {
+graph [rankdir=TB, bgcolor="white", labelloc=t,
+label="S1 - Landing Time", fontsize=18, fontname="Arial"];
+node [shape=box, style="rounded,filled",
+fontname="Arial", fontsize=10];
+edge [fontname="Arial", fontsize=9];
+Entry [label="Input: height, velocity", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N1 [label="N1-N4: Validate inputs", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N5a [label="N5a: Initialize dt, g, position", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N5b [label="N5b: time = 0", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N5c [label="N5c: steps = 0", fillcolor="#EEEEEE", fontcolor="#888888", style="rounded,filled,dashed"];
+N6 [label="N6-N7: Ground and velocity checks", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N9 [label="N9: Enter loop", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N10 [label="N10: Calculate nextPosition", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N11 [label="N11: Ground reached?", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N12a [label="N12a: Calculate remaining", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N12b [label="N12b: Update final time", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N12c [label="N12c: Update final velocity", fillcolor="#EEEEEE", fontcolor="#888888", style="rounded,filled,dashed"];
+N12d [label="N12d: Set position = 0", fillcolor="#EEEEEE", fontcolor="#888888", style="rounded,filled,dashed"];
+N12e [label="N12e: Increment steps", fillcolor="#EEEEEE", fontcolor="#888888", style="rounded,filled,dashed"];
+N14a [label="N14a: Update position", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N14b [label="N14b: Update velocity", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N14c [label="N14c: Update time", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N14d [label="N14d: Increment steps", fillcolor="#EEEEEE", fontcolor="#888888", style="rounded,filled,dashed"];
+N8 [label="N8: Immediate return\nSelected output: time", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+N13 [label="N13: Final return\nSelected output: time", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+Exit [label="Common exit", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+Error [label="Throw invalid_argument", fillcolor="#DBEAFE", fontcolor="#111111", style="rounded,filled"];
+Entry -> N1 [label=""];
+N1 -> N5a [label="Valid"];
+N1 -> Error [label="Invalid"];
+Error -> Exit [label=""];
+N5a -> N5b [label=""];
+N5b -> N5c [label=""];
+N5c -> N6 [label=""];
+N6 -> N8 [label="Immediate"];
+N8 -> Exit [label=""];
+N6 -> N9 [label="Simulate"];
+N9 -> N10 [label=""];
+N10 -> N11 [label=""];
+N11 -> N12a [label="Landing"];
+N12a -> N12b [label=""];
+N12b -> N12c [label=""];
+N12c -> N12d [label=""];
+N12d -> N12e [label=""];
+N12e -> N13 [label=""];
+N13 -> Exit [label=""];
+N11 -> N14a [label="Continue"];
+N14a -> N14b [label=""];
+N14b -> N14c [label=""];
+N14c -> N14d [label=""];
+N14d -> N9 [label="Repeat"];
+Legend [shape=note, fillcolor="white", label="Highlighted: retained statement group\nGray: irrelevant to selected output\nArrows: grouped control flow"];
+}

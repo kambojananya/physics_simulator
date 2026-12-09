@@ -17,9 +17,10 @@ var searchData=
   ['number_20lines_14',['5. Equivalence Class Number Lines',['../md_testing_2black__box_2equivalence__class.html#autotoc_md81',1,'']]],
   ['numbered_20source_20code_15',['7. Numbered Source Code',['../md_testing_2white__box_2path__testing.html#autotoc_md299',1,'']]],
   ['numbered_20source_20nodes_16',['8. Numbered Source Nodes',['../md_testing_2white__box_2dataflow__testing.html#autotoc_md249',1,'']]],
-  ['numerical_20integration_17',['numerical integration',['../index.html#autotoc_md357',1,'Numerical Integration'],['../md_docs_2use__cases.html#autotoc_md435',1,'UC06 - Perform Numerical Integration']]],
-  ['numerical_20overflow_18',['EUC04 - Handle Numerical Overflow',['../md_docs_2use__cases.html#autotoc_md447',1,'']]],
-  ['numerical_20precision_19',['numerical precision',['../md_testing_2black__box_2equivalence__class.html#autotoc_md106',1,'12.6 Numerical Precision'],['../md_testing_2black__box_2decision__table.html#autotoc_md64',1,'14.5 Numerical Precision'],['../md_testing_2black__box_2boundary__value.html#autotoc_md23',1,'Numerical Precision']]],
-  ['numerical_20test_20oracle_20',['Numerical Test Oracle',['../md_testing_2oop_2unit_2unit__testing.html#autotoc_md225',1,'']]],
-  ['numerical_20tolerances_21',['Numerical Tolerances',['../md_testing_2white__box_2dataflow__testing.html#autotoc_md281',1,'']]]
+  ['numbered_20statement_20groups_17',['9. Numbered Statement Groups',['../md_testing_2white__box_2slice__testing.html#autotoc_md352',1,'']]],
+  ['numerical_20integration_18',['numerical integration',['../index.html#autotoc_md417',1,'Numerical Integration'],['../md_docs_2use__cases.html#autotoc_md495',1,'UC06 - Perform Numerical Integration']]],
+  ['numerical_20overflow_19',['EUC04 - Handle Numerical Overflow',['../md_docs_2use__cases.html#autotoc_md507',1,'']]],
+  ['numerical_20precision_20',['numerical precision',['../md_testing_2black__box_2equivalence__class.html#autotoc_md106',1,'12.6 Numerical Precision'],['../md_testing_2black__box_2decision__table.html#autotoc_md64',1,'14.5 Numerical Precision'],['../md_testing_2black__box_2boundary__value.html#autotoc_md23',1,'Numerical Precision']]],
+  ['numerical_20test_20oracle_21',['Numerical Test Oracle',['../md_testing_2oop_2unit_2unit__testing.html#autotoc_md225',1,'']]],
+  ['numerical_20tolerances_22',['Numerical Tolerances',['../md_testing_2white__box_2dataflow__testing.html#autotoc_md281',1,'']]]
 ];

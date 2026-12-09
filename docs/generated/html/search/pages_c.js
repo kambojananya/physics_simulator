@@ -1,7 +1,7 @@
 var searchData=
 [
   ['simulator_0',['Physics Simulator',['../index.html',1,'']]],
-  ['slice_20testing_1',['Slice Testing',['../md_testing_2white__box_2slice__testing.html',1,'']]],
+  ['slice_20testing_1',['Backward Slice Testing',['../md_testing_2white__box_2slice__testing.html',1,'']]],
   ['software_20documentation_2',['Software Documentation',['../md_docs_2documentation.html',1,'']]],
   ['software_20packaging_20and_20distribution_3',['Software Packaging and Distribution',['../md_packaging_2packaging.html',1,'']]],
   ['special_20case_20testing_4',['Special Case Testing',['../md_testing_2black__box_2special__cases.html',1,'']]],
