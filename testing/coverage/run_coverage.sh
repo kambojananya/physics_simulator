@@ -31,6 +31,7 @@ find "$BUILD_DIR" -name '*.gcda' -delete
 echo "===== RUNNING TESTS ====="
 
 ctest --test-dir "$BUILD_DIR" \
+    --no-tests=error \
     --output-on-failure \
     2>&1 | tee "$REPORT_DIR/test_results.txt"
 
@@ -45,6 +46,18 @@ gcovr \
     --print-summary \
     --txt "$REPORT_DIR/coverage_summary.txt" \
     2>&1 | tee "$REPORT_DIR/coverage_metrics.txt"
+
+echo "===== ADJUSTED GCOVR COVERAGE ====="
+
+gcovr \
+    --root . \
+    --object-directory "$BUILD_DIR" \
+    --filter '^(Simulator|Integrator|main)\.cpp$' \
+    --filter '^(Simulator|Integrator)\.hpp$' \
+    --exclude-unreachable-branches \
+    --exclude-throw-branches \
+    --print-summary \
+    2>&1 | tee "$REPORT_DIR/adjusted_coverage_metrics.txt"
 
 echo "===== GCOVR HTML REPORT ====="
 

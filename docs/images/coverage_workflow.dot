@@ -1,0 +1,78 @@
+digraph CoverageWorkflow {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="Code Coverage Testing Workflow",
+        fontname="Arial",
+        fontsize=18
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [fontname="Arial", fontsize=10];
+
+    Source [label="Production source code"];
+    Configure [label="CMake\nENABLE_COVERAGE=ON"];
+    Build [label="GCC instrumented Debug build"];
+    Reset [label="Reset previous execution counters"];
+    Tests [label="CTest\nExecute complete regression suite"];
+    Counters [label="GCNO and GCDA coverage data"];
+
+    GCOVR [
+        label="GCOVR\nStandard coverage report",
+        fillcolor="#DBEAFE"
+    ];
+
+    Adjusted [
+        label="Adjusted GCOVR\nExclude throw branches",
+        fillcolor="#CCFBF1"
+    ];
+
+    LCOV [
+        label="LCOV and GENHTML\nCoverage collection and HTML",
+        fillcolor="#F3E8FF"
+    ];
+
+    Analysis [label="Analyze uncovered behaviour"];
+
+    Decision [
+        shape=diamond,
+        label="Meaningful untested\nbehaviour identified?"
+    ];
+
+    Improve [
+        label="Design targeted additional tests",
+        fillcolor="#FEF3C7"
+    ];
+
+    Final [
+        label="Retain final coverage evidence",
+        fillcolor="#DCFCE7"
+    ];
+
+    Source -> Configure;
+    Configure -> Build;
+    Build -> Reset;
+    Reset -> Tests;
+    Tests -> Counters;
+
+    Counters -> GCOVR;
+    Counters -> Adjusted;
+    Counters -> LCOV;
+
+    GCOVR -> Analysis;
+    Adjusted -> Analysis;
+    LCOV -> Analysis;
+
+    Analysis -> Decision;
+    Decision -> Improve [label="Yes"];
+    Improve -> Build [label="Repeat"];
+    Decision -> Final [label="No"];
+}

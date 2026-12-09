@@ -1,15 +1,15 @@
 Found 4 entries.
 Found common filename prefix "/"
 Generating output.
-Processing file /project/main.cpp
-  lines=103 hit=100 functions=6 hit=6 branches=220 hit=128
-Processing file /project/Integrator.cpp
-  lines=22 hit=22 functions=4 hit=4 branches=12 hit=9
 Processing file /project/Integrator.hpp
   lines=1 hit=1 functions=2 hit=1
 Processing file /project/Simulator.cpp
-  lines=98 hit=92 functions=13 hit=13 branches=92 hit=56
+  lines=81 hit=81 functions=13 hit=13 branches=92 hit=75
+Processing file /project/main.cpp
+  lines=80 hit=80 functions=6 hit=6 branches=220 hit=134
+Processing file /project/Integrator.cpp
+  lines=16 hit=16 functions=4 hit=4 branches=12 hit=9
 Overall coverage rate:
-  lines......: 96.0% (215 of 224 lines)
+  lines......: 100.0% (178 of 178 lines)
   functions......: 96.0% (24 of 25 functions)
-  branches......: 59.6% (193 of 324 branches)
+  branches......: 67.3% (218 of 324 branches)

@@ -26,7 +26,7 @@ test 154
 154: [----------] Global test environment tear-down
 154: [==========] 1 test from 1 test suite ran. (0 ms total)
 154: [  PASSED  ] 1 test.
- 1/14 Test #154: CoverageTesting.CV01_InvalidCoefficient .......   Passed    0.00 sec
+ 1/14 Test #154: CoverageTesting.CV01_InvalidCoefficient .......   Passed    0.01 sec
 test 155
       Start 155: CoverageTesting.CV02_ZeroDensity
 
@@ -45,7 +45,7 @@ test 155
 155: [----------] Global test environment tear-down
 155: [==========] 1 test from 1 test suite ran. (0 ms total)
 155: [  PASSED  ] 1 test.
- 2/14 Test #155: CoverageTesting.CV02_ZeroDensity ..............   Passed    0.00 sec
+ 2/14 Test #155: CoverageTesting.CV02_ZeroDensity ..............   Passed    0.01 sec
 test 156
       Start 156: CoverageTesting.CV03_InfiniteDensity
 
@@ -64,7 +64,7 @@ test 156
 156: [----------] Global test environment tear-down
 156: [==========] 1 test from 1 test suite ran. (0 ms total)
 156: [  PASSED  ] 1 test.
- 3/14 Test #156: CoverageTesting.CV03_InfiniteDensity ..........   Passed    0.00 sec
+ 3/14 Test #156: CoverageTesting.CV03_InfiniteDensity ..........   Passed    0.01 sec
 test 157
       Start 157: CoverageTesting.CV04_InvalidDragVelocity
 
@@ -83,7 +83,7 @@ test 157
 157: [----------] Global test environment tear-down
 157: [==========] 1 test from 1 test suite ran. (0 ms total)
 157: [  PASSED  ] 1 test.
- 4/14 Test #157: CoverageTesting.CV04_InvalidDragVelocity ......   Passed    0.00 sec
+ 4/14 Test #157: CoverageTesting.CV04_InvalidDragVelocity ......   Passed    0.01 sec
 test 158
       Start 158: CoverageTesting.CV05_InvalidPosition
 
@@ -102,7 +102,7 @@ test 158
 158: [----------] Global test environment tear-down
 158: [==========] 1 test from 1 test suite ran. (0 ms total)
 158: [  PASSED  ] 1 test.
- 5/14 Test #158: CoverageTesting.CV05_InvalidPosition ..........   Passed    0.00 sec
+ 5/14 Test #158: CoverageTesting.CV05_InvalidPosition ..........   Passed    0.01 sec
 test 159
       Start 159: CoverageTesting.CV06_InfiniteTimeStep
 
@@ -121,7 +121,7 @@ test 159
 159: [----------] Global test environment tear-down
 159: [==========] 1 test from 1 test suite ran. (0 ms total)
 159: [  PASSED  ] 1 test.
- 6/14 Test #159: CoverageTesting.CV06_InfiniteTimeStep .........   Passed    0.00 sec
+ 6/14 Test #159: CoverageTesting.CV06_InfiniteTimeStep .........   Passed    0.01 sec
 test 160
       Start 160: CoverageTesting.CV07_ExcessiveTimeStep
 
@@ -140,7 +140,7 @@ test 160
 160: [----------] Global test environment tear-down
 160: [==========] 1 test from 1 test suite ran. (0 ms total)
 160: [  PASSED  ] 1 test.
- 7/14 Test #160: CoverageTesting.CV07_ExcessiveTimeStep ........   Passed    0.00 sec
+ 7/14 Test #160: CoverageTesting.CV07_ExcessiveTimeStep ........   Passed    0.01 sec
 test 161
       Start 161: CoverageTesting.CV08_InvalidInitialVelocity
 
@@ -159,7 +159,7 @@ test 161
 161: [----------] Global test environment tear-down
 161: [==========] 1 test from 1 test suite ran. (0 ms total)
 161: [  PASSED  ] 1 test.
- 8/14 Test #161: CoverageTesting.CV08_InvalidInitialVelocity ...   Passed    0.00 sec
+ 8/14 Test #161: CoverageTesting.CV08_InvalidInitialVelocity ...   Passed    0.01 sec
 test 162
       Start 162: CoverageTesting.CV09_InvalidAcceleration
 
@@ -178,7 +178,7 @@ test 162
 162: [----------] Global test environment tear-down
 162: [==========] 1 test from 1 test suite ran. (0 ms total)
 162: [  PASSED  ] 1 test.
- 9/14 Test #162: CoverageTesting.CV09_InvalidAcceleration ......   Passed    0.00 sec
+ 9/14 Test #162: CoverageTesting.CV09_InvalidAcceleration ......   Passed    0.01 sec
 test 163
       Start 163: CoverageTesting.CV10_InvalidQuadratic
 
@@ -197,7 +197,7 @@ test 163
 163: [----------] Global test environment tear-down
 163: [==========] 1 test from 1 test suite ran. (0 ms total)
 163: [  PASSED  ] 1 test.
-10/14 Test #163: CoverageTesting.CV10_InvalidQuadratic .........   Passed    0.00 sec
+10/14 Test #163: CoverageTesting.CV10_InvalidQuadratic .........   Passed    0.01 sec
 test 164
       Start 164: CoverageTesting.CV11_DisplacementOverflow
 
@@ -216,7 +216,7 @@ test 164
 164: [----------] Global test environment tear-down
 164: [==========] 1 test from 1 test suite ran. (0 ms total)
 164: [  PASSED  ] 1 test.
-11/14 Test #164: CoverageTesting.CV11_DisplacementOverflow .....   Passed    0.00 sec
+11/14 Test #164: CoverageTesting.CV11_DisplacementOverflow .....   Passed    0.01 sec
 test 165
       Start 165: CoverageSystemTesting.CV12
 
@@ -228,7 +228,7 @@ test 165
 165: -- Output:
 165: Error: Invalid numeric input
 165: -- System test PASSED
-12/14 Test #165: CoverageSystemTesting.CV12 ....................   Passed    0.01 sec
+12/14 Test #165: CoverageSystemTesting.CV12 ....................   Passed    0.03 sec
 test 166
       Start 166: CoverageSystemTesting.CV13
 
@@ -240,7 +240,7 @@ test 166
 166: -- Output:
 166: Error: Invalid numeric input
 166: -- System test PASSED
-13/14 Test #166: CoverageSystemTesting.CV13 ....................   Passed    0.01 sec
+13/14 Test #166: CoverageSystemTesting.CV13 ....................   Passed    0.03 sec
 test 167
       Start 167: CoverageSystemTesting.CV14
 
@@ -266,11 +266,11 @@ help" "-P" "/project/testing/coverage/../system/system_test.cmake"
 167: integrate method velocity acceleration quadratic duration
 167: help
 167: -- System test PASSED
-14/14 Test #167: CoverageSystemTesting.CV14 ....................   Passed    0.01 sec
+14/14 Test #167: CoverageSystemTesting.CV14 ....................   Passed    0.02 sec
 
 100% tests passed, 0 tests failed out of 14
 
 Label Time Summary:
-coverage    =   0.05 sec*proc (14 tests)
+coverage    =   0.15 sec*proc (14 tests)
 
-Total Test time (real) =   0.07 sec
+Total Test time (real) =   0.19 sec
