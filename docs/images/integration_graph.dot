@@ -1,0 +1,116 @@
+digraph IntegrationGraph {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="Physics Simulator - Integration Testing",
+        fontname="Arial",
+        fontsize=18
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    Driver [
+        label="Google Test Driver\nIntegrationTesting",
+        fillcolor="#F3E8FF"
+    ];
+
+    Motion [
+        label="Simulator::calculateMotionStep()",
+        fillcolor="#DBEAFE"
+    ];
+
+    Landing [
+        label="Simulator::simulateLanding()",
+        fillcolor="#DBEAFE"
+    ];
+
+    Drag [
+        label="Simulator::calculateDrag()",
+        fillcolor="#CCFBF1"
+    ];
+
+    Acceleration [
+        label="Simulator::calculateAcceleration()",
+        fillcolor="#CCFBF1"
+    ];
+
+    Cannonball [
+        label="Cannonball\nMass and radius",
+        fillcolor="#FEF3C7"
+    ];
+
+    Area [
+        label="Cannonball::getArea()\nArea = pi * radius^2",
+        fillcolor="#FEF3C7"
+    ];
+
+    Mass [
+        label="Cannonball::getMass()",
+        fillcolor="#FEF3C7"
+    ];
+
+    Access [
+        label="Simulator::getCannonball()"
+    ];
+
+    Driver -> Access [label="IT01, IT03"];
+    Driver -> Drag [label="IT01-IT03, IT08"];
+    Driver -> Acceleration [label="IT03"];
+    Driver -> Motion [label="IT04-IT10"];
+    Driver -> Landing [label="IT10"];
+
+    Access -> Cannonball [
+        label="Returns const reference",
+        style=dashed
+    ];
+
+    Motion -> Drag [
+        label="Calculate signed drag"
+    ];
+
+    Motion -> Mass [
+        label="Retrieve mass"
+    ];
+
+    Motion -> Acceleration [
+        label="Pass mass, force, drag"
+    ];
+
+    Drag -> Area [
+        label="Retrieve cross-sectional area"
+    ];
+
+    Area -> Cannonball [
+        label="Uses radius",
+        style=dashed
+    ];
+
+    Mass -> Cannonball [
+        label="Uses stored mass",
+        style=dashed
+    ];
+
+    Motion -> Landing [
+        label="IT10: Compare results\nNot a function call",
+        dir=none,
+        style=dashed,
+        color="#2563EB"
+    ];
+
+    Legend [
+        shape=note,
+        label="Solid arrows: function calls\nDashed arrows: data or comparison relationship"
+    ];
+}
