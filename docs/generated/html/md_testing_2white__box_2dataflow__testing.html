@@ -93,8 +93,8 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2dataflow__test
   <div class="headertitle"><div class="title">Data-flow Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md239"></a> </p>
-<h1><a class="anchor" id="autotoc_md240"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md471"></a> </p>
+<h1><a class="anchor" id="autotoc_md472"></a>
 1. Introduction</h1>
 <p>Data-flow Testing is a white-box testing technique that examines how variables are defined, used, redefined and propagated through a program.</p>
 <p>Unlike Path Testing, which focuses on execution paths, Data-flow Testing focuses on the relationships between variable definitions and their subsequent uses.</p>
@@ -107,17 +107,17 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2dataflow__test
 <li>Incorrect loop-carried values.</li>
 <li>Incorrect values returned to the caller.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md241"></a>
+<h1><a class="anchor" id="autotoc_md473"></a>
 2. Function Under Test</h1>
 <p><code>Simulator::simulateLanding(height, velocity)</code></p>
-<h2><a class="anchor" id="autotoc_md242"></a>
+<h2><a class="anchor" id="autotoc_md474"></a>
 Source Code</h2>
 <ul>
 <li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
 <li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
 </ul>
 <p>The function was selected because it contains input definitions, predicate uses, computational uses, repeated variable redefinitions and multiple output paths.</p>
-<h1><a class="anchor" id="autotoc_md243"></a>
+<h1><a class="anchor" id="autotoc_md475"></a>
 3. Objectives</h1>
 <p>Verify that:</p>
 <ul>
@@ -128,7 +128,7 @@ Source Code</h2>
 <li>Variables are correctly updated during landing.</li>
 <li>Final definitions reach the returned result.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md244"></a>
+<h1><a class="anchor" id="autotoc_md476"></a>
 4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -164,7 +164,7 @@ Source Code</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">Only feasible definition-use associations are considered.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md245"></a>
+<h1><a class="anchor" id="autotoc_md477"></a>
 5. Terminology</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -186,7 +186,7 @@ Source Code</h2>
 </table>
 <p>For example: </p><pre class="fragment">time += dt
 </pre><p> This statement uses the existing values of time and dt before defining a new value of time.</p>
-<h1><a class="anchor" id="autotoc_md246"></a>
+<h1><a class="anchor" id="autotoc_md478"></a>
 6. Data-flow Coverage Criteria</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -202,13 +202,13 @@ Source Code</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">All-DU-paths   </td><td class="markdownTableBodyNone">Every feasible definition-clear DU path under the selected path convention is exercised.   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md247"></a>
+<h2><a class="anchor" id="autotoc_md479"></a>
 6.1 Selected Criterion</h2>
 <p>The test design targets All-uses coverage.</p>
 <p>The analysis considers reachable definitions and their computational and predicate uses within the selected function-level abstraction.</p>
 <p>All-DU-paths is not selected because exhaustive definition-clear path testing requires a more detailed analysis of feasible paths and loops.</p>
 <p>Coverage is evaluated through source inspection and test-path reasoning rather than independent runtime data-flow instrumentation.</p>
-<h1><a class="anchor" id="autotoc_md248"></a>
+<h1><a class="anchor" id="autotoc_md480"></a>
 7. Variables Under Analysis</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -233,7 +233,7 @@ Source Code</h2>
 <td class="markdownTableBodyNone">remaining   </td><td class="markdownTableBodyNone">const double   </td><td class="markdownTableBodyNone">Duration of the final shortened step   </td></tr>
 </table>
 <p>The return structure contains the final values of time, velocity, position and steps.</p>
-<h1><a class="anchor" id="autotoc_md249"></a>
+<h1><a class="anchor" id="autotoc_md481"></a>
 8. Numbered Source Nodes</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -275,7 +275,7 @@ Source Code</h2>
 <ul>
 <li><a class="el" href="md_testing_2white__box_2path__testing.html">Basis Path Testing analysis</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md250"></a>
+<h1><a class="anchor" id="autotoc_md482"></a>
 9. Definition-Use Table</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -315,7 +315,7 @@ Source Code</h2>
 </table>
 <p>Predicate uses are associated with outgoing True and False edges.</p>
 <p>N12 and N14 contain several individual statements. Uses and definitions within these nodes follow the original source-code statement order.</p>
-<h1><a class="anchor" id="autotoc_md251"></a>
+<h1><a class="anchor" id="autotoc_md483"></a>
 10. Data-flow Graph</h1>
 <p><img src="../../docs/images/dataflow_graph.png" alt="Data-flow dependencies of simulateLanding" class="inline"/></p>
 <ul>
@@ -324,38 +324,38 @@ Source Code</h2>
 <p>The graph represents definition-use dependencies, including initialization, computation, loop-carried definitions and final output propagation.</p>
 <p>Arrows represent data dependencies rather than ordinary control-flow transfers.</p>
 <p>The control-flow structure is described separately in the Basis Path Testing analysis.</p>
-<h1><a class="anchor" id="autotoc_md252"></a>
+<h1><a class="anchor" id="autotoc_md484"></a>
 11. Computational and Predicate Use Examples</h1>
-<h2><a class="anchor" id="autotoc_md253"></a>
+<h2><a class="anchor" id="autotoc_md485"></a>
 11.1 Definition</h2>
 <pre class="fragment">double position = height;
 </pre><p> The variable position is defined using height.</p>
-<h2><a class="anchor" id="autotoc_md254"></a>
+<h2><a class="anchor" id="autotoc_md486"></a>
 11.2 Computational Use</h2>
 <pre class="fragment">nextPosition = position
                + velocity * dt
                - 0.5 * g * dt * dt;
 </pre><p> The variables position, velocity, dt and g are computationally used.</p>
 <p>The variable nextPosition is defined.</p>
-<h2><a class="anchor" id="autotoc_md255"></a>
+<h2><a class="anchor" id="autotoc_md487"></a>
 11.3 Predicate Use</h2>
 <pre class="fragment">if (nextPosition &lt;= 0.0)
 </pre><p> The value of nextPosition determines whether the simulation has reached the ground.</p>
-<h2><a class="anchor" id="autotoc_md256"></a>
+<h2><a class="anchor" id="autotoc_md488"></a>
 11.4 Redefinition</h2>
 <pre class="fragment">position = nextPosition;
 </pre><p> The previous definition of position is replaced by the calculated nextPosition.</p>
-<h2><a class="anchor" id="autotoc_md257"></a>
+<h2><a class="anchor" id="autotoc_md489"></a>
 11.5 Read-Modify-Write</h2>
 <pre class="fragment">velocity -= g * dt;
 time += dt;
 ++steps;
 </pre><p> Each statement uses the existing variable value before defining its replacement.</p>
-<h2><a class="anchor" id="autotoc_md258"></a>
+<h2><a class="anchor" id="autotoc_md490"></a>
 11.6 Final Result Propagation</h2>
 <pre class="fragment">return {time, velocity, position, steps};
 </pre><p> The final definitions of the four variables reach the returned <a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a> structure.</p>
-<h1><a class="anchor" id="autotoc_md259"></a>
+<h1><a class="anchor" id="autotoc_md491"></a>
 12. Principal Definition-Use Associations</h1>
 <p>The following associations preserve the original DU identifiers used in the test design.</p>
 <table class="markdownTable">
@@ -404,7 +404,7 @@ time += dt;
 </table>
 <p>These principal associations capture the major data propagation scenarios of the simulation.</p>
 <p>The expanded associations below account for additional reachable uses.</p>
-<h1><a class="anchor" id="autotoc_md260"></a>
+<h1><a class="anchor" id="autotoc_md492"></a>
 13. Additional DU Associations</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -452,7 +452,7 @@ time += dt;
 <p>Multiple uses of the same definition within one numbered node are grouped at node level.</p>
 <p>For example, the repeated use of velocity inside the square-root expression at N12 is represented by its association with N12.</p>
 <p>The analysis does not claim statement-level or expression-level exhaustive DU coverage.</p>
-<h1><a class="anchor" id="autotoc_md261"></a>
+<h1><a class="anchor" id="autotoc_md493"></a>
 14. Predicate-Use Edge Coverage</h1>
 <p>The following table distinguishes the outgoing edges associated with each p-use.</p>
 <table class="markdownTable">
@@ -481,9 +481,9 @@ time += dt;
 </table>
 <p>All ten listed predicate-use edges have representative test cases.</p>
 <p>This is a source-level mapping of feasible predicate uses, not an instrumented coverage report.</p>
-<h1><a class="anchor" id="autotoc_md262"></a>
+<h1><a class="anchor" id="autotoc_md494"></a>
 15. Definition-Clear Paths</h1>
-<h2><a class="anchor" id="autotoc_md263"></a>
+<h2><a class="anchor" id="autotoc_md495"></a>
 15.1 Initial Position to First Calculation</h2>
 <p>Variable: </p><pre class="fragment">position
 </pre><p> Definition: </p><pre class="fragment">N5
@@ -491,7 +491,7 @@ time += dt;
 </pre><p> Definition-clear path: </p><pre class="fragment">N5 -&gt; N6 -&gt; N9 -&gt; N10
 </pre><p> Representative test: </p><pre class="fragment">DF05
 </pre><p> There is no intervening redefinition of position before its first computational use.</p>
-<h2><a class="anchor" id="autotoc_md264"></a>
+<h2><a class="anchor" id="autotoc_md496"></a>
 15.2 Initial Velocity to Immediate Return</h2>
 <p>Variable: </p><pre class="fragment">velocity
 </pre><p> Definition: </p><pre class="fragment">Entry
@@ -499,7 +499,7 @@ time += dt;
 </pre><p> Definition-clear path: </p><pre class="fragment">Entry -&gt; N1 -&gt; N3 -&gt; N5
       -&gt; N6 -&gt; N7 -&gt; N8
 </pre><p> Representative test: </p><pre class="fragment">DF03
-</pre> <h2><a class="anchor" id="autotoc_md265"></a>
+</pre> <h2><a class="anchor" id="autotoc_md497"></a>
 15.3 Loop-Carried Position</h2>
 <p>Variable: </p><pre class="fragment">position
 </pre><p> Definition: </p><pre class="fragment">N14
@@ -507,7 +507,7 @@ time += dt;
 </pre><p> Definition-clear path: </p><pre class="fragment">N14 -&gt; N9 -&gt; N10
 </pre><p> Representative test: </p><pre class="fragment">DF06
 </pre><p> The newly defined position is used during the following iteration.</p>
-<h2><a class="anchor" id="autotoc_md266"></a>
+<h2><a class="anchor" id="autotoc_md498"></a>
 15.4 Loop-Carried Time</h2>
 <p>Variable: </p><pre class="fragment">time
 </pre><p> Definition: </p><pre class="fragment">N14
@@ -515,7 +515,7 @@ time += dt;
 </pre><p> Definition-clear path: </p><pre class="fragment">N14 -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N14
 </pre><p> Representative test: </p><pre class="fragment">DF07
 </pre><p> The earlier time definition reaches the next read-modify-write operation before a new time value is assigned.</p>
-<h2><a class="anchor" id="autotoc_md267"></a>
+<h2><a class="anchor" id="autotoc_md499"></a>
 15.5 Final Landing Position</h2>
 <p>Variable: </p><pre class="fragment">position
 </pre><p> Definition: </p><pre class="fragment">N12
@@ -523,7 +523,7 @@ time += dt;
 </pre><p> Definition-clear path: </p><pre class="fragment">N12 -&gt; N13
 </pre><p> Representative test: </p><pre class="fragment">DF08
 </pre><p> The final position of zero reaches the returned <a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a> structure.</p>
-<h1><a class="anchor" id="autotoc_md268"></a>
+<h1><a class="anchor" id="autotoc_md500"></a>
 16. Loop-Carried Definitions</h1>
 <p>During each normal simulation step, N14 updates the following variables: </p><pre class="fragment">position
 velocity
@@ -545,7 +545,7 @@ steps
 <p>DF06 examines one normal step followed by a final landing step.</p>
 <p>DF07 examines repeated normal steps and loop-carried redefinitions.</p>
 <p>DF08 examines propagation of loop definitions into the final landing result.</p>
-<h1><a class="anchor" id="autotoc_md269"></a>
+<h1><a class="anchor" id="autotoc_md501"></a>
 17. Test Case Derivation</h1>
 <p>Test cases are selected to exercise different definition-use scenarios.</p>
 <table class="markdownTable">
@@ -569,7 +569,7 @@ steps
 <td class="markdownTableBodyNone">DF08   </td><td class="markdownTableBodyRight">20   </td><td class="markdownTableBodyRight">-10   </td><td class="markdownTableBodyNone">Final definitions reach returned output   </td></tr>
 </table>
 <p>Each test is selected according to its data-flow objective rather than solely its input classification.</p>
-<h1><a class="anchor" id="autotoc_md270"></a>
+<h1><a class="anchor" id="autotoc_md502"></a>
 18. Principal DU Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -594,7 +594,7 @@ steps
 <p>Additional associations DU21-DU39 are mapped individually in Section 13.</p>
 <p>The matrix lists source-level associations expected to be exercised by the selected test cases.</p>
 <p>The tests verify returned behaviour rather than directly recording runtime DU traces.</p>
-<h1><a class="anchor" id="autotoc_md271"></a>
+<h1><a class="anchor" id="autotoc_md503"></a>
 19. Mathematical Test Oracle</h1>
 <p>For constant gravitational acceleration: </p><pre class="fragment">p(t) = h + v0*t - 0.5*g*t^2
 
@@ -606,18 +606,18 @@ vf = -sqrt(v0^2 + 2*g*h)
 </pre><p> For the selected non-immediate trajectories: </p><pre class="fragment">Expected steps = ceil(t / 0.01)
 </pre><p> The immediate-return scenario has zero simulation steps and preserves the initial non-positive velocity.</p>
 <p>The mathematical oracle is independent of the iterative simulation algorithm.</p>
-<h1><a class="anchor" id="autotoc_md272"></a>
+<h1><a class="anchor" id="autotoc_md504"></a>
 20. Worked Data-flow Example</h1>
 <p>Consider DF06: </p><pre class="fragment">Initial height = 0.001 m
 Initial velocity = 0 m/s
 dt = 0.01 seconds
 g = 9.81 m/s^2
-</pre> <h2><a class="anchor" id="autotoc_md273"></a>
+</pre> <h2><a class="anchor" id="autotoc_md505"></a>
 Initial Definitions at N5</h2>
 <pre class="fragment">position = 0.001
 time = 0
 steps = 0
-</pre> <h2><a class="anchor" id="autotoc_md274"></a>
+</pre> <h2><a class="anchor" id="autotoc_md506"></a>
 First Iteration at N10</h2>
 <pre class="fragment">nextPosition = 0.001
                + 0 * 0.01
@@ -626,13 +626,13 @@ First Iteration at N10</h2>
              = 0.0005095 m
 </pre><p> The predicted position is positive.</p>
 <p>N11 therefore selects the continuation edge.</p>
-<h2><a class="anchor" id="autotoc_md275"></a>
+<h2><a class="anchor" id="autotoc_md507"></a>
 Redefinitions at N14</h2>
 <pre class="fragment">position = 0.0005095 m
 velocity = -0.0981 m/s
 time = 0.01 seconds
 steps = 1
-</pre> <h2><a class="anchor" id="autotoc_md276"></a>
+</pre> <h2><a class="anchor" id="autotoc_md508"></a>
 Second Iteration at N10</h2>
 <p>The new definitions reach the next calculation. </p><pre class="fragment">nextPosition = 0.0005095
                - 0.0981 * 0.01
@@ -641,18 +641,18 @@ Second Iteration at N10</h2>
              = -0.000962 m
 </pre><p> The predicted position is negative.</p>
 <p>N11 selects the landing branch.</p>
-<h2><a class="anchor" id="autotoc_md277"></a>
+<h2><a class="anchor" id="autotoc_md509"></a>
 Final Definitions at N12</h2>
 <p>The exact remaining landing time is calculated.</p>
 <p>The final values of position, velocity, time and steps are updated.</p>
-<h2><a class="anchor" id="autotoc_md278"></a>
+<h2><a class="anchor" id="autotoc_md510"></a>
 Returned Result at N13</h2>
 <pre class="fragment">Landing time = sqrt(0.002 / 9.81)
 Landing velocity = -sqrt(0.01962)
 Position = 0
 Steps = 2
 </pre><p> This example demonstrates initial definitions, computational uses, predicate uses, loop-carried definitions and final output propagation.</p>
-<h1><a class="anchor" id="autotoc_md279"></a>
+<h1><a class="anchor" id="autotoc_md511"></a>
 21. Expected Test Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -677,7 +677,7 @@ Steps = 2
 <p>Invalid inputs must throw std::invalid_argument.</p>
 <p>DF06 additionally verifies that the landing time is greater than one normal time step and less than two normal time steps.</p>
 <p>DF07 additionally verifies that more than two simulation steps occur.</p>
-<h1><a class="anchor" id="autotoc_md280"></a>
+<h1><a class="anchor" id="autotoc_md512"></a>
 22. Test Implementation</h1>
 <p>Google Test is used to verify the results.</p>
 <p>The expectedTime and expectedVelocity helper functions calculate analytical reference values.</p>
@@ -689,7 +689,7 @@ Steps = 2
 <li>EXPECT_EQ for exact iteration counts.</li>
 <li>EXPECT_GT and EXPECT_LT for timing constraints.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md281"></a>
+<h2><a class="anchor" id="autotoc_md513"></a>
 Numerical Tolerances</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -701,19 +701,19 @@ Numerical Tolerances</h2>
 </table>
 <p>DF03 uses direct floating-point equality assertions for the immediate-return result.</p>
 <p>CTest registers the cases using the dataflow label and a timeout of 10 seconds.</p>
-<h2><a class="anchor" id="autotoc_md282"></a>
+<h2><a class="anchor" id="autotoc_md514"></a>
 Implementation Files</h2>
 <ul>
 <li><a href="dataflow_testing.cpp">Data-flow implementation</a></li>
 <li><a href="CMakeLists.txt">CMake configuration</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md283"></a>
+<h1><a class="anchor" id="autotoc_md515"></a>
 23. Test Execution</h1>
 <p>From the repository root: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build -L "^dataflow$" --output-on-failure
 </pre><p> Alternatively: </p><pre class="fragment">./build/testing/white_box/dataflow_testing_test
-</pre> <h1><a class="anchor" id="autotoc_md284"></a>
+</pre> <h1><a class="anchor" id="autotoc_md516"></a>
 24. Test Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -745,7 +745,7 @@ ctest --test-dir build -L "^dataflow$" --output-on-failure
 <p>The execution report confirms that all eight test cases passed.</p>
 <p>The DU associations are evaluated through analytical source-level mapping.</p>
 <p>They are not independent runtime measurements of data-flow coverage.</p>
-<h1><a class="anchor" id="autotoc_md285"></a>
+<h1><a class="anchor" id="autotoc_md517"></a>
 25. Coverage and Limitations</h1>
 <p>The test design addresses:</p>
 <ul>
@@ -768,7 +768,7 @@ ctest --test-dir build -L "^dataflow$" --output-on-failure
 <li>Passing the tests does not prove absence of every possible data-flow anomaly.</li>
 </ul>
 <p>The analysis complements Basis Path Testing and Backward Slice Testing.</p>
-<h1><a class="anchor" id="autotoc_md286"></a>
+<h1><a class="anchor" id="autotoc_md518"></a>
 26. Reference</h1>
 <p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Data-flow Testing. </p>
 </div></div><!-- contents -->

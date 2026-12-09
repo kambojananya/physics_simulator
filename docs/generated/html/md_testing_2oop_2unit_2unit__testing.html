@@ -93,96 +93,524 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2unit_2unit__testing.h
   <div class="headertitle"><div class="title">Object-Oriented Unit Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md215"></a> </p>
-<h1><a class="anchor" id="autotoc_md216"></a>
-Objective</h1>
-<p>Verify individual classes and object-oriented behaviour independently before integration testing.</p>
-<h1><a class="anchor" id="autotoc_md217"></a>
-Classes Under Test</h1>
+<div class="textblock"><p><a class="anchor" id="autotoc_md370"></a> </p>
+<h1><a class="anchor" id="autotoc_md371"></a>
+1. Introduction</h1>
+<p>Object-Oriented Unit Testing verifies individual classes, member functions, object state and object-oriented relationships.</p>
+<p>Unlike purely procedural unit testing, OOP testing also considers object invariants, encapsulation, composition, inheritance, abstraction, polymorphism and object lifetime.</p>
+<p>The selected classes are tested through their public interfaces and relevant type relationships.</p>
+<h1><a class="anchor" id="autotoc_md372"></a>
+2. Objectives</h1>
+<p>The objectives are to:</p>
 <ul>
-<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a></li>
-<li><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a></li>
-<li><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a></li>
-<li><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a></li>
-<li><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a></li>
-<li><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a></li>
+<li>Verify correct object initialization.</li>
+<li>Verify access to encapsulated object properties.</li>
+<li>Verify protection of object invariants.</li>
+<li>Verify composition relationships.</li>
+<li>Verify independent object state.</li>
+<li>Verify inheritance relationships.</li>
+<li>Verify abstract interface implementations.</li>
+<li>Verify runtime polymorphic behaviour.</li>
+<li>Verify numerical integration algorithms.</li>
+<li>Verify invalid integration input handling.</li>
+<li>Verify polymorphic ownership and replacement.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md218"></a>
-Test Cases</h1>
+<h1><a class="anchor" id="autotoc_md373"></a>
+3. Classes Under Test</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Test Objective   </th><th class="markdownTableHeadNone">Expected Result    </th></tr>
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Responsibility    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU01   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass accessor   </td><td class="markdownTableBodyNone">Correct mass    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>   </td><td class="markdownTableBodyNone">Encapsulates physical properties    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU02   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> radius accessor   </td><td class="markdownTableBodyNone">Correct radius    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>   </td><td class="markdownTableBodyNone">Contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> and provides physics operations    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU03   </td><td class="markdownTableBodyNone">Invalid mass   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone">Defines an abstract numerical integration interface    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU04   </td><td class="markdownTableBodyNone">Invalid radius   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>   </td><td class="markdownTableBodyNone">Implements midpoint integration    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU05   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> composition   </td><td class="markdownTableBodyNone">Correct contained object    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>   </td><td class="markdownTableBodyNone">Implements trapezoidal integration    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU06   </td><td class="markdownTableBodyNone">Independent objects   </td><td class="markdownTableBodyNone">Independent object state    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU07   </td><td class="markdownTableBodyNone">Midpoint inheritance   </td><td class="markdownTableBodyNone">Valid base-class relationship    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU08   </td><td class="markdownTableBodyNone">Trapezoid inheritance   </td><td class="markdownTableBodyNone">Valid base-class relationship    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU09   </td><td class="markdownTableBodyNone">Simpson inheritance   </td><td class="markdownTableBodyNone">Valid base-class relationship    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU10   </td><td class="markdownTableBodyNone">Midpoint polymorphism   </td><td class="markdownTableBodyNone">2.0    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU11   </td><td class="markdownTableBodyNone">Trapezoid polymorphism   </td><td class="markdownTableBodyNone">4.0    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU12   </td><td class="markdownTableBodyNone">Simpson polymorphism   </td><td class="markdownTableBodyNone">8/3    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU13   </td><td class="markdownTableBodyNone">Invalid integration limits   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OU14   </td><td class="markdownTableBodyNone">Empty callable   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OU15   </td><td class="markdownTableBodyNone">Runtime selection and object lifetime   </td><td class="markdownTableBodyNone">Correct polymorphic behaviour   </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyNone">Implements Simpson's integration rule   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md219"></a>
-Object-Oriented Concepts</h1>
-<h2><a class="anchor" id="autotoc_md220"></a>
-Encapsulation</h2>
-<p><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> attributes are private and accessed through public member functions.</p>
-<h2><a class="anchor" id="autotoc_md221"></a>
-Composition</h2>
-<p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.</p>
-<h2><a class="anchor" id="autotoc_md222"></a>
-Abstraction</h2>
-<p><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> defines a common abstract interface for numerical integration algorithms.</p>
-<h2><a class="anchor" id="autotoc_md223"></a>
-Inheritance</h2>
-<p>The three numerical integration classes derive from the <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> base class.</p>
-<h2><a class="anchor" id="autotoc_md224"></a>
-Polymorphism</h2>
-<p>Virtual functions allow different integration algorithms to execute through a common interface.</p>
-<h1><a class="anchor" id="autotoc_md225"></a>
-Numerical Test Oracle</h1>
-<p>For the function f(x) = x^2 over [0, 2]:</p>
+<h2><a class="anchor" id="autotoc_md374"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../../Simulator.cpp">Simulator.cpp</a></li>
+<li><a href="../../../Integrator.hpp">Integrator.hpp</a></li>
+<li><a href="../../../Integrator.cpp">Integrator.cpp</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md375"></a>
+4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Algorithm   </th><th class="markdownTableHeadRight">Expected Result    </th></tr>
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Midpoint   </td><td class="markdownTableBodyRight">2.0    </td></tr>
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass and radius are encapsulated.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Trapezoid   </td><td class="markdownTableBodyRight">4.0    </td></tr>
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Mass must be finite and within [5, 50] kg.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">8/3   </td></tr>
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">Radius must be finite and within [0.05, 0.50] metres.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Invalid cannonball construction throws std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">Each <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains its own <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">getCannonball provides a constant reference.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> is an abstract base class.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">Concrete integrators publicly inherit from <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Each concrete integrator overrides integrate.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">The base class has a virtual destructor.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">The integration callable must not be empty.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Both integration limits must be finite.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">Numerical integration uses a single interval.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A14   </td><td class="markdownTableBodyNone">Algorithm-specific approximations are expected.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">Invalid integration arguments throw std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A16   </td><td class="markdownTableBodyNone">Numerical comparisons use an absolute tolerance of 1e-9.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A17   </td><td class="markdownTableBodyNone">Tests use real production classes.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md226"></a>
-Execution</h1>
-<pre class="fragment">ctest --test-dir build -L "^oop-unit$" --output-on-failure
-</pre> <h1><a class="anchor" id="autotoc_md227"></a>
-Evidence</h1>
+<p>The numerical cannonball ranges are simulator design constraints.</p>
+<p>The <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface does not require the upper limit to be greater than the lower limit. The implementation validates finiteness and callable availability.</p>
+<h1><a class="anchor" id="autotoc_md376"></a>
+5. Object-Oriented Class Diagram</h1>
+<p><img src="../../../docs/images/oop_unit_uml.png" alt="Object-oriented class relationships" class="inline"/></p>
 <ul>
-<li><a href="test.cpp">Test implementation</a></li>
-<li><a href="test_results.txt">Test execution results</a></li>
+<li><a href="../../../docs/images/oop_unit_uml.dot">Graphviz source</a></li>
 </ul>
-<p>Total test cases: 15. </p>
+<p>The diagram illustrates composition between <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>, and inheritance between <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> and its concrete subclasses.</p>
+<p><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> also uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface for numerical displacement calculations.</p>
+<p>The diagram presents selected relationships and operations relevant to OOP testing.</p>
+<h1><a class="anchor" id="autotoc_md377"></a>
+6. Encapsulation Testing</h1>
+<p>Encapsulation protects object state by restricting direct access to internal attributes.</p>
+<p>The <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> class encapsulates its physical properties and provides public accessor methods.</p>
+<h2><a class="anchor" id="autotoc_md378"></a>
+6.1 Object Invariants</h2>
+<p>A class invariant is a condition that must remain satisfied for every successfully constructed object.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Attribute   </th><th class="markdownTableHeadNone">Invariant    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Mass   </td><td class="markdownTableBodyNone">Finite and within [5, 50] kg    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Radius   </td><td class="markdownTableBodyNone">Finite and within [0.05, 0.50] metres   </td></tr>
+</table>
+<p>The constructor rejects values that violate the permitted numerical intervals.</p>
+<h2><a class="anchor" id="autotoc_md379"></a>
+6.2 Selected Tests</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Input   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU01   </td><td class="markdownTableBodyNone">Mass 10, radius 0.1   </td><td class="markdownTableBodyNone">getMass returns 10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU02   </td><td class="markdownTableBodyNone">Mass 10, radius 0.2   </td><td class="markdownTableBodyNone">getRadius returns 0.2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU03   </td><td class="markdownTableBodyNone">Mass 0, radius 0.1   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU04   </td><td class="markdownTableBodyNone">Mass 10, radius -0.1   </td><td class="markdownTableBodyNone">Invalid argument exception   </td></tr>
+</table>
+<p>OU01 and OU02 verify correct initialization and access through public member functions.</p>
+<p>OU03 and OU04 verify rejection of selected invalid object states.</p>
+<p>The privacy of attributes is established through source-code inspection.</p>
+<p>The runtime tests verify observable behaviour associated with encapsulation rather than directly testing C++ access-control syntax.</p>
+<h1><a class="anchor" id="autotoc_md380"></a>
+7. Composition Testing</h1>
+<p>Composition represents a strong ownership relationship between objects.</p>
+<p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object as part of its internal state.</p>
+<h2><a class="anchor" id="autotoc_md381"></a>
+7.1 Composition Relationship</h2>
+<pre class="fragment">Simulator
+    |
+    | contains
+    v
+Cannonball
+</pre><p> The simulator provides controlled read access to the contained cannonball through getCannonball.</p>
+<h2><a class="anchor" id="autotoc_md382"></a>
+7.2 OU05: Contained Object</h2>
+<p>Input: </p><pre class="fragment">Simulator mass = 15 kg
+Simulator radius = 0.2 m
+</pre><p> Expected: </p><pre class="fragment">Contained cannonball mass = 15
+Contained cannonball radius = 0.2
+</pre><p> This test verifies that constructor parameters are correctly propagated into the contained <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.</p>
+<h2><a class="anchor" id="autotoc_md383"></a>
+7.3 OU06: Independent Objects</h2>
+<p>Two simulator objects are constructed: </p><pre class="fragment">First simulator: mass 10, radius 0.1
+Second simulator: mass 20, radius 0.2
+</pre><p> Expected: </p><pre class="fragment">First stored mass = 10
+Second stored mass = 20
+</pre><p> The addresses of the two contained <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> objects must be different.</p>
+<p>This verifies independent object identity and selected stored properties.</p>
+<p>The test does not independently verify every aspect of object lifetime or copy semantics.</p>
+<h1><a class="anchor" id="autotoc_md384"></a>
+8. Abstraction Testing</h1>
+<p>Abstraction exposes essential operations through a common interface while allowing implementations to vary.</p>
+<p><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> defines the following pure virtual operation: </p><pre class="fragment">integrate(function, a, b)
+</pre><p> The base class also defines a virtual destructor.</p>
+<p>The concrete integration classes implement the common operation using different algorithms.</p>
+<p>The abstract nature of <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> is established through inspection of its pure virtual method.</p>
+<p>OU10-OU12 and OU15 verify behaviour through the abstract interface.</p>
+<h1><a class="anchor" id="autotoc_md385"></a>
+9. Inheritance Testing</h1>
+<p>Inheritance allows concrete classes to implement the operations defined by a base class.</p>
+<p>The hierarchy is: </p><pre class="fragment">Integrator
+    |
+    +-- MidpointIntegrator
+    |
+    +-- TrapezoidIntegrator
+    |
+    +-- SimpsonIntegrator
+</pre><p> The tests use the C++ type trait is_base_of_v to verify the expected inheritance relationships.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Derived Class   </th><th class="markdownTableHeadNone">Base Class   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU07   </td><td class="markdownTableBodyNone"><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone">True    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU08   </td><td class="markdownTableBodyNone"><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone">True    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU09   </td><td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone">True   </td></tr>
+</table>
+<p>The type-trait assertions verify the existence of the base-class relationships.</p>
+<p>Public inheritance is additionally established by inspecting the declarations and successful base-reference conversions in the polymorphism tests.</p>
+<h1><a class="anchor" id="autotoc_md386"></a>
+10. Runtime Polymorphism</h1>
+<p>Polymorphism allows the same interface operation to execute different implementations according to the concrete object type.</p>
+<p>For example: </p><pre class="fragment">MidpointIntegrator midpoint;
+const Integrator&amp; integrator = midpoint;
+</pre><p> Calling integrate through the base reference must execute the <a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a> override.</p>
+<p>Equivalent tests are performed with the <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a> and <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a> classes.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Concrete Object   </th><th class="markdownTableHeadNone">Access Type    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU10   </td><td class="markdownTableBodyNone"><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>   </td><td class="markdownTableBodyNone">const <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU11   </td><td class="markdownTableBodyNone"><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>   </td><td class="markdownTableBodyNone">const <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU12   </td><td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyNone">const <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference   </td></tr>
+</table>
+<p>All three tests use the same input function and integration interval.</p>
+<p>The expected outputs differ because the algorithms use different approximation rules.</p>
+<h1><a class="anchor" id="autotoc_md387"></a>
+11. Numerical Integration Specification</h1>
+<p>The selected mathematical test function is: </p><pre class="fragment">f(x) = x^2
+</pre><p> The integration interval is: </p><pre class="fragment">a = 0
+b = 2
+</pre><p> The exact analytical integral is: </p><pre class="fragment">integral of x^2 from 0 to 2
+    = [x^3 / 3] from 0 to 2
+    = 8 / 3
+</pre><p> The concrete implementations use different single-interval numerical integration rules.</p>
+<h1><a class="anchor" id="autotoc_md388"></a>
+12. Algorithm-Specific Test Oracles</h1>
+<h2><a class="anchor" id="autotoc_md389"></a>
+12.1 OU10: Midpoint Integration</h2>
+<p>Mathematical specification: </p><pre class="fragment">M = (b-a) * f((a+b)/2)
+</pre><p> Substitute the selected values: </p><pre class="fragment">M = (2-0) * f(1)
+  = 2 * 1
+  = 2
+</pre><p> Expected result: </p><pre class="fragment">2.0
+</pre><p> The midpoint rule underestimates the exact integral for this selected convex function.</p>
+<h2><a class="anchor" id="autotoc_md390"></a>
+12.2 OU11: Trapezoidal Integration</h2>
+<p>Mathematical specification: </p><pre class="fragment">T = (b-a) * (f(a)+f(b)) / 2
+</pre><p> Substitute the selected values: </p><pre class="fragment">T = 2 * (0+4) / 2
+  = 4
+</pre><p> Expected result: </p><pre class="fragment">4.0
+</pre><p> The trapezoidal rule overestimates the exact integral for this selected convex function.</p>
+<h2><a class="anchor" id="autotoc_md391"></a>
+12.3 OU12: Simpson Integration</h2>
+<p>Mathematical specification: </p><pre class="fragment">S = (b-a) / 6
+    * (f(a) + 4*f((a+b)/2) + f(b))
+</pre><p> Substitute the selected values: </p><pre class="fragment">S = 2 / 6 * (0 + 4*1 + 4)
+  = 16 / 6
+  = 8 / 3
+</pre><p> Expected result: </p><pre class="fragment">8.0 / 3.0
+</pre><p> Simpson's rule integrates the selected quadratic function exactly in mathematical arithmetic, subject to floating-point rounding.</p>
+<h2><a class="anchor" id="autotoc_md392"></a>
+12.4 Algorithm Comparison</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Algorithm   </th><th class="markdownTableHeadRight">Expected Result   </th><th class="markdownTableHeadRight">Absolute Approximation Error    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Midpoint   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">2/3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Trapezoid   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">4/3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">8/3   </td><td class="markdownTableBodyRight">0 mathematically   </td></tr>
+</table>
+<p>The approximation error is not a test failure.</p>
+<p>Each algorithm must produce its own mathematically specified result.</p>
+<p>The test assertion tolerance is distinct from the numerical approximation error.</p>
+<h1><a class="anchor" id="autotoc_md393"></a>
+13. Invalid Integration Input Testing</h1>
+<p>The integration implementations share a validation helper.</p>
+<p>The helper verifies:</p>
+<ul>
+<li>The supplied callable is not empty.</li>
+<li>The lower integration limit is finite.</li>
+<li>The upper integration limit is finite.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md394"></a>
+13.1 OU13: Invalid Integration Limits</h2>
+<p>Concrete implementation: </p><pre class="fragment">SimpsonIntegrator
+</pre><p> Inputs: </p><pre class="fragment">Function = x^2
+Lower limit = 0
+Upper limit = positive infinity
+</pre><p> Expected: </p><pre class="fragment">std::invalid_argument
+</pre><p> The upper limit violates the finite-number requirement.</p>
+<h2><a class="anchor" id="autotoc_md395"></a>
+13.2 OU14: Empty Callable</h2>
+<p>Concrete implementation: </p><pre class="fragment">MidpointIntegrator
+</pre><p> Inputs: </p><pre class="fragment">Function = empty std::function
+Lower limit = 0
+Upper limit = 2
+</pre><p> Expected: </p><pre class="fragment">std::invalid_argument
+</pre><p> An empty callable cannot provide values for the integration algorithm.</p>
+<p>The helper must reject it before evaluation.</p>
+<p>These cases verify selected validation behaviours through the concrete interfaces.</p>
+<h1><a class="anchor" id="autotoc_md396"></a>
+14. Polymorphic Ownership and Object Lifetime</h1>
+<h2><a class="anchor" id="autotoc_md397"></a>
+OU15: Runtime Algorithm Replacement</h2>
+<p>The test creates an owning base-class pointer: </p><pre class="fragment">std::unique_ptr&lt;Integrator&gt;
+</pre><p> The pointer initially owns a <a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>.</p>
+<p>It is subsequently assigned a newly created <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a> and then a <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</p>
+<p>The expected sequence is:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Stage   </th><th class="markdownTableHeadNone">Concrete Object   </th><th class="markdownTableHeadRight">Expected Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone"><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>   </td><td class="markdownTableBodyRight">2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone"><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyRight">8/3   </td></tr>
+</table>
+<p>The same base-class pointer type is used throughout the test.</p>
+<p>The test also verifies: </p><pre class="fragment">std::has_virtual_destructor_v&lt;Integrator&gt;
+</pre><p> Expected result: </p><pre class="fragment">True
+</pre><p> The virtual destructor supports correct destruction through the base-class pointer.</p>
+<p>The unique_ptr manages ownership and destroys the previously owned object when replaced.</p>
+<p>The test verifies successful algorithm replacement, expected polymorphic results and the virtual-destructor type property.</p>
+<p>It does not independently measure memory leaks or record destructor invocations.</p>
+<h1><a class="anchor" id="autotoc_md398"></a>
+15. Complete Unit Test Cases</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Concept   </th><th class="markdownTableHeadNone">Input or Operation   </th><th class="markdownTableHeadNone">Expected Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU01   </td><td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>(10, 0.1), getMass   </td><td class="markdownTableBodyNone">10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU02   </td><td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>(10, 0.2), getRadius   </td><td class="markdownTableBodyNone">0.2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU03   </td><td class="markdownTableBodyNone">Object invariant   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>(0, 0.1)   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU04   </td><td class="markdownTableBodyNone">Object invariant   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>(10, -0.1)   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU05   </td><td class="markdownTableBodyNone">Composition   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>(15, 0.2)   </td><td class="markdownTableBodyNone">Stored mass 15 and radius 0.2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU06   </td><td class="markdownTableBodyNone">Independent state   </td><td class="markdownTableBodyNone">Two simulator objects   </td><td class="markdownTableBodyNone">Different masses and object addresses    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU07   </td><td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">Midpoint base-class relationship   </td><td class="markdownTableBodyNone">True    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU08   </td><td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">Trapezoid base-class relationship   </td><td class="markdownTableBodyNone">True    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU09   </td><td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">Simpson base-class relationship   </td><td class="markdownTableBodyNone">True    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU10   </td><td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">Midpoint through base reference   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU11   </td><td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">Trapezoid through base reference   </td><td class="markdownTableBodyNone">4    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU12   </td><td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">Simpson through base reference   </td><td class="markdownTableBodyNone">8/3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU13   </td><td class="markdownTableBodyNone">Validation   </td><td class="markdownTableBodyNone">Simpson with infinite upper limit   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OU14   </td><td class="markdownTableBodyNone">Validation   </td><td class="markdownTableBodyNone">Midpoint with empty callable   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OU15   </td><td class="markdownTableBodyNone">Polymorphic ownership   </td><td class="markdownTableBodyNone">Replace concrete integrator objects   </td><td class="markdownTableBodyNone">Correct results and virtual destructor   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md399"></a>
+16. Test Case Derivation</h1>
+<p>The tests are derived from the responsibilities and relationships of the selected classes.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Group   </th><th class="markdownTableHeadNone">Design Basis   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G1   </td><td class="markdownTableBodyNone">Object attributes and invariants   </td><td class="markdownTableBodyNone">OU01-OU04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G2   </td><td class="markdownTableBodyNone">Composition and independent state   </td><td class="markdownTableBodyNone">OU05-OU06    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G3   </td><td class="markdownTableBodyNone">Inheritance relationships   </td><td class="markdownTableBodyNone">OU07-OU09    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G4   </td><td class="markdownTableBodyNone">Overridden numerical operations   </td><td class="markdownTableBodyNone">OU10-OU12    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G5   </td><td class="markdownTableBodyNone">Invalid integration arguments   </td><td class="markdownTableBodyNone">OU13-OU14    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G6   </td><td class="markdownTableBodyNone">Runtime replacement and ownership   </td><td class="markdownTableBodyNone">OU15   </td></tr>
+</table>
+<p>Total: </p><pre class="fragment">4 + 2 + 3 + 3 + 2 + 1
+= 15 test cases
+</pre><p> This classification provides a non-overlapping count of the registered tests.</p>
+<p>Individual tests may support more than one object-oriented concept.</p>
+<h1><a class="anchor" id="autotoc_md400"></a>
+17. Object-Oriented Traceability</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Concept   </th><th class="markdownTableHeadNone">Source Evidence   </th><th class="markdownTableHeadNone">Runtime Test Evidence    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone">Private attributes and public getters   </td><td class="markdownTableBodyNone">OU01-OU04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Object invariants   </td><td class="markdownTableBodyNone">Constructor validation   </td><td class="markdownTableBodyNone">OU03-OU04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Composition   </td><td class="markdownTableBodyNone">Contained <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> member   </td><td class="markdownTableBodyNone">OU05-OU06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Abstraction   </td><td class="markdownTableBodyNone">Pure virtual integrate method   </td><td class="markdownTableBodyNone">OU10-OU12, OU15    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">Derived class declarations   </td><td class="markdownTableBodyNone">OU07-OU09    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">Virtual methods and overrides   </td><td class="markdownTableBodyNone">OU10-OU12, OU15    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Ownership   </td><td class="markdownTableBodyNone">unique_ptr and virtual destructor   </td><td class="markdownTableBodyNone">OU15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Input validation   </td><td class="markdownTableBodyNone">Shared validation helper   </td><td class="markdownTableBodyNone">OU13-OU14   </td></tr>
+</table>
+<p>The traceability matrix combines source-level evidence with automated behavioural tests.</p>
+<p>It does not claim that every language-level property is independently measured at runtime.</p>
+<h1><a class="anchor" id="autotoc_md401"></a>
+18. Test Oracle</h1>
+<p>The following oracle types are used:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Oracle Type   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Expected object properties   </td><td class="markdownTableBodyNone">OU01, OU02, OU05, OU06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Exception behaviour   </td><td class="markdownTableBodyNone">OU03, OU04, OU13, OU14    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Type relationship   </td><td class="markdownTableBodyNone">OU07-OU09    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Mathematical numerical results   </td><td class="markdownTableBodyNone">OU10-OU12    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polymorphic result sequence and type property   </td><td class="markdownTableBodyNone">OU15   </td></tr>
+</table>
+<p>Google Test assertions include:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Assertion   </th><th class="markdownTableHeadNone">Purpose    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_DOUBLE_EQ   </td><td class="markdownTableBodyNone">Verify stored floating-point properties    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_THROW   </td><td class="markdownTableBodyNone">Verify invalid argument exceptions    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_NE   </td><td class="markdownTableBodyNone">Verify different contained-object addresses    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_TRUE   </td><td class="markdownTableBodyNone">Verify type relationships and properties    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_NEAR   </td><td class="markdownTableBodyNone">Verify numerical integration results   </td></tr>
+</table>
+<p>Numerical comparison tolerance: </p><pre class="fragment">1e-9
+</pre><p> Exception messages are not checked.</p>
+<h1><a class="anchor" id="autotoc_md402"></a>
+19. Test Implementation</h1>
+<p>The tests are implemented using Google Test.</p>
+<p>The OOP unit executable links against: </p><pre class="fragment">PhysicsSimulatorCore
+GTest::gtest_main
+</pre><p> Compiler warnings are enabled: </p><pre class="fragment">-Wall
+-Wextra
+-Wpedantic
+</pre><p> CTest discovers the individual Google Test cases and assigns the oop-unit label.</p>
+<p>Each test has a ten-second timeout.</p>
+<h2><a class="anchor" id="autotoc_md403"></a>
+Implementation Files</h2>
+<ul>
+<li><a href="test.cpp">Unit test implementation</a></li>
+<li><a href="../CMakeLists.txt">OOP CMake configuration</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md404"></a>
+20. Test Execution</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+</pre><p> Execute OOP unit tests: </p><pre class="fragment">ctest --test-dir build -L "^oop-unit$" --output-on-failure
+</pre><p> Alternatively, execute the Google Test binary: </p><pre class="fragment">./build/testing/oop/oop_unit_test
+</pre> <h1><a class="anchor" id="autotoc_md405"></a>
+21. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Test Group   </th><th class="markdownTableHeadRight">Executed   </th><th class="markdownTableHeadRight">Passed   </th><th class="markdownTableHeadRight">Failed    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Encapsulation and invariants   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Composition and independent state   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Integration argument validation   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Runtime replacement and ownership   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">15   </td><td class="markdownTableBodyRight">15   </td><td class="markdownTableBodyRight">0   </td></tr>
+</table>
+<p>Overall pass rate: 100 percent.</p>
+<ul>
+<li><a href="test_results.txt">Execution results</a></li>
+</ul>
+<p>All 15 implemented unit tests passed according to the recorded Google Test execution report.</p>
+<h1><a class="anchor" id="autotoc_md406"></a>
+22. Coverage and Limitations</h1>
+<p>The suite examines:</p>
+<ul>
+<li>Object initialization and accessors.</li>
+<li>Selected object invariant violations.</li>
+<li>Composition relationships.</li>
+<li>Independent contained objects.</li>
+<li>Abstract interface behaviour.</li>
+<li>Inheritance.</li>
+<li>Runtime virtual dispatch.</li>
+<li>Numerical algorithm correctness.</li>
+<li>Selected invalid integration inputs.</li>
+<li>Polymorphic object replacement.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Not every possible constructor input is tested.</li>
+<li>Attribute privacy is verified through source inspection.</li>
+<li>Not every inherited operation is exhaustively tested.</li>
+<li>The dedicated numerical tests use one quadratic function.</li>
+<li>Reverse and zero-width intervals are not explicitly tested by this dedicated unit suite.</li>
+<li>Every validation branch is not tested independently through every concrete integrator.</li>
+<li>Exception messages are not verified.</li>
+<li>Copy and move semantics are not explicitly examined.</li>
+<li>Destructor invocation counts are not recorded.</li>
+<li>Memory leaks are not independently measured.</li>
+<li>Passing these tests does not prove correctness for every possible object state or callable.</li>
+</ul>
+<p>Interactions between the numerical integration hierarchy and <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> are examined separately through Object-Oriented Integration Testing.</p>
+<p>Complete command-line scenarios are examined through Object-Oriented System Testing.</p>
+<h1><a class="anchor" id="autotoc_md407"></a>
+23. Related Documentation</h1>
+<ul>
+<li><a class="el" href="md_testing_2oop_2oop__testing.html">OOP testing overview</a></li>
+<li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">OOP integration testing</a></li>
+<li><a class="el" href="md_testing_2oop_2system_2system__testing.html">OOP system testing</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md408"></a>
+24. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Object-Oriented Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

@@ -93,71 +93,142 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
   <div class="headertitle"><div class="title">Object-Oriented Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md202"></a> </p>
-<h1><a class="anchor" id="autotoc_md203"></a>
-Objective</h1>
-<p>Verify object-oriented behaviour at unit, integration and system testing levels.</p>
-<h1><a class="anchor" id="autotoc_md204"></a>
-Class Architecture</h1>
-<div class="fragment"><div class="line">classDiagram</div>
-<div class="line">    Simulator *-- Cannonball</div>
-<div class="line">    Simulator ..&gt; Integrator : uses</div>
-<div class="line">    Integrator &lt;|-- MidpointIntegrator</div>
-<div class="line">    Integrator &lt;|-- TrapezoidIntegrator</div>
-<div class="line">    Integrator &lt;|-- SimpsonIntegrator</div>
-<div class="line"> </div>
-<div class="line">    class Integrator {</div>
-<div class="line">        &lt;&lt;abstract&gt;&gt;</div>
-<div class="line">        +integrate()</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    class Simulator {</div>
-<div class="line">        -Cannonball cannonball_</div>
-<div class="line">        +calculateMotionStep()</div>
-<div class="line">        +integrateVelocity()</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    class Cannonball {</div>
-<div class="line">        -double mass_</div>
-<div class="line">        -double radius_</div>
-<div class="line">        +getMass()</div>
-<div class="line">        +getRadius()</div>
-<div class="line">        +getArea()</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">## 14. Update TESTING.md and README.md</div>
-</div><!-- fragment --><p> bash cat &gt;&gt; <a class="el" href="TESTING_8md.html">TESTING.md</a> &lt;&lt;'EOF'</p>
-<h1><a class="anchor" id="autotoc_md205"></a>
-Object-Oriented Testing</h1>
-<p>Object-oriented testing examines encapsulation, composition, abstraction, inheritance and polymorphism.</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md291"></a> </p>
+<h1><a class="anchor" id="autotoc_md292"></a>
+1. Introduction</h1>
+<p>Object-Oriented Testing verifies class behaviour, object state, object relationships and interactions through unit, integration and system testing.</p>
+<p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> implements encapsulation, composition, abstraction, inheritance and runtime polymorphism.</p>
+<h1><a class="anchor" id="autotoc_md293"></a>
+2. Objectives</h1>
+<ul>
+<li>Verify correct object initialization.</li>
+<li>Verify protection of object invariants.</li>
+<li>Verify composition and independent object state.</li>
+<li>Verify inheritance and abstract interfaces.</li>
+<li>Verify runtime polymorphic behaviour.</li>
+<li>Verify interactions between numerical algorithms and simulator operations.</li>
+<li>Verify complete application behaviour.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md294"></a>
+3. Class Architecture</h1>
+<p><img src="../../docs/images/oop_unit_uml.png" alt="Object-oriented class hierarchy" class="inline"/></p>
+<ul>
+<li><a href="../../docs/images/oop_unit_uml.dot">Graphviz source</a></li>
+</ul>
+<p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object and uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface.</p>
+<p>The concrete numerical integration classes are:</p>
+<ul>
+<li><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>.</li>
+<li><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>.</li>
+<li><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</li>
+</ul>
+<p>Each concrete class overrides the common integration operation.</p>
+<h1><a class="anchor" id="autotoc_md295"></a>
+4. Object-Oriented Concepts</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Testing Level   </th><th class="markdownTableHeadRight">Test Cases    </th></tr>
+<th class="markdownTableHeadNone">Concept   </th><th class="markdownTableHeadNone">Implementation    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OOP Unit Testing   </td><td class="markdownTableBodyRight">15    </td></tr>
+<td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone">Private <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> attributes and public accessors    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OOP Integration Testing   </td><td class="markdownTableBodyRight">8    </td></tr>
+<td class="markdownTableBodyNone">Composition   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OOP System Testing   </td><td class="markdownTableBodyRight">6    </td></tr>
+<td class="markdownTableBodyNone">Abstraction   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> defines a pure virtual operation    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">29   </td></tr>
+<td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">Concrete numerical integration subclasses    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">Invocation through base-class references and pointers    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Ownership   </td><td class="markdownTableBodyNone">unique_ptr and virtual destructor    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Dependency injection   </td><td class="markdownTableBodyNone">Caller supplies the selected <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td></tr>
 </table>
-<p>The numerical integration hierarchy includes <a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>, <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a> and <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</p>
-<p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface to support runtime algorithm selection.</p>
-<h2><a class="anchor" id="autotoc_md206"></a>
-Detailed Test Plans</h2>
+<h1><a class="anchor" id="autotoc_md296"></a>
+5. Testing Levels</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Testing Level   </th><th class="markdownTableHeadNone">Objective   </th><th class="markdownTableHeadRight">Registered Cases    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Unit   </td><td class="markdownTableBodyNone">Verify classes and object properties   </td><td class="markdownTableBodyRight">15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Integration   </td><td class="markdownTableBodyNone">Verify interactions between objects   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">System   </td><td class="markdownTableBodyNone">Verify complete numerical integration CLI scenarios   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">29   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md297"></a>
+6. Unit Testing</h1>
+<p>Unit testing examines individual class responsibilities, object invariants, composition, inheritance and virtual dispatch.</p>
 <ul>
-<li><a class="el" href="md_testing_2oop_2oop__testing.html">Object-Oriented Testing</a></li>
-<li><a class="el" href="md_testing_2oop_2unit_2unit__testing.html">OOP Unit Testing</a></li>
-<li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">OOP Integration Testing</a></li>
-<li><a class="el" href="md_testing_2oop_2system_2system__testing.html">OOP System Testing</a></li>
+<li><a class="el" href="md_testing_2oop_2unit_2unit__testing.html">Detailed unit testing</a></li>
+<li><a href="unit/test_results.txt">Unit execution results</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md207"></a>
-Execution</h2>
-<p>Inside Docker: </p><pre class="fragment">ctest --test-dir build -L "^oop-" --output-on-failure
-</pre> <h2><a class="anchor" id="autotoc_md208"></a>
-Results</h2>
-<p><a href="testing/oop/test_results.txt">Consolidated OOP Results</a> </p>
+<h1><a class="anchor" id="autotoc_md298"></a>
+7. Integration Testing</h1>
+<p>Integration testing examines interactions between <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and concrete numerical integration algorithms.</p>
+<p>It also verifies composition, runtime algorithm replacement and virtual invocation through a test double.</p>
+<p><img src="../../docs/images/oop_integration_graph.png" alt="OOP integration architecture" class="inline"/></p>
+<ul>
+<li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">Detailed integration testing</a></li>
+<li><a href="integration/test_results.txt">Integration execution results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md299"></a>
+8. System Testing</h1>
+<p>System testing executes the compiled application through the integrate command.</p>
+<p>The selected scenarios examine different integration algorithms, unsupported methods and invalid command-line requests.</p>
+<ul>
+<li><a class="el" href="md_testing_2oop_2system_2system__testing.html">Detailed system testing</a></li>
+<li><a href="system/test_results.txt">System execution results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md300"></a>
+9. Testing Strategy</h1>
+<p>The test design progresses from individual classes to integrated components and complete application behaviour.</p>
+<p>Google Test provides unit and integration test drivers.</p>
+<p>CTest and the shared CMake system test driver execute complete command-line scenarios.</p>
+<p>Production classes are used except where the integration suite intentionally supplies a recording test double.</p>
+<h1><a class="anchor" id="autotoc_md301"></a>
+10. Concept Traceability</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Concept   </th><th class="markdownTableHeadNone">Unit Evidence   </th><th class="markdownTableHeadNone">Integration Evidence   </th><th class="markdownTableHeadNone">System Evidence    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone">OU01-OU04   </td><td class="markdownTableBodyNone">OI05   </td><td class="markdownTableBodyNone">Indirect    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Composition   </td><td class="markdownTableBodyNone">OU05-OU06   </td><td class="markdownTableBodyNone">OI05   </td><td class="markdownTableBodyNone">Not separately targeted    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Inheritance   </td><td class="markdownTableBodyNone">OU07-OU09   </td><td class="markdownTableBodyNone">Concrete implementations   </td><td class="markdownTableBodyNone">Indirect    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Abstraction   </td><td class="markdownTableBodyNone">OU10-OU12   </td><td class="markdownTableBodyNone">OI01-OI06, OI08   </td><td class="markdownTableBodyNone">Indirect    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polymorphism   </td><td class="markdownTableBodyNone">OU10-OU12, OU15   </td><td class="markdownTableBodyNone">OI01-OI06, OI08   </td><td class="markdownTableBodyNone">Algorithm selection    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Ownership   </td><td class="markdownTableBodyNone">OU15   </td><td class="markdownTableBodyNone">OI04   </td><td class="markdownTableBodyNone">Indirect    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Interface validation   </td><td class="markdownTableBodyNone">OU13-OU14   </td><td class="markdownTableBodyNone">OI07   </td><td class="markdownTableBodyNone">Invalid requests   </td></tr>
+</table>
+<p>System tests verify externally observable behaviour rather than directly inspecting internal object relationships.</p>
+<h1><a class="anchor" id="autotoc_md302"></a>
+11. Execution</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+</pre><p> Execute all OOP tests: </p><pre class="fragment">ctest --test-dir build -L "^oop-" --output-on-failure
+</pre><p> Execute individual testing levels: </p><pre class="fragment">ctest --test-dir build -L "^oop-unit$" --output-on-failure
+ctest --test-dir build -L "^oop-integration$" --output-on-failure
+ctest --test-dir build -L "^oop-system$" --output-on-failure
+</pre> <h1><a class="anchor" id="autotoc_md303"></a>
+12. Execution Evidence</h1>
+<ul>
+<li><a href="test_results.txt">Consolidated OOP results</a></li>
+<li><a href="unit/test_results.txt">Unit results</a></li>
+<li><a href="integration/test_results.txt">Integration results</a></li>
+<li><a href="system/test_results.txt">System results</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md304"></a>
+13. Scope and Limitations</h1>
+<p>The OOP testing suites examine selected class properties, component interactions and user-visible scenarios.</p>
+<p>They do not exhaustively test all possible object states, numerical input combinations or execution sequences.</p>
+<p>Successful execution provides evidence for the selected test objectives rather than a proof of complete program correctness. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

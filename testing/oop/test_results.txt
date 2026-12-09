@@ -26,7 +26,7 @@ test 125
 125: [----------] Global test environment tear-down
 125: [==========] 1 test from 1 test suite ran. (0 ms total)
 125: [  PASSED  ] 1 test.
- 1/29 Test #125: OOPUnitTesting.OU01_MassEncapsulation ...........   Passed    0.00 sec
+ 1/29 Test #125: OOPUnitTesting.OU01_MassEncapsulation ...........   Passed    0.01 sec
 test 126
       Start 126: OOPUnitTesting.OU02_RadiusEncapsulation
 
@@ -45,7 +45,7 @@ test 126
 126: [----------] Global test environment tear-down
 126: [==========] 1 test from 1 test suite ran. (0 ms total)
 126: [  PASSED  ] 1 test.
- 2/29 Test #126: OOPUnitTesting.OU02_RadiusEncapsulation .........   Passed    0.00 sec
+ 2/29 Test #126: OOPUnitTesting.OU02_RadiusEncapsulation .........   Passed    0.01 sec
 test 127
       Start 127: OOPUnitTesting.OU03_InvalidMass
 
@@ -64,7 +64,7 @@ test 127
 127: [----------] Global test environment tear-down
 127: [==========] 1 test from 1 test suite ran. (0 ms total)
 127: [  PASSED  ] 1 test.
- 3/29 Test #127: OOPUnitTesting.OU03_InvalidMass .................   Passed    0.00 sec
+ 3/29 Test #127: OOPUnitTesting.OU03_InvalidMass .................   Passed    0.01 sec
 test 128
       Start 128: OOPUnitTesting.OU04_InvalidRadius
 
@@ -102,7 +102,7 @@ test 129
 129: [----------] Global test environment tear-down
 129: [==========] 1 test from 1 test suite ran. (0 ms total)
 129: [  PASSED  ] 1 test.
- 5/29 Test #129: OOPUnitTesting.OU05_Composition .................   Passed    0.00 sec
+ 5/29 Test #129: OOPUnitTesting.OU05_Composition .................   Passed    0.01 sec
 test 130
       Start 130: OOPUnitTesting.OU06_IndependentObjects
 
@@ -121,7 +121,7 @@ test 130
 130: [----------] Global test environment tear-down
 130: [==========] 1 test from 1 test suite ran. (0 ms total)
 130: [  PASSED  ] 1 test.
- 6/29 Test #130: OOPUnitTesting.OU06_IndependentObjects ..........   Passed    0.00 sec
+ 6/29 Test #130: OOPUnitTesting.OU06_IndependentObjects ..........   Passed    0.01 sec
 test 131
       Start 131: OOPUnitTesting.OU07_MidpointInheritance
 
@@ -159,7 +159,7 @@ test 132
 132: [----------] Global test environment tear-down
 132: [==========] 1 test from 1 test suite ran. (0 ms total)
 132: [  PASSED  ] 1 test.
- 8/29 Test #132: OOPUnitTesting.OU08_TrapezoidInheritance ........   Passed    0.00 sec
+ 8/29 Test #132: OOPUnitTesting.OU08_TrapezoidInheritance ........   Passed    0.01 sec
 test 133
       Start 133: OOPUnitTesting.OU09_SimpsonInheritance
 
@@ -178,7 +178,7 @@ test 133
 133: [----------] Global test environment tear-down
 133: [==========] 1 test from 1 test suite ran. (0 ms total)
 133: [  PASSED  ] 1 test.
- 9/29 Test #133: OOPUnitTesting.OU09_SimpsonInheritance ..........   Passed    0.00 sec
+ 9/29 Test #133: OOPUnitTesting.OU09_SimpsonInheritance ..........   Passed    0.01 sec
 test 134
       Start 134: OOPUnitTesting.OU10_MidpointPolymorphism
 
@@ -197,7 +197,7 @@ test 134
 134: [----------] Global test environment tear-down
 134: [==========] 1 test from 1 test suite ran. (0 ms total)
 134: [  PASSED  ] 1 test.
-10/29 Test #134: OOPUnitTesting.OU10_MidpointPolymorphism ........   Passed    0.00 sec
+10/29 Test #134: OOPUnitTesting.OU10_MidpointPolymorphism ........   Passed    0.01 sec
 test 135
       Start 135: OOPUnitTesting.OU11_TrapezoidPolymorphism
 
@@ -216,7 +216,7 @@ test 135
 135: [----------] Global test environment tear-down
 135: [==========] 1 test from 1 test suite ran. (0 ms total)
 135: [  PASSED  ] 1 test.
-11/29 Test #135: OOPUnitTesting.OU11_TrapezoidPolymorphism .......   Passed    0.00 sec
+11/29 Test #135: OOPUnitTesting.OU11_TrapezoidPolymorphism .......   Passed    0.01 sec
 test 136
       Start 136: OOPUnitTesting.OU12_SimpsonPolymorphism
 
@@ -235,7 +235,7 @@ test 136
 136: [----------] Global test environment tear-down
 136: [==========] 1 test from 1 test suite ran. (0 ms total)
 136: [  PASSED  ] 1 test.
-12/29 Test #136: OOPUnitTesting.OU12_SimpsonPolymorphism .........   Passed    0.00 sec
+12/29 Test #136: OOPUnitTesting.OU12_SimpsonPolymorphism .........   Passed    0.01 sec
 test 137
       Start 137: OOPUnitTesting.OU13_InvalidLimits
 
@@ -254,7 +254,7 @@ test 137
 137: [----------] Global test environment tear-down
 137: [==========] 1 test from 1 test suite ran. (0 ms total)
 137: [  PASSED  ] 1 test.
-13/29 Test #137: OOPUnitTesting.OU13_InvalidLimits ...............   Passed    0.00 sec
+13/29 Test #137: OOPUnitTesting.OU13_InvalidLimits ...............   Passed    0.01 sec
 test 138
       Start 138: OOPUnitTesting.OU14_InvalidFunction
 
@@ -273,7 +273,7 @@ test 138
 138: [----------] Global test environment tear-down
 138: [==========] 1 test from 1 test suite ran. (0 ms total)
 138: [  PASSED  ] 1 test.
-14/29 Test #138: OOPUnitTesting.OU14_InvalidFunction .............   Passed    0.00 sec
+14/29 Test #138: OOPUnitTesting.OU14_InvalidFunction .............   Passed    0.01 sec
 test 139
       Start 139: OOPUnitTesting.OU15_RuntimeSelection
 
@@ -292,7 +292,7 @@ test 139
 139: [----------] Global test environment tear-down
 139: [==========] 1 test from 1 test suite ran. (0 ms total)
 139: [  PASSED  ] 1 test.
-15/29 Test #139: OOPUnitTesting.OU15_RuntimeSelection ............   Passed    0.00 sec
+15/29 Test #139: OOPUnitTesting.OU15_RuntimeSelection ............   Passed    0.01 sec
 test 140
       Start 140: OOPIntegrationTesting.OI01_Midpoint
 
@@ -311,7 +311,7 @@ test 140
 140: [----------] Global test environment tear-down
 140: [==========] 1 test from 1 test suite ran. (0 ms total)
 140: [  PASSED  ] 1 test.
-16/29 Test #140: OOPIntegrationTesting.OI01_Midpoint .............   Passed    0.00 sec
+16/29 Test #140: OOPIntegrationTesting.OI01_Midpoint .............   Passed    0.01 sec
 test 141
       Start 141: OOPIntegrationTesting.OI02_Trapezoid
 
@@ -330,7 +330,7 @@ test 141
 141: [----------] Global test environment tear-down
 141: [==========] 1 test from 1 test suite ran. (0 ms total)
 141: [  PASSED  ] 1 test.
-17/29 Test #141: OOPIntegrationTesting.OI02_Trapezoid ............   Passed    0.00 sec
+17/29 Test #141: OOPIntegrationTesting.OI02_Trapezoid ............   Passed    0.01 sec
 test 142
       Start 142: OOPIntegrationTesting.OI03_Simpson
 
@@ -368,7 +368,7 @@ test 143
 143: [----------] Global test environment tear-down
 143: [==========] 1 test from 1 test suite ran. (0 ms total)
 143: [  PASSED  ] 1 test.
-19/29 Test #143: OOPIntegrationTesting.OI04_RuntimeSelection .....   Passed    0.00 sec
+19/29 Test #143: OOPIntegrationTesting.OI04_RuntimeSelection .....   Passed    0.01 sec
 test 144
       Start 144: OOPIntegrationTesting.OI05_PhysicsIntegration
 
@@ -425,7 +425,7 @@ test 146
 146: [----------] Global test environment tear-down
 146: [==========] 1 test from 1 test suite ran. (0 ms total)
 146: [  PASSED  ] 1 test.
-22/29 Test #146: OOPIntegrationTesting.OI07_InvalidDuration ......   Passed    0.00 sec
+22/29 Test #146: OOPIntegrationTesting.OI07_InvalidDuration ......   Passed    0.01 sec
 test 147
       Start 147: OOPIntegrationTesting.OI08_VirtualDispatch
 
@@ -444,7 +444,7 @@ test 147
 147: [----------] Global test environment tear-down
 147: [==========] 1 test from 1 test suite ran. (0 ms total)
 147: [  PASSED  ] 1 test.
-23/29 Test #147: OOPIntegrationTesting.OI08_VirtualDispatch ......   Passed    0.00 sec
+23/29 Test #147: OOPIntegrationTesting.OI08_VirtualDispatch ......   Passed    0.01 sec
 test 148
       Start 148: OOPSystemTesting.OS01
 
@@ -456,7 +456,7 @@ test 148
 148: -- Output:
 148: Displacement: 2.000000
 148: -- System test PASSED
-24/29 Test #148: OOPSystemTesting.OS01 ...........................   Passed    0.01 sec
+24/29 Test #148: OOPSystemTesting.OS01 ...........................   Passed    0.04 sec
 test 149
       Start 149: OOPSystemTesting.OS02
 
@@ -468,7 +468,7 @@ test 149
 149: -- Output:
 149: Displacement: 4.000000
 149: -- System test PASSED
-25/29 Test #149: OOPSystemTesting.OS02 ...........................   Passed    0.01 sec
+25/29 Test #149: OOPSystemTesting.OS02 ...........................   Passed    0.03 sec
 test 150
       Start 150: OOPSystemTesting.OS03
 
@@ -480,7 +480,7 @@ test 150
 150: -- Output:
 150: Displacement: 2.666667
 150: -- System test PASSED
-26/29 Test #150: OOPSystemTesting.OS03 ...........................   Passed    0.01 sec
+26/29 Test #150: OOPSystemTesting.OS03 ...........................   Passed    0.02 sec
 test 151
       Start 151: OOPSystemTesting.OS04
 
@@ -492,7 +492,7 @@ test 151
 151: -- Output:
 151: Error: Unknown integration method
 151: -- System test PASSED
-27/29 Test #151: OOPSystemTesting.OS04 ...........................   Passed    0.01 sec
+27/29 Test #151: OOPSystemTesting.OS04 ...........................   Passed    0.02 sec
 test 152
       Start 152: OOPSystemTesting.OS05
 
@@ -504,7 +504,7 @@ test 152
 152: -- Output:
 152: Error: Invalid integration duration
 152: -- System test PASSED
-28/29 Test #152: OOPSystemTesting.OS05 ...........................   Passed    0.01 sec
+28/29 Test #152: OOPSystemTesting.OS05 ...........................   Passed    0.03 sec
 test 153
       Start 153: OOPSystemTesting.OS06
 
@@ -516,13 +516,13 @@ test 153
 153: -- Output:
 153: Error: Incorrect number of arguments
 153: -- System test PASSED
-29/29 Test #153: OOPSystemTesting.OS06 ...........................   Passed    0.01 sec
+29/29 Test #153: OOPSystemTesting.OS06 ...........................   Passed    0.03 sec
 
 100% tests passed, 0 tests failed out of 29
 
 Label Time Summary:
-oop-integration    =   0.02 sec*proc (8 tests)
-oop-system         =   0.08 sec*proc (6 tests)
-oop-unit           =   0.05 sec*proc (15 tests)
+oop-integration    =   0.05 sec*proc (8 tests)
+oop-system         =   0.17 sec*proc (6 tests)
+oop-unit           =   0.09 sec*proc (15 tests)
 
-Total Test time (real) =   0.17 sec
+Total Test time (real) =   0.36 sec

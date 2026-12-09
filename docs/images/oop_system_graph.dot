@@ -1,0 +1,155 @@
+digraph OOPSystemTesting {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="Object-Oriented System Testing",
+        fontname="Arial",
+        fontsize=18
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    Driver [
+        label="CTest and Shared System Driver",
+        fillcolor="#F3E8FF"
+    ];
+
+    Input [
+        label="External Inputs\nOS01.txt - OS06.txt"
+    ];
+
+    CLI [
+        label="Simulator CLI\nintegrate command",
+        fillcolor="#DBEAFE"
+    ];
+
+    Args [
+        shape=diamond,
+        label="Correct argument count?"
+    ];
+
+    Factory [
+        shape=diamond,
+        label="Supported integration method?"
+    ];
+
+    Create [
+        label="Create concrete Integrator\nunique_ptr<Integrator>"
+    ];
+
+    Parse [
+        label="Parse finite numeric arguments"
+    ];
+
+    Validate [
+        shape=diamond,
+        label="Valid integration parameters?"
+    ];
+
+    Sim [
+        label="Simulator::integrateVelocity()\nCreate velocity callable",
+        fillcolor="#DBEAFE"
+    ];
+
+    Dispatch [
+        label="Virtual integrate() invocation"
+    ];
+
+    Midpoint [
+        label="MidpointIntegrator\nOS01",
+        fillcolor="#CCFBF1"
+    ];
+
+    Trapezoid [
+        label="TrapezoidIntegrator\nOS02",
+        fillcolor="#CCFBF1"
+    ];
+
+    Simpson [
+        label="SimpsonIntegrator\nOS03",
+        fillcolor="#CCFBF1"
+    ];
+
+    Result [
+        shape=diamond,
+        label="Finite displacement?"
+    ];
+
+    Success [
+        label="stdout: Displacement\nExit status 0",
+        fillcolor="#DCFCE7"
+    ];
+
+    Error [
+        label="stderr: Error message\nExit status 1",
+        fillcolor="#FEE2E2"
+    ];
+
+    Oracle [
+        label="Expected Output and Exit Status"
+    ];
+
+    Compare [
+        shape=diamond,
+        label="Matches expected result?"
+    ];
+
+    Pass [
+        label="PASS",
+        fillcolor="#DCFCE7"
+    ];
+
+    Fail [
+        label="FAIL",
+        fillcolor="#FEE2E2"
+    ];
+
+    Input -> Driver;
+    Driver -> CLI;
+    CLI -> Args;
+
+    Args -> Factory [label="Yes"];
+    Args -> Error [label="No: OS06"];
+
+    Factory -> Create [label="Yes"];
+    Factory -> Error [label="No: OS04"];
+
+    Create -> Parse;
+    Parse -> Validate [label="Parsed successfully"];
+    Parse -> Error [label="Invalid numeric input"];
+
+    Validate -> Sim [label="Yes"];
+    Validate -> Error [label="No: OS05"];
+
+    Sim -> Dispatch;
+
+    Dispatch -> Midpoint;
+    Dispatch -> Trapezoid;
+    Dispatch -> Simpson;
+
+    Midpoint -> Result;
+    Trapezoid -> Result;
+    Simpson -> Result;
+
+    Result -> Success [label="Yes"];
+    Result -> Error [label="No: overflow"];
+
+    Success -> Compare;
+    Error -> Compare;
+    Oracle -> Compare;
+
+    Compare -> Pass [label="Yes"];
+    Compare -> Fail [label="No"];
+}

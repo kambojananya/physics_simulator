@@ -93,61 +93,558 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2integration_2integrat
   <div class="headertitle"><div class="title">Object-Oriented Integration Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md195"></a> </p>
-<h1><a class="anchor" id="autotoc_md196"></a>
-Objective</h1>
-<p>Verify interactions between the <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>, <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> and numerical integration class hierarchy.</p>
-<h1><a class="anchor" id="autotoc_md197"></a>
-Integration Approach</h1>
-<p>Bottom-up integration is used to combine previously tested object-oriented components.</p>
-<p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> accepts an abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference and invokes its virtual integrate() method.</p>
-<h1><a class="anchor" id="autotoc_md198"></a>
-Test Cases</h1>
+<div class="textblock"><p><a class="anchor" id="autotoc_md246"></a> </p>
+<h1><a class="anchor" id="autotoc_md247"></a>
+1. Introduction</h1>
+<p>Object-Oriented Integration Testing verifies interactions between objects, classes and abstract interfaces after individual components have been tested.</p>
+<p>The technique examines whether objects exchange correct information, invoke appropriate operations and preserve expected behaviour across their interfaces.</p>
+<p>This suite focuses on the interaction between <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>, <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> and the numerical integration class hierarchy.</p>
+<h1><a class="anchor" id="autotoc_md248"></a>
+2. Objectives</h1>
+<ul>
+<li>Verify integration with concrete numerical algorithms.</li>
+<li>Verify invocation through an abstract interface.</li>
+<li>Verify propagation of physical parameters.</li>
+<li>Verify runtime algorithm replacement.</li>
+<li>Verify composition and physics calculations.</li>
+<li>Verify consistent results for constant velocity.</li>
+<li>Verify invalid integration input handling.</li>
+<li>Verify virtual method invocation using a test double.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md249"></a>
+3. Selected Classes</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Objective   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Integration Responsibility    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OI01   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and Midpoint   </td><td class="markdownTableBodyNone">2    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>   </td><td class="markdownTableBodyNone">Provides encapsulated physical properties    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OI02   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and Trapezoid   </td><td class="markdownTableBodyNone">4    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>   </td><td class="markdownTableBodyNone">Coordinates physical calculations and numerical integration    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OI03   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and Simpson   </td><td class="markdownTableBodyNone">8/3    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone">Defines the common numerical integration interface    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OI04   </td><td class="markdownTableBodyNone">Runtime algorithm selection   </td><td class="markdownTableBodyNone">12, 14, 38/3    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>   </td><td class="markdownTableBodyNone">Implements midpoint integration    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OI05   </td><td class="markdownTableBodyNone">Composition and motion integration   </td><td class="markdownTableBodyNone">0.95095 m    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a>   </td><td class="markdownTableBodyNone">Implements trapezoidal integration    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OI06   </td><td class="markdownTableBodyNone">Constant velocity integration   </td><td class="markdownTableBodyNone">20 m    </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyNone">Implements Simpson integration    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OI07   </td><td class="markdownTableBodyNone">Invalid duration   </td><td class="markdownTableBodyNone">Exception    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">OI08   </td><td class="markdownTableBodyNone">Virtual method dispatch   </td><td class="markdownTableBodyNone">Correct result and invocation   </td></tr>
+<td class="markdownTableBodyNone">RecordingIntegrator   </td><td class="markdownTableBodyNone">Test double that records virtual method invocation   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md199"></a>
-Test Oracle</h1>
-<p>Velocity is represented by:</p>
-<p>v(t) = v0 + at + qt^2</p>
-<p>The analytical displacement is:</p>
-<p>d = v0*T + a*T^2/2 + q*T^3/3</p>
-<p>Midpoint and Trapezoid results are calculated using their respective single-interval integration rules.</p>
-<p>Simpson's rule is exact for the selected quadratic velocity function under ideal arithmetic.</p>
-<h1><a class="anchor" id="autotoc_md200"></a>
-Coverage</h1>
+<p>RecordingIntegrator exists in the test implementation rather than the production class hierarchy.</p>
+<h2><a class="anchor" id="autotoc_md250"></a>
+Source Code</h2>
 <ul>
-<li>Composition.</li>
-<li>Encapsulation.</li>
-<li>Runtime polymorphism.</li>
-<li>Interactions between objects.</li>
-<li>Interface validation.</li>
-<li>Test double for virtual dispatch.</li>
+<li><a href="../../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../../Simulator.cpp">Simulator.cpp</a></li>
+<li><a href="../../../Integrator.hpp">Integrator.hpp</a></li>
+<li><a href="../../../Integrator.cpp">Integrator.cpp</a></li>
 </ul>
-<p>Total test cases: 8.</p>
-<h1><a class="anchor" id="autotoc_md201"></a>
-Implementation and Results</h1>
+<h1><a class="anchor" id="autotoc_md251"></a>
+4. Assumptions and Constraints</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">The selected production classes are available.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> defines a pure virtual integration interface.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Concrete algorithms implement the common interface.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> accepts a constant <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Velocity-model parameters must be finite.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">Integration duration must be finite and within [0, 100] seconds.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">The integration interval begins at zero.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Numerical methods operate over one interval.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">Returned displacement must be finite.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Invalid inputs throw std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Non-finite displacement throws std::overflow_error.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">Numerical comparison tolerance is 1e-8.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A14   </td><td class="markdownTableBodyNone">Real integration algorithms are used in OI01-OI07.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">OI08 uses a test double to verify delegation.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A16   </td><td class="markdownTableBodyNone">The supplied <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference remains valid during the call.   </td></tr>
+</table>
+<p>The numerical integration function operates on a prescribed velocity model.</p>
+<p>It is not a complete continuously coupled aerodynamic trajectory solver.</p>
+<h1><a class="anchor" id="autotoc_md252"></a>
+5. Integration Testing Strategy</h1>
+<p>A bottom-up-oriented integration test design is selected.</p>
+<p>Lower-level classes and numerical integration algorithms are examined through the OOP unit testing suite.</p>
+<p>The integration suite then combines these components through the <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> interface.</p>
+<h2><a class="anchor" id="autotoc_md253"></a>
+Integration Levels</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Level   </th><th class="markdownTableHeadNone">Components    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties and concrete integration algorithms    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">Abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface and concrete implementations    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and selected <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> implementation    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Combined motion calculations and numerical displacement    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">5   </td><td class="markdownTableBodyNone">Runtime replacement and test-double verification   </td></tr>
+</table>
+<p>These levels describe the conceptual test design hierarchy rather than an independently recorded historical development sequence.</p>
+<p>Google Test provides the test drivers.</p>
+<h1><a class="anchor" id="autotoc_md254"></a>
+6. Class Relationships</h1>
+<h2><a class="anchor" id="autotoc_md255"></a>
+Composition</h2>
+<p><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.</p>
+<p>The contained object's physical properties are used during motion calculations.</p>
+<h2><a class="anchor" id="autotoc_md256"></a>
+Encapsulation</h2>
+<p><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties are accessed through public member functions.</p>
+<p>OI05 verifies the stored mass through the contained object's public interface.</p>
+<h2><a class="anchor" id="autotoc_md257"></a>
+Abstraction</h2>
+<p><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> exposes a common integrate method without prescribing one numerical algorithm.</p>
+<h2><a class="anchor" id="autotoc_md258"></a>
+Inheritance</h2>
+<p><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>, <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a> and <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a> derive from <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>.</p>
+<h2><a class="anchor" id="autotoc_md259"></a>
+Polymorphism</h2>
+<p><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> invokes the selected implementation through a constant <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference.</p>
+<h2><a class="anchor" id="autotoc_md260"></a>
+Dependency Injection</h2>
+<p>The integration algorithm is supplied by the caller rather than constructed internally by <a class="el" href="classSimulator.html#a5172b3260a6fad4ad8506e67e67071a2" title="Calculates displacement using a numerical integrator.">Simulator::integrateVelocity</a>.</p>
+<p>This allows production algorithms and test implementations to use the same interface.</p>
+<p>The replaceable numerical algorithms resemble the Strategy design pattern.</p>
+<h1><a class="anchor" id="autotoc_md261"></a>
+7. Integration Architecture</h1>
+<p><img src="../../../docs/images/oop_integration_graph.png" alt="OOP integration architecture" class="inline"/></p>
 <ul>
-<li><a href="test.cpp">C++ tests</a></li>
-<li><a href="test_results.txt">Execution results</a> </li>
+<li><a href="../../../docs/images/oop_integration_graph.dot">Graphviz source</a></li>
+<li><a class="el" href="md_testing_2oop_2unit_2unit__testing.html">OOP class diagram and unit testing</a></li>
 </ul>
+<p>The diagram shows the relationship between the test driver, simulator operations, abstract interface and concrete algorithms.</p>
+<p>Dashed edges from the abstract interface represent possible concrete virtual dispatch.</p>
+<p>The motion-to-integration relationship in OI05 represents information passed by the test driver, not a direct production call.</p>
+<h1><a class="anchor" id="autotoc_md262"></a>
+8. Component Interfaces</h1>
+<h2><a class="anchor" id="autotoc_md263"></a>
+8.1 Simulator Integration Interface</h2>
+<pre class="fragment">static double integrateVelocity(
+    const Integrator&amp; integrator,
+    double velocity,
+    double acceleration,
+    double quadratic,
+    double duration);
+</pre> <table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter   </th><th class="markdownTableHeadNone">Purpose   </th><th class="markdownTableHeadNone">Unit    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">integrator   </td><td class="markdownTableBodyNone">Selected integration implementation   </td><td class="markdownTableBodyNone">N/A    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Initial velocity   </td><td class="markdownTableBodyNone">m/s    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">acceleration   </td><td class="markdownTableBodyNone">Initial acceleration coefficient   </td><td class="markdownTableBodyNone">m/s^2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">quadratic   </td><td class="markdownTableBodyNone">Quadratic velocity coefficient   </td><td class="markdownTableBodyNone">m/s^3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">duration   </td><td class="markdownTableBodyNone">Integration duration   </td><td class="markdownTableBodyNone">s   </td></tr>
+</table>
+<p>The returned value is displacement in metres.</p>
+<h2><a class="anchor" id="autotoc_md264"></a>
+8.2 Abstract Integration Interface</h2>
+<pre class="fragment">virtual double integrate(
+    const std::function&lt;double(double)&gt;&amp; function,
+    double a,
+    double b) const = 0;
+</pre><p> The supplied callable represents the velocity as a function of elapsed time.</p>
+<p>The integration limits supplied by <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> are zero and duration.</p>
+<h1><a class="anchor" id="autotoc_md265"></a>
+9. Interaction Sequence</h1>
+<p>The following sequence describes a successful integration call. </p><pre class="fragment">Test driver
+    |
+    | Select concrete Integrator
+    v
+Simulator::integrateVelocity
+    |
+    | Validate velocity parameters
+    | Validate duration
+    | Construct velocity callable
+    v
+Integrator::integrate
+    |
+    | Runtime virtual dispatch
+    v
+Concrete numerical algorithm
+    |
+    | Evaluate supplied callable
+    | Calculate displacement
+    v
+Simulator
+    |
+    | Verify finite displacement
+    v
+Return displacement to test driver
+</pre><p> The selected algorithm is not hardcoded inside the <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> integration function.</p>
+<h1><a class="anchor" id="autotoc_md266"></a>
+10. Integration Interfaces Under Test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Interface   </th><th class="markdownTableHeadNone">Producer   </th><th class="markdownTableHeadNone">Consumer   </th><th class="markdownTableHeadNone">Information    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI-I01   </td><td class="markdownTableBodyNone">Caller   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>   </td><td class="markdownTableBodyNone">Algorithm reference and physical parameters    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI-I02   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone">Velocity callable and integration interval    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI-I03   </td><td class="markdownTableBodyNone"><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>   </td><td class="markdownTableBodyNone">Numerical displacement    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI-I04   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a>   </td><td class="markdownTableBodyNone">Caller   </td><td class="markdownTableBodyNone">Validated displacement or exception    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI-I05   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>   </td><td class="markdownTableBodyNone">Motion calculation   </td><td class="markdownTableBodyNone">Stored physical properties    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI-I06   </td><td class="markdownTableBodyNone">Motion result   </td><td class="markdownTableBodyNone">Test driver and integration call   </td><td class="markdownTableBodyNone">Calculated acceleration    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI-I07   </td><td class="markdownTableBodyNone">Test double   </td><td class="markdownTableBodyNone">Test driver   </td><td class="markdownTableBodyNone">Method invocation evidence   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md267"></a>
+11. Mathematical Specification</h1>
+<p>Velocity is represented by: </p><pre class="fragment">v(t) = v0 + a*t + q*t^2
+</pre><p> Where: </p><pre class="fragment">v0 = Initial velocity
+a = Initial acceleration coefficient
+q = Quadratic velocity coefficient
+t = Elapsed time
+</pre><p> Displacement is the definite integral: </p><pre class="fragment">d = integral of v(t) from 0 to T
+</pre><p> The analytical solution is: </p><pre class="fragment">d = v0*T + a*T^2/2 + q*T^3/3
+</pre><p> The expected results of the numerical methods depend on their specific algorithms.</p>
+<p>Midpoint: </p><pre class="fragment">M = T * v(T/2)
+</pre><p> Trapezoid: </p><pre class="fragment">R = T * (v(0) + v(T)) / 2
+</pre><p> Simpson: </p><pre class="fragment">S = T * (v(0) + 4*v(T/2) + v(T)) / 6
+</pre><p> Simpson's rule is mathematically exact for the selected quadratic velocity model, subject to floating-point rounding.</p>
+<h1><a class="anchor" id="autotoc_md268"></a>
+12. Test Case Derivation</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Group   </th><th class="markdownTableHeadNone">Integration Objective   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G1   </td><td class="markdownTableBodyNone">Concrete algorithm integration   </td><td class="markdownTableBodyNone">OI01-OI03    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G2   </td><td class="markdownTableBodyNone">Runtime algorithm replacement   </td><td class="markdownTableBodyNone">OI04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G3   </td><td class="markdownTableBodyNone">Composition and physics consistency   </td><td class="markdownTableBodyNone">OI05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G4   </td><td class="markdownTableBodyNone">Agreement for constant velocity   </td><td class="markdownTableBodyNone">OI06    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G5   </td><td class="markdownTableBodyNone">Invalid interface input   </td><td class="markdownTableBodyNone">OI07    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G6   </td><td class="markdownTableBodyNone">Virtual invocation verification   </td><td class="markdownTableBodyNone">OI08   </td></tr>
+</table>
+<p>Total registered cases: </p><pre class="fragment">3 + 1 + 1 + 1 + 1 + 1 = 8
+</pre> <h1><a class="anchor" id="autotoc_md269"></a>
+13. Complete Test Cases</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Algorithm   </th><th class="markdownTableHeadRight">Initial Velocity   </th><th class="markdownTableHeadRight">Acceleration   </th><th class="markdownTableHeadRight">Quadratic   </th><th class="markdownTableHeadRight">Duration   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI01   </td><td class="markdownTableBodyNone">Midpoint   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI02   </td><td class="markdownTableBodyNone">Trapezoid   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI03   </td><td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">8/3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI04   </td><td class="markdownTableBodyNone">All three   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyRight">3   </td><td class="markdownTableBodyRight">1   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">12, 14, 38/3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI05   </td><td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">Motion acceleration   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0.1   </td><td class="markdownTableBodyNone">0.95095    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI06   </td><td class="markdownTableBodyNone">All three   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">4   </td><td class="markdownTableBodyNone">20 each    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI07   </td><td class="markdownTableBodyNone">Simpson   </td><td class="markdownTableBodyRight">10   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">-1   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI08   </td><td class="markdownTableBodyNone">RecordingIntegrator   </td><td class="markdownTableBodyRight">5   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">2   </td><td class="markdownTableBodyNone">10 and called=true   </td></tr>
+</table>
+<p>OI05 also checks composition and cross-function consistency.</p>
+<h1><a class="anchor" id="autotoc_md270"></a>
+14. Detailed Test Oracle</h1>
+<h2><a class="anchor" id="autotoc_md271"></a>
+14.1 OI01: Midpoint Integration</h2>
+<p>Inputs: </p><pre class="fragment">v0 = 0
+a = 0
+q = 1
+T = 2
+</pre><p> Velocity function: </p><pre class="fragment">v(t) = t^2
+</pre><p> Midpoint result: </p><pre class="fragment">M = 2 * v(1)
+  = 2 * 1
+  = 2
+</pre><p> Expected displacement: 2 metres.</p>
+<h2><a class="anchor" id="autotoc_md272"></a>
+14.2 OI02: Trapezoid Integration</h2>
+<p>Using the same quadratic velocity model: </p><pre class="fragment">R = 2 * (v(0) + v(2)) / 2
+  = 2 * (0 + 4) / 2
+  = 4
+</pre><p> Expected displacement: 4 metres.</p>
+<h2><a class="anchor" id="autotoc_md273"></a>
+14.3 OI03: Simpson Integration</h2>
+<pre class="fragment">S = 2 * (v(0) + 4*v(1) + v(2)) / 6
+
+  = 2 * (0 + 4 + 4) / 6
+
+  = 8 / 3
+</pre><p> Expected displacement: 8/3 metres.</p>
+<h2><a class="anchor" id="autotoc_md274"></a>
+14.4 OI04: Runtime Algorithm Replacement</h2>
+<p>Inputs: </p><pre class="fragment">v0 = 2
+a = 3
+q = 1
+T = 2
+</pre><p> Velocity model: </p><pre class="fragment">v(t) = 2 + 3*t + t^2
+</pre><p> Required function values: </p><pre class="fragment">v(0) = 2
+v(1) = 6
+v(2) = 12
+</pre><p> Midpoint: </p><pre class="fragment">M = 2 * 6
+  = 12
+</pre><p> Trapezoid: </p><pre class="fragment">R = 2 * (2 + 12) / 2
+  = 14
+</pre><p> Simpson: </p><pre class="fragment">S = 2 * (2 + 4*6 + 12) / 6
+  = 38 / 3
+</pre><p> Expected sequence: </p><pre class="fragment">12, 14, 38/3
+</pre><p> The owning base-class pointer is assigned different concrete <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> objects.</p>
+<p>The same <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> interface is used for all three calculations.</p>
+<h2><a class="anchor" id="autotoc_md275"></a>
+14.5 OI05: Composition and Physics Integration</h2>
+<p>A <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> object is constructed with: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.1 m
+</pre><p> Motion inputs: </p><pre class="fragment">Position = 10 m
+Velocity = 10 m/s
+Force = 0 N
+Drag coefficient = 0
+Density = 1.225 kg/m^3
+dt = 0.1 seconds
+</pre><p> Since external force and drag are zero: </p><pre class="fragment">a = -9.81 m/s^2
+</pre><p> The motion calculation provides this acceleration to the test driver.</p>
+<p>The driver passes the returned acceleration into <a class="el" href="classSimulator.html#a5172b3260a6fad4ad8506e67e67071a2" title="Calculates displacement using a numerical integrator.">Simulator::integrateVelocity</a>.</p>
+<p>The prescribed velocity function is: </p><pre class="fragment">v(t) = 10 - 9.81*t
+</pre><p> Analytical displacement: </p><pre class="fragment">d = 10*0.1 - 9.81*0.1^2/2
+  = 1 - 0.04905
+  = 0.95095 m
+</pre><p> Expected updated position: </p><pre class="fragment">p = 10 + 0.95095
+  = 10.95095 m
+</pre><p> The test asserts:</p>
+<ul>
+<li>The contained <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass is 10 kg.</li>
+<li>Numerical displacement is 0.95095 metres.</li>
+<li>Initial position plus displacement agrees with the calculated motion position.</li>
+</ul>
+<p>The integration test connects composition, physics calculations and polymorphic numerical integration.</p>
+<p>It does not imply that calculateMotionStep directly calls integrateVelocity.</p>
+<h2><a class="anchor" id="autotoc_md276"></a>
+14.6 OI06: Constant Velocity</h2>
+<p>Inputs: </p><pre class="fragment">v0 = 5 m/s
+a = 0
+q = 0
+T = 4 seconds
+</pre><p> Velocity is constant: </p><pre class="fragment">v(t) = 5
+</pre><p> Expected displacement: </p><pre class="fragment">d = 5 * 4
+  = 20 m
+</pre><p> All three numerical algorithms must produce the same result.</p>
+<p>The test invokes the algorithms through a collection of base-class pointers.</p>
+<h2><a class="anchor" id="autotoc_md277"></a>
+14.7 OI07: Invalid Duration</h2>
+<p>Input: </p><pre class="fragment">T = -1 second
+</pre><p> The permitted interval is: </p><pre class="fragment">[0, 100] seconds
+</pre><p> Expected: </p><pre class="fragment">std::invalid_argument
+</pre><p> The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> validation rejects the duration before invoking the integration algorithm according to the source logic.</p>
+<p>The test verifies the exception type.</p>
+<p>It does not independently record whether the concrete algorithm was invoked.</p>
+<h2><a class="anchor" id="autotoc_md278"></a>
+14.8 OI08: Virtual Method Dispatch</h2>
+<p>Inputs: </p><pre class="fragment">v0 = 5 m/s
+a = 0
+q = 0
+T = 2 seconds
+</pre><p> The RecordingIntegrator performs a midpoint calculation.</p>
+<p>Expected displacement: </p><pre class="fragment">d = 2 * 5
+  = 10 m
+</pre><p> Expected invocation evidence: </p><pre class="fragment">called = true
+</pre><p> This verifies that the supplied test implementation is invoked through the abstract interface.</p>
+<h1><a class="anchor" id="autotoc_md279"></a>
+15. Test Double Design</h1>
+<p>A test double substitutes for a production dependency during testing.</p>
+<p>RecordingIntegrator derives from <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> and overrides the integrate method.</p>
+<p>It performs a simple numerical calculation and records whether the method was called.</p>
+<p>Its internal Boolean flag begins as false.</p>
+<p>During integrate invocation: </p><pre class="fragment">called = true
+</pre><p> The flag is mutable because the overridden interface operation is const.</p>
+<p>The test double provides spy-style interaction verification.</p>
+<h2><a class="anchor" id="autotoc_md280"></a>
+Verification</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Property   </th><th class="markdownTableHeadNone">Assertion    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Expected displacement   </td><td class="markdownTableBodyNone">EXPECT_NEAR(result, 10, 1e-8)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Method invocation   </td><td class="markdownTableBodyNone">EXPECT_TRUE(method.called)   </td></tr>
+</table>
+<p>The test verifies at least one invocation.</p>
+<p>It does not record invocation count, individual argument values or call ordering.</p>
+<h1><a class="anchor" id="autotoc_md281"></a>
+16. Interface Traceability Matrix</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Relevant Interfaces    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI01   </td><td class="markdownTableBodyNone">OI-I01, OI-I02, OI-I03, OI-I04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI02   </td><td class="markdownTableBodyNone">OI-I01, OI-I02, OI-I03, OI-I04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI03   </td><td class="markdownTableBodyNone">OI-I01, OI-I02, OI-I03, OI-I04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI04   </td><td class="markdownTableBodyNone">OI-I01, OI-I02, OI-I03, OI-I04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI05   </td><td class="markdownTableBodyNone">OI-I01-OI-I06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI06   </td><td class="markdownTableBodyNone">OI-I01, OI-I02, OI-I03, OI-I04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OI07   </td><td class="markdownTableBodyNone">OI-I01, OI-I04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OI08   </td><td class="markdownTableBodyNone">OI-I01, OI-I02, OI-I03, OI-I04, OI-I07   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md282"></a>
+17. Object-Oriented Traceability</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Concept   </th><th class="markdownTableHeadNone">Test Evidence    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Composition   </td><td class="markdownTableBodyNone">OI05    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Encapsulation   </td><td class="markdownTableBodyNone">OI05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Abstraction   </td><td class="markdownTableBodyNone">OI01-OI06, OI08    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Inherited virtual implementations   </td><td class="markdownTableBodyNone">OI01-OI06, OI08    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Runtime polymorphism   </td><td class="markdownTableBodyNone">OI01-OI06, OI08    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Runtime algorithm replacement   </td><td class="markdownTableBodyNone">OI04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Dependency injection   </td><td class="markdownTableBodyNone">OI01-OI08    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Interface validation   </td><td class="markdownTableBodyNone">OI07    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Test-double verification   </td><td class="markdownTableBodyNone">OI08   </td></tr>
+</table>
+<p>The matrix describes the object-oriented behaviour targeted by the tests.</p>
+<p>The underlying inheritance and privacy properties are also examined through source inspection and OOP unit testing.</p>
+<h1><a class="anchor" id="autotoc_md283"></a>
+18. Test Drivers and Test Doubles</h1>
+<p>Google Test provides the integration test drivers.</p>
+<p>The drivers construct objects, supply physical parameters and invoke the selected interfaces.</p>
+<p>OI01-OI07 use production implementations.</p>
+<p>OI08 supplies RecordingIntegrator as a test double.</p>
+<p>No additional simulated physics components are required.</p>
+<h1><a class="anchor" id="autotoc_md284"></a>
+19. Test Assertions</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Assertion   </th><th class="markdownTableHeadNone">Purpose    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_NEAR   </td><td class="markdownTableBodyNone">Verify expected numerical displacement    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_DOUBLE_EQ   </td><td class="markdownTableBodyNone">Verify stored cannonball mass    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_THROW   </td><td class="markdownTableBodyNone">Verify invalid duration exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_TRUE   </td><td class="markdownTableBodyNone">Verify recorded virtual invocation   </td></tr>
+</table>
+<p>Absolute numerical tolerance: </p><pre class="fragment">1e-8
+</pre><p> Exception messages are not verified.</p>
+<h1><a class="anchor" id="autotoc_md285"></a>
+20. Test Implementation</h1>
+<p>The tests are implemented using Google Test.</p>
+<p>The integration executable links against: </p><pre class="fragment">PhysicsSimulatorCore
+GTest::gtest_main
+</pre><p> CTest discovers the cases and assigns the oop-integration label.</p>
+<p>Each registered test has a ten-second timeout.</p>
+<ul>
+<li><a href="test.cpp">C++ integration tests</a></li>
+<li><a href="../CMakeLists.txt">CMake configuration</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md286"></a>
+21. Test Execution</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+</pre><p> Execute the OOP integration suite: </p><pre class="fragment">ctest --test-dir build -L "^oop-integration$" --output-on-failure
+</pre><p> Alternatively: </p><pre class="fragment">./build/testing/oop/oop_integration_test
+</pre> <h1><a class="anchor" id="autotoc_md287"></a>
+22. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Registered cases   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed cases   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Successful calculation scenarios   </td><td class="markdownTableBodyRight">7    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Invalid-input scenarios   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100 percent   </td></tr>
+</table>
+<ul>
+<li><a href="test_results.txt">Execution results</a></li>
+</ul>
+<p>All eight cases passed according to the recorded CTest execution report.</p>
+<p>OI04 and OI06 each exercise three concrete algorithms but remain individual registered test cases.</p>
+<h1><a class="anchor" id="autotoc_md288"></a>
+23. Coverage and Limitations</h1>
+<p>The suite examines:</p>
+<ul>
+<li>Integration through an abstract interface.</li>
+<li>Three production numerical algorithms.</li>
+<li>Composition and encapsulated properties.</li>
+<li>Runtime algorithm replacement.</li>
+<li>Physical parameter propagation.</li>
+<li>Constant velocity consistency.</li>
+<li>Invalid integration duration.</li>
+<li>Virtual method delegation.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Only selected numerical parameter combinations are examined.</li>
+<li>The test double records invocation but not exact invocation counts or argument values.</li>
+<li>The dedicated suite does not test every non-finite input parameter.</li>
+<li>Non-finite displacement handling is not directly tested by this integration suite.</li>
+<li>Zero and maximum integration durations are not explicitly tested here.</li>
+<li>Exception messages are not checked.</li>
+<li>Numerical algorithms use one interval.</li>
+<li>Memory usage and object lifetime are not independently instrumented.</li>
+<li>Interface coverage is based on analytical traceability rather than runtime call tracing.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md289"></a>
+24. Related Documentation</h1>
+<ul>
+<li><a class="el" href="md_testing_2oop_2oop__testing.html">OOP Testing Overview</a></li>
+<li><a class="el" href="md_testing_2oop_2unit_2unit__testing.html">OOP Unit Testing</a></li>
+<li><a class="el" href="md_testing_2oop_2system_2system__testing.html">OOP System Testing</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md290"></a>
+25. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Object-Oriented and Integration Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

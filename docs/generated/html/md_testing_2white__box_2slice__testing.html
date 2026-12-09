@@ -93,16 +93,16 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2slice__testing
   <div class="headertitle"><div class="title">Backward Slice Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md334"></a> </p>
-<h1><a class="anchor" id="autotoc_md335"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md566"></a> </p>
+<h1><a class="anchor" id="autotoc_md567"></a>
 1. Introduction</h1>
 <p>Slice Testing is a white-box testing technique that examines statements influencing selected variables at particular program points.</p>
 <p>A program slice identifies relevant statements according to data dependencies and control dependencies.</p>
 <p>Unlike Path Testing, which examines execution paths, and Data-flow Testing, which examines definition-use associations, Slice Testing focuses on the statements influencing a selected variable or output.</p>
-<h1><a class="anchor" id="autotoc_md336"></a>
+<h1><a class="anchor" id="autotoc_md568"></a>
 2. Function Under Test</h1>
 <p><code>Simulator::simulateLanding(height, velocity)</code></p>
-<h2><a class="anchor" id="autotoc_md337"></a>
+<h2><a class="anchor" id="autotoc_md569"></a>
 Source Code</h2>
 <ul>
 <li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
@@ -118,7 +118,7 @@ steps
 <li>Final velocity.</li>
 <li>Simulation step count.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md338"></a>
+<h1><a class="anchor" id="autotoc_md570"></a>
 3. Objectives</h1>
 <p>The objectives are to:</p>
 <ul>
@@ -130,7 +130,7 @@ steps
 <li>Verify single and repeated simulation iterations.</li>
 <li>Verify final numerical results.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md339"></a>
+<h1><a class="anchor" id="autotoc_md571"></a>
 4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -169,21 +169,21 @@ steps
 <td class="markdownTableBodyNone">A16   </td><td class="markdownTableBodyNone">Numerical comparisons use a tolerance of 1e-8 where applicable.   </td></tr>
 </table>
 <p>The analysis assumes ordinary sequential execution of the selected function.</p>
-<h1><a class="anchor" id="autotoc_md340"></a>
+<h1><a class="anchor" id="autotoc_md572"></a>
 5. Program Slicing Techniques</h1>
-<h2><a class="anchor" id="autotoc_md341"></a>
+<h2><a class="anchor" id="autotoc_md573"></a>
 5.1 Static Backward Slicing</h2>
 <p>Identifies statements that may influence a selected variable at a particular point across possible executions.</p>
-<h2><a class="anchor" id="autotoc_md342"></a>
+<h2><a class="anchor" id="autotoc_md574"></a>
 5.2 Static Forward Slicing</h2>
 <p>Identifies statements that may be influenced by a selected variable definition or program point.</p>
-<h2><a class="anchor" id="autotoc_md343"></a>
+<h2><a class="anchor" id="autotoc_md575"></a>
 5.3 Dynamic Backward Slicing</h2>
 <p>Identifies statements influencing a selected variable during a particular execution.</p>
-<h2><a class="anchor" id="autotoc_md344"></a>
+<h2><a class="anchor" id="autotoc_md576"></a>
 5.4 Dynamic Forward Slicing</h2>
 <p>Identifies statements influenced by a selected definition during a particular execution.</p>
-<h2><a class="anchor" id="autotoc_md345"></a>
+<h2><a class="anchor" id="autotoc_md577"></a>
 5.5 Technique Selection</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -199,13 +199,13 @@ steps
 </table>
 <p>Static backward slicing was selected because the objective is to identify statements that may influence the returned values.</p>
 <p>The analysis considers the original source structure rather than one execution trace.</p>
-<h1><a class="anchor" id="autotoc_md346"></a>
+<h1><a class="anchor" id="autotoc_md578"></a>
 6. Slicing Criterion</h1>
 <p>A slicing criterion is represented as: </p><pre class="fragment">C = (n, V)
 </pre><p> Where: </p><pre class="fragment">n = Selected program point
 V = Variable or set of variables of interest
 </pre><p> A backward slice contains statements that may influence the selected variable at the selected program point.</p>
-<h1><a class="anchor" id="autotoc_md347"></a>
+<h1><a class="anchor" id="autotoc_md579"></a>
 7. Selected Slicing Criteria</h1>
 <p>The function contains two successful return locations: </p><pre class="fragment">N8: Immediate return
 N13: Final landing return
@@ -223,26 +223,26 @@ N13: Final landing return
 </table>
 <p>Each slice group represents one selected output across the two return locations.</p>
 <p>The dependency diagrams show the combined statement groups for each output.</p>
-<h1><a class="anchor" id="autotoc_md348"></a>
+<h1><a class="anchor" id="autotoc_md580"></a>
 8. Dependency Types</h1>
-<h2><a class="anchor" id="autotoc_md349"></a>
+<h2><a class="anchor" id="autotoc_md581"></a>
 8.1 Data Dependency</h2>
 <p>A statement has a data dependency when it uses a value defined by another statement.</p>
 <p>Example: </p><pre class="fragment">position = nextPosition;
 </pre><p> The new position depends on the previous calculation of nextPosition.</p>
-<h2><a class="anchor" id="autotoc_md350"></a>
+<h2><a class="anchor" id="autotoc_md582"></a>
 8.2 Control Dependency</h2>
 <p>A statement has a control dependency when its execution depends on the outcome of a decision.</p>
 <p>Example: </p><pre class="fragment">if (nextPosition &lt;= 0.0)
 </pre><p> The final landing updates are executed only when this condition is satisfied.</p>
-<h2><a class="anchor" id="autotoc_md351"></a>
+<h2><a class="anchor" id="autotoc_md583"></a>
 8.3 Transitive Dependency</h2>
 <p>A statement may indirectly influence an output through intermediate values.</p>
 <p>For example: </p><pre class="fragment">velocity -&gt; nextPosition
          -&gt; landing decision
          -&gt; final step count
 </pre><p> Although velocity is not directly added to the step counter, it influences how many iterations are executed.</p>
-<h1><a class="anchor" id="autotoc_md352"></a>
+<h1><a class="anchor" id="autotoc_md584"></a>
 9. Numbered Statement Groups</h1>
 <p>The node identifiers follow the Basis Path Testing and Data-flow Testing analyses.</p>
 <p>Some original nodes are subdivided to distinguish individual assignments.</p>
@@ -292,7 +292,7 @@ N13: Final landing return
 </table>
 <p>The N5, N12 and N14 subdivisions are analytical labels for individual statements within the original numbered source nodes.</p>
 <p>They are not additional production statements.</p>
-<h1><a class="anchor" id="autotoc_md353"></a>
+<h1><a class="anchor" id="autotoc_md585"></a>
 10. Backward Slice Derivation Method</h1>
 <p>The manual analysis follows these steps:</p>
 <ol type="1">
@@ -307,27 +307,27 @@ N13: Final landing return
 <li>Select test inputs exercising the relevant statements.</li>
 </ol>
 <p>The result is a source-level dependency analysis rather than an independently generated compiler slice.</p>
-<h1><a class="anchor" id="autotoc_md354"></a>
+<h1><a class="anchor" id="autotoc_md586"></a>
 11. Slice S1: Landing Time</h1>
-<h2><a class="anchor" id="autotoc_md355"></a>
+<h2><a class="anchor" id="autotoc_md587"></a>
 11.1 Criterion</h2>
 <p>Primary: </p><pre class="fragment">(N13, time)
 </pre><p> Supplementary: </p><pre class="fragment">(N8, time)
-</pre> <h2><a class="anchor" id="autotoc_md356"></a>
+</pre> <h2><a class="anchor" id="autotoc_md588"></a>
 11.2 Direct Dependencies</h2>
 <p>The returned time depends on: </p><pre class="fragment">N5b: Initial time
 N14c: Accumulated time
 N12b: Final time update
 </pre><p> The final update uses remaining time: </p><pre class="fragment">time += remaining;
 </pre><p> Therefore, N12a is also relevant.</p>
-<h2><a class="anchor" id="autotoc_md357"></a>
+<h2><a class="anchor" id="autotoc_md589"></a>
 11.3 Indirect Dependencies</h2>
 <p>Remaining time depends on: </p><pre class="fragment">position
 velocity
 g
 </pre><p> The number of time updates depends on the landing condition.</p>
 <p>Therefore, the position calculation, velocity updates, position updates and landing decision are also relevant.</p>
-<h2><a class="anchor" id="autotoc_md358"></a>
+<h2><a class="anchor" id="autotoc_md590"></a>
 11.4 Relevant Statement Groups</h2>
 <p>Combined output-specific slice: </p><pre class="fragment">Entry
 N1-N4
@@ -337,7 +337,7 @@ N9-N11
 N12a, N12b
 N13
 N14a, N14b, N14c
-</pre> <h2><a class="anchor" id="autotoc_md359"></a>
+</pre> <h2><a class="anchor" id="autotoc_md591"></a>
 11.5 Irrelevant Statement Groups</h2>
 <pre class="fragment">N5c
 N12c
@@ -346,7 +346,7 @@ N12e
 N14d
 </pre><p> The final velocity assignment does not influence the already calculated landing time.</p>
 <p>The step counter is not used to calculate time.</p>
-<h2><a class="anchor" id="autotoc_md360"></a>
+<h2><a class="anchor" id="autotoc_md592"></a>
 11.6 Output-Specific Statement Representation</h2>
 <p>The following pseudocode retains the relevant operations for landing time. </p><pre class="fragment">Validate height and velocity
 
@@ -376,13 +376,13 @@ while true:
     velocity -= g * dt
     time += dt
 </pre><p> This is explanatory pseudocode. It is not a separately compiled program.</p>
-<h2><a class="anchor" id="autotoc_md361"></a>
+<h2><a class="anchor" id="autotoc_md593"></a>
 11.7 Slice Diagram</h2>
 <p><img src="../../docs/images/slice_time.png" alt="Backward slice for landing time" class="inline"/></p>
 <ul>
 <li><a href="../../docs/images/slice_time.dot">Graphviz source</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md362"></a>
+<h2><a class="anchor" id="autotoc_md594"></a>
 11.8 Selected Tests</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -394,25 +394,25 @@ while true:
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">ST03   </td><td class="markdownTableBodyNone">Verify time during upward launch and return.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md363"></a>
+<h1><a class="anchor" id="autotoc_md595"></a>
 12. Slice S2: Final Velocity</h1>
-<h2><a class="anchor" id="autotoc_md364"></a>
+<h2><a class="anchor" id="autotoc_md596"></a>
 12.1 Criterion</h2>
 <p>Primary: </p><pre class="fragment">(N13, velocity)
 </pre><p> Supplementary: </p><pre class="fragment">(N8, velocity)
-</pre> <h2><a class="anchor" id="autotoc_md365"></a>
+</pre> <h2><a class="anchor" id="autotoc_md597"></a>
 12.2 Direct Dependencies</h2>
 <p>The returned velocity depends on: </p><pre class="fragment">Entry: Initial velocity
 N14b: Velocity updates
 N12c: Final velocity update
 </pre><p> The final velocity update uses remaining time. </p><pre class="fragment">velocity -= g * remaining;
 </pre><p> Therefore, N12a is relevant.</p>
-<h2><a class="anchor" id="autotoc_md366"></a>
+<h2><a class="anchor" id="autotoc_md598"></a>
 12.3 Indirect Dependencies</h2>
 <p>The number of velocity updates depends on when the ball reaches the ground.</p>
 <p>The landing decision depends on nextPosition, which depends on position, velocity, dt and g.</p>
 <p>Consequently, position updates and landing control predicates are retained.</p>
-<h2><a class="anchor" id="autotoc_md367"></a>
+<h2><a class="anchor" id="autotoc_md599"></a>
 12.4 Relevant Statement Groups</h2>
 <p>Combined output-specific slice: </p><pre class="fragment">Entry
 N1-N4
@@ -422,7 +422,7 @@ N9-N11
 N12a, N12c
 N13
 N14a, N14b
-</pre> <h2><a class="anchor" id="autotoc_md368"></a>
+</pre> <h2><a class="anchor" id="autotoc_md600"></a>
 12.5 Irrelevant Statement Groups</h2>
 <pre class="fragment">N5b
 N5c
@@ -433,7 +433,7 @@ N14c
 N14d
 </pre><p> Accumulated time and the step counter do not directly influence velocity.</p>
 <p>The remaining duration of the final step is still required.</p>
-<h2><a class="anchor" id="autotoc_md369"></a>
+<h2><a class="anchor" id="autotoc_md601"></a>
 12.6 Output-Specific Statement Representation</h2>
 <pre class="fragment">Validate height and velocity
 
@@ -461,13 +461,13 @@ while true:
     position = nextPosition
     velocity -= g * dt
 </pre><p> This is explanatory pseudocode. It is not a separately compiled program.</p>
-<h2><a class="anchor" id="autotoc_md370"></a>
+<h2><a class="anchor" id="autotoc_md602"></a>
 12.7 Slice Diagram</h2>
 <p><img src="../../docs/images/slice_velocity.png" alt="Backward slice for final velocity" class="inline"/></p>
 <ul>
 <li><a href="../../docs/images/slice_velocity.dot">Graphviz source</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md371"></a>
+<h2><a class="anchor" id="autotoc_md603"></a>
 12.8 Selected Tests</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -479,24 +479,24 @@ while true:
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">ST06   </td><td class="markdownTableBodyNone">Verify final velocity after an upward launch.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md372"></a>
+<h1><a class="anchor" id="autotoc_md604"></a>
 13. Slice S3: Simulation Step Count</h1>
-<h2><a class="anchor" id="autotoc_md373"></a>
+<h2><a class="anchor" id="autotoc_md605"></a>
 13.1 Criterion</h2>
 <p>Primary: </p><pre class="fragment">(N13, steps)
 </pre><p> Supplementary: </p><pre class="fragment">(N8, steps)
-</pre> <h2><a class="anchor" id="autotoc_md374"></a>
+</pre> <h2><a class="anchor" id="autotoc_md606"></a>
 13.2 Direct Dependencies</h2>
 <p>The returned step count depends on: </p><pre class="fragment">N5c: Initialize steps
 N14d: Increment normal step count
 N12e: Increment final step count
-</pre> <h2><a class="anchor" id="autotoc_md375"></a>
+</pre> <h2><a class="anchor" id="autotoc_md607"></a>
 13.3 Indirect Dependencies</h2>
 <p>The number of increments depends on the number of iterations executed.</p>
 <p>The landing decision is influenced by position, velocity, dt and g.</p>
 <p>Therefore, the position and velocity updates remain relevant to the slice.</p>
 <p>The calculated remaining duration does not determine whether the final step counter is incremented.</p>
-<h2><a class="anchor" id="autotoc_md376"></a>
+<h2><a class="anchor" id="autotoc_md608"></a>
 13.4 Relevant Statement Groups</h2>
 <p>Combined output-specific slice: </p><pre class="fragment">Entry
 N1-N4
@@ -506,7 +506,7 @@ N9-N11
 N12e
 N13
 N14a, N14b, N14d
-</pre> <h2><a class="anchor" id="autotoc_md377"></a>
+</pre> <h2><a class="anchor" id="autotoc_md609"></a>
 13.5 Irrelevant Statement Groups</h2>
 <pre class="fragment">N5b
 N12a
@@ -515,7 +515,7 @@ N12c
 N12d
 N14c
 </pre><p> Time accumulation and the calculation of final velocity do not determine the number of simulation steps.</p>
-<h2><a class="anchor" id="autotoc_md378"></a>
+<h2><a class="anchor" id="autotoc_md610"></a>
 13.6 Output-Specific Statement Representation</h2>
 <pre class="fragment">Validate height and velocity
 
@@ -540,13 +540,13 @@ while true:
     velocity -= g * dt
     ++steps
 </pre><p> This is explanatory pseudocode. It is not a separately compiled program.</p>
-<h2><a class="anchor" id="autotoc_md379"></a>
+<h2><a class="anchor" id="autotoc_md611"></a>
 13.7 Slice Diagram</h2>
 <p><img src="../../docs/images/slice_steps.png" alt="Backward slice for simulation step count" class="inline"/></p>
 <ul>
 <li><a href="../../docs/images/slice_steps.dot">Graphviz source</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md380"></a>
+<h2><a class="anchor" id="autotoc_md612"></a>
 13.8 Selected Tests</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -558,7 +558,7 @@ while true:
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">ST09   </td><td class="markdownTableBodyNone">Verify repeated step-count increments.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md381"></a>
+<h1><a class="anchor" id="autotoc_md613"></a>
 14. Complete Slice Dependency Matrix</h1>
 <p>X indicates that a statement group is retained in the combined output-specific analysis.</p>
 <p>A dash indicates that the statement group is not required for the selected output.</p>
@@ -606,7 +606,7 @@ while true:
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">N14d: Loop step increment   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">-   </td><td class="markdownTableBodyNone">X   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md382"></a>
+<h1><a class="anchor" id="autotoc_md614"></a>
 15. Comparison of the Three Slices</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -628,24 +628,24 @@ while true:
 </table>
 <p>The three slices overlap because the landing condition is influenced by the same position and velocity updates.</p>
 <p>Different slices do not need to contain mutually exclusive statement sets.</p>
-<h1><a class="anchor" id="autotoc_md383"></a>
+<h1><a class="anchor" id="autotoc_md615"></a>
 16. Test Case Derivation</h1>
 <p>Three representative tests are selected for each output-specific slice group.</p>
-<h2><a class="anchor" id="autotoc_md384"></a>
+<h2><a class="anchor" id="autotoc_md616"></a>
 16.1 Time Slice</h2>
 <ul>
 <li>Immediate return.</li>
 <li>Free fall with repeated iterations.</li>
 <li>Upward launch followed by landing.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md385"></a>
+<h2><a class="anchor" id="autotoc_md617"></a>
 16.2 Velocity Slice</h2>
 <ul>
 <li>Immediate return with downward velocity.</li>
 <li>Free fall with repeated velocity updates.</li>
 <li>Upward launch followed by downward landing.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md386"></a>
+<h2><a class="anchor" id="autotoc_md618"></a>
 16.3 Step Slice</h2>
 <ul>
 <li>Zero iterations.</li>
@@ -656,7 +656,7 @@ while true:
 Tests per group = 3
 Total test cases = 3 x 3 = 9
 </pre><p> The number of tests is a selected test design decision, not a universal formula for determining slice testing adequacy.</p>
-<h1><a class="anchor" id="autotoc_md387"></a>
+<h1><a class="anchor" id="autotoc_md619"></a>
 17. Complete Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -684,7 +684,7 @@ Total test cases = 3 x 3 = 9
 <p>Velocity is expressed in m/s.</p>
 <p>Time is expressed in seconds.</p>
 <p>Step count is an integer.</p>
-<h1><a class="anchor" id="autotoc_md388"></a>
+<h1><a class="anchor" id="autotoc_md620"></a>
 18. Test Case Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -710,7 +710,7 @@ Total test cases = 3 x 3 = 9
 </table>
 <p>This matrix identifies the particular output-specific behaviour targeted by each test.</p>
 <p>It does not imply that only the listed statements execute during the test.</p>
-<h1><a class="anchor" id="autotoc_md389"></a>
+<h1><a class="anchor" id="autotoc_md621"></a>
 19. Mathematical Test Oracle</h1>
 <p>For constant gravitational acceleration: </p><pre class="fragment">p(t) = h + v0*t - 0.5*g*t^2
 
@@ -721,51 +721,51 @@ v(t) = v0 - g*t
 </pre><p> Where: </p><pre class="fragment">g = 9.81 m/s^2
 dt = 0.01 seconds
 </pre><p> The immediate-return condition is handled separately.</p>
-<h2><a class="anchor" id="autotoc_md390"></a>
+<h2><a class="anchor" id="autotoc_md622"></a>
 19.1 ST01: Initial Time</h2>
 <pre class="fragment">h = 0
 v0 = 0
 </pre><p> Expected time: </p><pre class="fragment">t = 0 seconds
-</pre> <h2><a class="anchor" id="autotoc_md391"></a>
+</pre> <h2><a class="anchor" id="autotoc_md623"></a>
 19.2 ST02: Free-Fall Time</h2>
 <pre class="fragment">h = 10
 v0 = 0
 
 t = sqrt(2*10 / 9.81)
   = sqrt(20 / 9.81)
-</pre> <h2><a class="anchor" id="autotoc_md392"></a>
+</pre> <h2><a class="anchor" id="autotoc_md624"></a>
 19.3 ST03: Upward Launch Time</h2>
 <pre class="fragment">h = 0
 v0 = 10
 
 t = 2*10 / 9.81
   = 20 / 9.81
-</pre> <h2><a class="anchor" id="autotoc_md393"></a>
+</pre> <h2><a class="anchor" id="autotoc_md625"></a>
 19.4 ST04: Initial Velocity</h2>
 <pre class="fragment">h = 0
 v0 = -5
 </pre><p> The function returns immediately.</p>
 <p>Expected velocity: </p><pre class="fragment">vf = -5 m/s
-</pre> <h2><a class="anchor" id="autotoc_md394"></a>
+</pre> <h2><a class="anchor" id="autotoc_md626"></a>
 19.5 ST05: Free-Fall Velocity</h2>
 <pre class="fragment">h = 10
 v0 = 0
 
 vf = -sqrt(2*9.81*10)
    = -sqrt(196.2)
-</pre> <h2><a class="anchor" id="autotoc_md395"></a>
+</pre> <h2><a class="anchor" id="autotoc_md627"></a>
 19.6 ST06: Upward Launch Velocity</h2>
 <pre class="fragment">h = 0
 v0 = 10
 
 vf = -sqrt(10^2)
    = -10 m/s
-</pre> <h2><a class="anchor" id="autotoc_md396"></a>
+</pre> <h2><a class="anchor" id="autotoc_md628"></a>
 19.7 ST07: Zero Steps</h2>
 <pre class="fragment">h = 0
 v0 = 0
 </pre><p> The simulation loop is not entered. </p><pre class="fragment">steps = 0
-</pre> <h2><a class="anchor" id="autotoc_md397"></a>
+</pre> <h2><a class="anchor" id="autotoc_md629"></a>
 19.8 ST08: Single Step</h2>
 <pre class="fragment">h = 0.0001
 v0 = 0
@@ -773,7 +773,7 @@ v0 = 0
 t = sqrt(0.0002 / 9.81)
 </pre><p> The landing time is less than dt. </p><pre class="fragment">steps = ceil(t / 0.01)
       = 1
-</pre> <h2><a class="anchor" id="autotoc_md398"></a>
+</pre> <h2><a class="anchor" id="autotoc_md630"></a>
 19.9 ST09: Multiple Steps</h2>
 <pre class="fragment">h = 10
 v0 = 0
@@ -783,12 +783,12 @@ t = sqrt(20 / 9.81)
 steps = ceil(t / 0.01)
       = 143
 </pre><p> This consists of 142 normal iterations and one final landing iteration.</p>
-<h1><a class="anchor" id="autotoc_md399"></a>
+<h1><a class="anchor" id="autotoc_md631"></a>
 20. Test Implementation</h1>
 <p>Google Test is used to verify the selected output values.</p>
 <p>Each test executes the original simulateLanding function.</p>
 <p>Only the output corresponding to the selected slicing criterion is asserted by the dedicated slice test.</p>
-<h2><a class="anchor" id="autotoc_md400"></a>
+<h2><a class="anchor" id="autotoc_md632"></a>
 Assertions</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -803,19 +803,19 @@ Assertions</h2>
 <p>Numerical tolerance: </p><pre class="fragment">1e-8
 </pre><p> Step counts are compared using exact integer equality.</p>
 <p>CTest registers the tests using the slice label and a timeout of 10 seconds.</p>
-<h2><a class="anchor" id="autotoc_md401"></a>
+<h2><a class="anchor" id="autotoc_md633"></a>
 Implementation Files</h2>
 <ul>
 <li><a href="slice_testing.cpp">Slice testing implementation</a></li>
 <li><a href="CMakeLists.txt">CMake configuration</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md402"></a>
+<h1><a class="anchor" id="autotoc_md634"></a>
 21. Test Execution</h1>
 <p>From the repository root: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build -L "^slice$" --output-on-failure
 </pre><p> Alternatively: </p><pre class="fragment">./build/testing/white_box/slice_testing_test
-</pre> <h1><a class="anchor" id="autotoc_md403"></a>
+</pre> <h1><a class="anchor" id="autotoc_md635"></a>
 22. Test Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -833,7 +833,7 @@ ctest --test-dir build -L "^slice$" --output-on-failure
 <ul>
 <li><a href="slice_results.txt">Execution results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md404"></a>
+<h1><a class="anchor" id="autotoc_md636"></a>
 23. Relationship to Other White-Box Techniques</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -848,7 +848,7 @@ ctest --test-dir build -L "^slice$" --output-on-failure
 <p>The three techniques analyze the same production function from different structural perspectives.</p>
 <p>Some test inputs are shared across techniques because the same execution can support different testing objectives.</p>
 <p>The resulting test suites are distinguished by their design rationale and assertions.</p>
-<h1><a class="anchor" id="autotoc_md405"></a>
+<h1><a class="anchor" id="autotoc_md637"></a>
 24. Coverage and Limitations</h1>
 <p>The test suite verifies:</p>
 <ul>
@@ -872,13 +872,13 @@ ctest --test-dir build -L "^slice$" --output-on-failure
 <li>Passing the tests does not prove that all possible slicing-related defects are absent.</li>
 </ul>
 <p>This analysis demonstrates output-oriented testing based on manually derived data and control dependencies.</p>
-<h1><a class="anchor" id="autotoc_md406"></a>
+<h1><a class="anchor" id="autotoc_md638"></a>
 25. Related Documentation</h1>
 <ul>
 <li><a class="el" href="md_testing_2white__box_2path__testing.html">Basis Path Testing</a></li>
 <li><a class="el" href="md_testing_2white__box_2dataflow__testing.html">Data-flow Testing</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md407"></a>
+<h1><a class="anchor" id="autotoc_md639"></a>
 26. Reference</h1>
 <p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Program Slicing and Structural Testing. </p>
 </div></div><!-- contents -->

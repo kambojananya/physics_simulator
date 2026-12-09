@@ -93,75 +93,709 @@ $(document).ready(function(){initNavTree('md_testing_2system_2system__testing.ht
   <div class="headertitle"><div class="title">System Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md228"></a> </p>
-<h1><a class="anchor" id="autotoc_md229"></a>
-Objective</h1>
-<p>Verify the behaviour of the complete physics simulator application from the user's perspective.</p>
-<p>System testing executes the compiled application through its command-line interface.</p>
-<h1><a class="anchor" id="autotoc_md230"></a>
-System Under Test</h1>
-<p>The compiled simulator executable integrates:</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md409"></a> </p>
+<h1><a class="anchor" id="autotoc_md410"></a>
+1. Introduction</h1>
+<p>System Testing evaluates the behaviour of the complete integrated software application.</p>
+<p>Unlike unit testing, which examines individual functions, and integration testing, which examines interactions between selected components, System Testing verifies observable application behaviour from the user's perspective.</p>
+<p>The physics simulator is tested through its command-line interface using the real compiled application.</p>
+<h1><a class="anchor" id="autotoc_md411"></a>
+2. Objectives</h1>
+<p>The objectives of this system testing suite are to:</p>
 <ul>
-<li>User input processing.</li>
-<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties.</li>
-<li>Acceleration calculations.</li>
-<li>Aerodynamic drag.</li>
-<li>Landing simulation.</li>
-<li>Integrated motion calculations.</li>
-<li>Error handling and output presentation.</li>
+<li>Verify successful execution of simulator commands.</li>
+<li>Verify complete application output.</li>
+<li>Verify user input processing.</li>
+<li>Verify numerical calculations.</li>
+<li>Verify application error handling.</li>
+<li>Verify standard output and standard error streams.</li>
+<li>Verify process exit status.</li>
+<li>Establish traceability between use cases and tests.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md231"></a>
-Testing Architecture</h1>
-<div class="fragment"><div class="line">flowchart TD</div>
-<div class="line">    A[External Test Input] --&gt; B[CTest Driver]</div>
-<div class="line">    B --&gt; C[Simulator Executable]</div>
-<div class="line">    C --&gt; D[Physics Simulator Core]</div>
-<div class="line">    D --&gt; E[Application Output]</div>
-<div class="line">    E --&gt; F[Compare Expected and Actual]</div>
-<div class="line">    F --&gt; G{Correct Result?}</div>
-<div class="line">    G --&gt;|Yes| H[Pass]</div>
-<div class="line">    G --&gt;|No| I[Fail]</div>
-<div class="line"> </div>
-<div class="line">## 15. Update TESTING.md</div>
-</div><!-- fragment --><p> bash cat &gt;&gt; <a class="el" href="TESTING_8md.html">TESTING.md</a> &lt;&lt;'EOF'</p>
-<h1><a class="anchor" id="autotoc_md232"></a>
-System Testing</h1>
-<h2><a class="anchor" id="autotoc_md233"></a>
-Objective</h2>
-<p>Verify the complete compiled simulator application through its command-line interface.</p>
-<h2><a class="anchor" id="autotoc_md234"></a>
-Selected Use Cases</h2>
+<h1><a class="anchor" id="autotoc_md412"></a>
+3. System Under Test</h1>
+<p>The system under test is the compiled simulator executable.</p>
+<p>It integrates:</p>
+<ul>
+<li>Command-line argument processing.</li>
+<li>Numeric input parsing.</li>
+<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> construction and validation.</li>
+<li>Acceleration calculations.</li>
+<li>Aerodynamic drag calculations.</li>
+<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> landing simulation.</li>
+<li>Integrated motion calculations.</li>
+<li>Numerical integration.</li>
+<li>Application help.</li>
+<li>Exception handling.</li>
+<li>Output presentation.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md413"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../main.cpp">CLI implementation</a></li>
+<li><a href="../../Simulator.hpp">Simulator header</a></li>
+<li><a href="../../Simulator.cpp">Simulator implementation</a></li>
+<li><a href="../../Integrator.cpp">Integrator implementation</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md414"></a>
+4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">Description   </th><th class="markdownTableHeadRight">Test Cases    </th></tr>
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">Acceleration   </td><td class="markdownTableBodyRight">2    </td></tr>
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">The simulator executable has been successfully built.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">Aerodynamic drag   </td><td class="markdownTableBodyRight">2    </td></tr>
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">The application uses a command-line interface.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">Landing simulation   </td><td class="markdownTableBodyRight">3    </td></tr>
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">Each test launches an independent simulator process.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">Integrated motion   </td><td class="markdownTableBodyRight">2    </td></tr>
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Input files contain command-line arguments.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">Error handling   </td><td class="markdownTableBodyRight">6    </td></tr>
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">Numerical parameters must be finite.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">UC06   </td><td class="markdownTableBodyNone">Help instructions   </td><td class="markdownTableBodyRight">1    </td></tr>
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Physical inputs must satisfy their permitted ranges.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">16   </td></tr>
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">Successful execution returns exit status 0.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">Unsuccessful execution returns exit status 1.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Successful output is written to standard output.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">Error messages are written to standard error.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Numerical output is formatted to six decimal places.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Negligible output values may be normalized to positive zero.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">Leading and trailing output whitespace is ignored by the driver.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A14   </td><td class="markdownTableBodyNone">Expected output is otherwise compared exactly.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">The simulator process has a five-second timeout.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A16   </td><td class="markdownTableBodyNone">Each CTest system case has a ten-second timeout.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A17   </td><td class="markdownTableBodyNone">Landing simulation uses constant gravity without aerodynamic drag.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A18   </td><td class="markdownTableBodyNone">Motion calculations assume constant acceleration during one time step.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A19   </td><td class="markdownTableBodyNone">The final use-case identifiers are defined in <a class="el" href="use__cases_8md.html">docs/use_cases.md</a>.   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md235"></a>
-Testing Approach</h2>
-<p>External input files supply command-line arguments to the compiled simulator executable.</p>
-<p>CTest executes the application and verifies standard output, standard error and exit status.</p>
-<h2><a class="anchor" id="autotoc_md236"></a>
-Detailed Test Plan</h2>
-<p><a class="el" href="md_testing_2system_2system__testing.html">System Testing</a></p>
-<h2><a class="anchor" id="autotoc_md237"></a>
-Execution</h2>
-<p>Inside Docker: </p><pre class="fragment">ctest --test-dir build -L "^system$" --output-on-failure
-</pre> <h2><a class="anchor" id="autotoc_md238"></a>
-Results</h2>
-<p><a href="testing/system/test_results.txt">System Test Results</a> </p>
+<p>The numerical input ranges and presentation requirements are established by the implemented simulator specification.</p>
+<h1><a class="anchor" id="autotoc_md415"></a>
+5. System Testing Approach</h1>
+<p>A black-box, use-case-based approach is selected.</p>
+<p>The tests interact with the complete application through its externally accessible command-line interface.</p>
+<p>The system tests do not directly invoke individual C++ calculation functions.</p>
+<p>Instead, the test driver launches the simulator executable and verifies externally observable results.</p>
+<p>Real production components are used throughout the application.</p>
+<p>No simulated physics components or mocked application outputs are used.</p>
+<h1><a class="anchor" id="autotoc_md416"></a>
+6. System Actor</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Actor   </th><th class="markdownTableHeadNone">Responsibility    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">User   </td><td class="markdownTableBodyNone">Selects commands, supplies physical parameters and observes results    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Automated test driver   </td><td class="markdownTableBodyNone">Performs the selected user scenarios and verifies the resulting behaviour   </td></tr>
+</table>
+<p>The automated driver acts as a surrogate user.</p>
+<h1><a class="anchor" id="autotoc_md417"></a>
+7. Use Case Specifications</h1>
+<p>The authoritative functional use-case descriptions are available in:</p>
+<ul>
+<li><a class="el" href="md_docs_2use__cases.html">Extended use cases</a></li>
+<li><a class="el" href="md_docs_2traceability__matrix.html">Requirements traceability matrix</a></li>
+</ul>
+<h2><a class="anchor" id="autotoc_md418"></a>
+7.1 Selected Use Cases</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">Description   </th><th class="markdownTableHeadNone">Selected Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">Calculate acceleration   </td><td class="markdownTableBodyNone">ST01-ST02    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">Calculate aerodynamic drag   </td><td class="markdownTableBodyNone">ST03-ST04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">Simulate cannonball landing   </td><td class="markdownTableBodyNone">ST05-ST07    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">Calculate motion step   </td><td class="markdownTableBodyNone">ST08-ST09    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">Display application help   </td><td class="markdownTableBodyNone">ST16    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EUC01   </td><td class="markdownTableBodyNone">Handle invalid input and request errors   </td><td class="markdownTableBodyNone">ST10-ST15    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EUC02   </td><td class="markdownTableBodyNone">Handle immediate landing   </td><td class="markdownTableBodyNone">ST05   </td></tr>
+</table>
+<p>UC06, numerical integration, is examined through the separate Object-Oriented System Testing suite.</p>
+<p>The current system suite contains 16 registered test cases.</p>
+<h2><a class="anchor" id="autotoc_md419"></a>
+7.2 Common Preconditions</h2>
+<ul>
+<li>The simulator executable is available.</li>
+<li>The test input file is available.</li>
+<li>The required command-line parameters are supplied for successful scenarios.</li>
+<li>The execution environment contains the necessary application dependencies.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md420"></a>
+7.3 Common Success Postconditions</h2>
+<ul>
+<li>The requested operation is performed.</li>
+<li>The result is displayed.</li>
+<li>Standard error is empty.</li>
+<li>The application returns exit status 0.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md421"></a>
+7.4 Common Failure Postconditions</h2>
+<ul>
+<li>The invalid request is rejected.</li>
+<li>An error message is written to standard error.</li>
+<li>Standard output is empty.</li>
+<li>The application returns exit status 1.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md422"></a>
+8. System Testing Architecture</h1>
+<p><img src="../../docs/images/system_testing_graph.png" alt="System testing architecture" class="inline"/></p>
+<ul>
+<li><a href="../../docs/images/system_testing_graph.dot">Graphviz source</a></li>
+</ul>
+<p>The system testing architecture contains:</p>
+<ol type="1">
+<li>External input files.</li>
+<li>CTest test registration.</li>
+<li>CMake execution driver.</li>
+<li>Compiled simulator executable.</li>
+<li>Real physics implementation.</li>
+<li>Expected-output oracle.</li>
+<li>Automated pass or fail determination.</li>
+</ol>
+<h1><a class="anchor" id="autotoc_md423"></a>
+9. Command-Line Interface</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Command   </th><th class="markdownTableHeadNone">Parameters    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">acceleration   </td><td class="markdownTableBodyNone">mass force drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">drag   </td><td class="markdownTableBodyNone">mass radius coefficient density velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">landing   </td><td class="markdownTableBodyNone">height velocity    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">motion   </td><td class="markdownTableBodyNone">mass radius position velocity force coefficient density dt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">integrate   </td><td class="markdownTableBodyNone">method velocity acceleration quadratic duration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">help   </td><td class="markdownTableBodyNone">No additional parameters   </td></tr>
+</table>
+<p>The application also displays help when started without command-line arguments.</p>
+<p>The current 16-case suite directly exercises acceleration, drag, landing, motion, help and invalid request scenarios.</p>
+<p>Numerical integration is listed in the help output but is functionally exercised by a separate OOP system suite.</p>
+<h1><a class="anchor" id="autotoc_md424"></a>
+10. Test Case Derivation</h1>
+<p>The test cases are derived from selected main success scenarios and alternative or exceptional flows of the extended use cases.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Group   </th><th class="markdownTableHeadNone">Selected Behaviour   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G1   </td><td class="markdownTableBodyNone">Successful acceleration   </td><td class="markdownTableBodyNone">ST01-ST02    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G2   </td><td class="markdownTableBodyNone">Signed aerodynamic drag   </td><td class="markdownTableBodyNone">ST03-ST04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G3   </td><td class="markdownTableBodyNone">Landing and immediate return   </td><td class="markdownTableBodyNone">ST05-ST07    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G4   </td><td class="markdownTableBodyNone">Integrated motion   </td><td class="markdownTableBodyNone">ST08-ST09    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G5   </td><td class="markdownTableBodyNone">Invalid physical and CLI requests   </td><td class="markdownTableBodyNone">ST10-ST15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G6   </td><td class="markdownTableBodyNone">Application help   </td><td class="markdownTableBodyNone">ST16   </td></tr>
+</table>
+<p>The selection contains ten successful scenarios and six unsuccessful scenarios.</p>
+<h1><a class="anchor" id="autotoc_md425"></a>
+11. UC01: Calculate Acceleration</h1>
+<h2><a class="anchor" id="autotoc_md426"></a>
+Actor</h2>
+<p>User.</p>
+<h2><a class="anchor" id="autotoc_md427"></a>
+Main Success Scenario</h2>
+<ol type="1">
+<li>User selects the acceleration command.</li>
+<li>User supplies mass, external force and drag.</li>
+<li>The application validates the inputs.</li>
+<li>The simulator calculates acceleration.</li>
+<li>The application displays acceleration.</li>
+<li>The application exits successfully.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md428"></a>
+Mathematical Specification</h2>
+<pre class="fragment">a = (force + drag) / mass - 9.81
+</pre> <h2><a class="anchor" id="autotoc_md429"></a>
+ST01: Gravity-Only Acceleration</h2>
+<p>Command: </p><pre class="fragment">simulator acceleration 10 0 0
+</pre><p> Expected calculation: </p><pre class="fragment">a = (0 + 0) / 10 - 9.81
+  = -9.81 m/s^2
+</pre><p> Expected standard output: </p><pre class="fragment">Acceleration: -9.810000
+</pre><p> Expected exit status: 0.</p>
+<h2><a class="anchor" id="autotoc_md430"></a>
+ST02: Applied External Force</h2>
+<p>Command: </p><pre class="fragment">simulator acceleration 10 100 0
+</pre><p> Expected calculation: </p><pre class="fragment">a = 100 / 10 - 9.81
+  = 0.19 m/s^2
+</pre><p> Expected standard output: </p><pre class="fragment">Acceleration: 0.190000
+</pre><p> Expected exit status: 0.</p>
+<h1><a class="anchor" id="autotoc_md431"></a>
+12. UC02: Calculate Aerodynamic Drag</h1>
+<h2><a class="anchor" id="autotoc_md432"></a>
+Main Success Scenario</h2>
+<ol type="1">
+<li>User selects the drag command.</li>
+<li>User supplies cannonball and environmental properties.</li>
+<li>The simulator constructs the cannonball.</li>
+<li>The application validates the aerodynamic inputs.</li>
+<li>The simulator calculates cross-sectional area.</li>
+<li>The simulator calculates signed drag.</li>
+<li>The application displays the result.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md433"></a>
+Mathematical Specification</h2>
+<pre class="fragment">A = pi * radius^2
+
+Fd = -0.5 * coefficient * density
+     * A * velocity * abs(velocity)
+</pre> <h2><a class="anchor" id="autotoc_md434"></a>
+ST03: Upward Motion</h2>
+<p>Command: </p><pre class="fragment">simulator drag 10 0.1 1 1 10
+</pre><p> Expected calculation: </p><pre class="fragment">A = pi * 0.1^2
+  = 0.01 * pi
+
+Fd = -0.5 * 1 * 1 * 0.01*pi * 100
+   = -1.570796326795 N
+</pre><p> Expected standard output: </p><pre class="fragment">Drag: -1.570796
+</pre><p> Expected exit status: 0.</p>
+<p>The negative drag opposes upward motion.</p>
+<h2><a class="anchor" id="autotoc_md435"></a>
+ST04: Downward Motion</h2>
+<p>Command: </p><pre class="fragment">simulator drag 10 0.1 1 1 -10
+</pre><p> Expected calculation: </p><pre class="fragment">Fd = 1.570796326795 N
+</pre><p> Expected standard output: </p><pre class="fragment">Drag: 1.570796
+</pre><p> Expected exit status: 0.</p>
+<p>The positive drag opposes downward motion.</p>
+<h1><a class="anchor" id="autotoc_md436"></a>
+13. UC03: Simulate Cannonball Landing</h1>
+<h2><a class="anchor" id="autotoc_md437"></a>
+Main Success Scenario</h2>
+<ol type="1">
+<li>User selects the landing command.</li>
+<li>User supplies initial height and velocity.</li>
+<li>The application validates the inputs.</li>
+<li>The simulator initializes the landing state.</li>
+<li>The simulator advances through time steps.</li>
+<li>The simulator determines the ground intersection.</li>
+<li>The final landing state is calculated.</li>
+<li>The application displays the results.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md438"></a>
+Mathematical Specification</h2>
+<pre class="fragment">t = (v0 + sqrt(v0^2 + 2*g*h)) / g
+
+vf = -sqrt(v0^2 + 2*g*h)
+</pre><p> For the selected non-immediate trajectories: </p><pre class="fragment">steps = ceil(t / 0.01)
+</pre><p> The final ground position is zero.</p>
+<h2><a class="anchor" id="autotoc_md439"></a>
+ST05: Immediate Landing</h2>
+<p>Command: </p><pre class="fragment">simulator landing 0 0
+</pre><p> This scenario also covers EUC02.</p>
+<p>The cannonball is already at ground level with no upward velocity.</p>
+<p>Expected standard output: </p><pre class="fragment">Time: 0.000000
+Velocity: 0.000000
+Position: 0.000000
+Steps: 0
+</pre><p> Expected exit status: 0.</p>
+<h2><a class="anchor" id="autotoc_md440"></a>
+ST06: Free Fall from Positive Height</h2>
+<p>Command: </p><pre class="fragment">simulator landing 10 0
+</pre><p> Expected calculation: </p><pre class="fragment">t = sqrt(20 / 9.81)
+
+vf = -sqrt(196.2)
+
+steps = 143
+</pre><p> Expected standard output: </p><pre class="fragment">Time: 1.427843
+Velocity: -14.007141
+Position: 0.000000
+Steps: 143
+</pre><p> Expected exit status: 0.</p>
+<h2><a class="anchor" id="autotoc_md441"></a>
+ST07: Upward Launch and Return</h2>
+<p>Command: </p><pre class="fragment">simulator landing 0 10
+</pre><p> Expected calculation: </p><pre class="fragment">t = 20 / 9.81
+
+vf = -10 m/s
+
+steps = 204
+</pre><p> Expected standard output: </p><pre class="fragment">Time: 2.038736
+Velocity: -10.000000
+Position: 0.000000
+Steps: 204
+</pre><p> Expected exit status: 0.</p>
+<h1><a class="anchor" id="autotoc_md442"></a>
+14. UC04: Calculate Motion Step</h1>
+<h2><a class="anchor" id="autotoc_md443"></a>
+Main Success Scenario</h2>
+<ol type="1">
+<li>User selects the motion command.</li>
+<li>User supplies physical and simulation parameters.</li>
+<li>The simulator constructs the cannonball.</li>
+<li>The inputs are validated.</li>
+<li>Aerodynamic drag is calculated.</li>
+<li>Acceleration is calculated.</li>
+<li>Updated velocity is calculated.</li>
+<li>Updated position is calculated.</li>
+<li>The application displays the motion state.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md444"></a>
+Mathematical Specification</h2>
+<pre class="fragment">a = (force + drag) / mass - 9.81
+
+v_next = v + a*dt
+
+p_next = p + v*dt + 0.5*a*dt^2
+</pre> <h2><a class="anchor" id="autotoc_md445"></a>
+ST08: Gravity-Only Motion</h2>
+<p>Command: </p><pre class="fragment">simulator motion 10 0.1 10 0 0 0 1.225 0.1
+</pre><p> Expected calculation: </p><pre class="fragment">Fd = 0
+
+a = -9.81
+
+v_next = -9.81 * 0.1
+       = -0.981
+
+p_next = 10 - 0.5*9.81*0.1^2
+       = 9.95095
+</pre><p> Expected standard output: </p><pre class="fragment">Position: 9.950950
+Velocity: -0.981000
+Acceleration: -9.810000
+Drag: 0.000000
+</pre><p> Expected exit status: 0.</p>
+<h2><a class="anchor" id="autotoc_md446"></a>
+ST09: Balanced Forces</h2>
+<p>Command: </p><pre class="fragment">simulator motion 10 0.1 10 0 98.1 0 1.225 0.1
+</pre><p> The applied force balances the gravitational force.</p>
+<p>Expected acceleration: </p><pre class="fragment">a = 98.1 / 10 - 9.81
+  = 0
+</pre><p> The position and velocity therefore remain unchanged for the selected motion step.</p>
+<p>Expected standard output: </p><pre class="fragment">Position: 10.000000
+Velocity: 0.000000
+Acceleration: 0.000000
+Drag: 0.000000
+</pre><p> Expected exit status: 0.</p>
+<h1><a class="anchor" id="autotoc_md447"></a>
+15. EUC01: Invalid Input and Error Handling</h1>
+<h2><a class="anchor" id="autotoc_md448"></a>
+Exceptional Flow</h2>
+<ol type="1">
+<li>User supplies an invalid command or input.</li>
+<li>Input processing or a physics component detects the invalid request.</li>
+<li>An exception is raised.</li>
+<li>The application catches the exception.</li>
+<li>The application writes an error message.</li>
+<li>The application exits unsuccessfully.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md449"></a>
+ST10: Invalid External Force</h2>
+<p>Command: </p><pre class="fragment">simulator acceleration 10 -1 0
+</pre><p> The force is below the permitted minimum.</p>
+<p>Expected standard error: </p><pre class="fragment">Error: Invalid external force
+</pre><p> Expected exit status: 1.</p>
+<p>Related primary use case: UC01.</p>
+<h2><a class="anchor" id="autotoc_md450"></a>
+ST11: Invalid Initial Height</h2>
+<p>Command: </p><pre class="fragment">simulator landing -5 0
+</pre><p> The height is below the permitted minimum.</p>
+<p>Expected standard error: </p><pre class="fragment">Error: Invalid height
+</pre><p> Expected exit status: 1.</p>
+<p>Related primary use case: UC03.</p>
+<h2><a class="anchor" id="autotoc_md451"></a>
+ST12: Invalid Numeric Input</h2>
+<p>Command: </p><pre class="fragment">simulator acceleration abc 100 0
+</pre><p> The string abc cannot be parsed as a valid finite numerical value.</p>
+<p>Expected standard error: </p><pre class="fragment">Error: Invalid numeric input
+</pre><p> Expected exit status: 1.</p>
+<p>Related primary use case: UC01.</p>
+<h2><a class="anchor" id="autotoc_md452"></a>
+ST13: Incorrect Argument Count</h2>
+<p>Command: </p><pre class="fragment">simulator acceleration 10 100
+</pre><p> The drag parameter is missing.</p>
+<p>Expected standard error: </p><pre class="fragment">Error: Incorrect number of arguments
+</pre><p> Expected exit status: 1.</p>
+<p>Related primary use case: UC01.</p>
+<h2><a class="anchor" id="autotoc_md453"></a>
+ST14: Unknown Command</h2>
+<p>Command: </p><pre class="fragment">simulator unknown
+</pre><p> The requested command is not supported.</p>
+<p>Expected standard error: </p><pre class="fragment">Error: Unknown command
+</pre><p> Expected exit status: 1.</p>
+<p>This is a command-dispatch failure before a valid primary use case is selected.</p>
+<h2><a class="anchor" id="autotoc_md454"></a>
+ST15: Excessive Calculated Drag</h2>
+<p>Command: </p><pre class="fragment">simulator motion 10 0.5 10 100 0 1 1.225 0.1
+</pre><p> The individual drag inputs are valid, but the calculated signed drag is outside the acceleration function's permitted range.</p>
+<p>Expected drag: </p><pre class="fragment">Fd = -0.5 * 1 * 1.225
+     * pi * 0.5^2 * 10000
+</pre><p> The result is below -100 N.</p>
+<p>Expected standard error: </p><pre class="fragment">Error: Invalid drag force
+</pre><p> Expected exit status: 1.</p>
+<p>Related primary use case: UC04.</p>
+<p>This test verifies that an internal interface domain restriction is correctly reported through the complete application.</p>
+<h1><a class="anchor" id="autotoc_md455"></a>
+16. UC05: Display Application Help</h1>
+<h2><a class="anchor" id="autotoc_md456"></a>
+Main Success Scenario</h2>
+<ol type="1">
+<li>User requests application help.</li>
+<li>The application recognizes the help command.</li>
+<li>Supported commands are displayed.</li>
+<li>Required command parameters are displayed.</li>
+<li>The application exits successfully.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md457"></a>
+ST16: Explicit Help Request</h2>
+<p>Command: </p><pre class="fragment">simulator help
+</pre><p> Expected standard output: </p><pre class="fragment">Physics Simulator
+Commands:
+acceleration mass force drag
+drag mass radius coefficient density velocity
+landing height velocity
+motion mass radius position velocity force coefficient density dt
+integrate method velocity acceleration quadratic duration
+help
+</pre><p> Expected exit status: 0.</p>
+<p>The help output must include the numerical integration command introduced by the <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> implementation.</p>
+<p>The no-argument help scenario is examined separately by coverage improvement testing.</p>
+<h1><a class="anchor" id="autotoc_md458"></a>
+17. Complete System Test Summary</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">Scenario   </th><th class="markdownTableHeadRight">Exit Status    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST01   </td><td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">Gravity-only acceleration   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST02   </td><td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">Applied external force   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST03   </td><td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">Upward aerodynamic drag   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST04   </td><td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">Downward aerodynamic drag   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST05   </td><td class="markdownTableBodyNone">UC03, EUC02   </td><td class="markdownTableBodyNone">Immediate landing   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST06   </td><td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">Free fall   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST07   </td><td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">Upward launch and landing   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST08   </td><td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">Gravity-only motion   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST09   </td><td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">Balanced forces   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST10   </td><td class="markdownTableBodyNone">UC01, EUC01   </td><td class="markdownTableBodyNone">Invalid external force   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST11   </td><td class="markdownTableBodyNone">UC03, EUC01   </td><td class="markdownTableBodyNone">Invalid initial height   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST12   </td><td class="markdownTableBodyNone">UC01, EUC01   </td><td class="markdownTableBodyNone">Invalid numeric input   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST13   </td><td class="markdownTableBodyNone">UC01, EUC01   </td><td class="markdownTableBodyNone">Incorrect argument count   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST14   </td><td class="markdownTableBodyNone">EUC01-related error handling   </td><td class="markdownTableBodyNone">Unknown command   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST15   </td><td class="markdownTableBodyNone">UC04, EUC01   </td><td class="markdownTableBodyNone">Excessive calculated drag   </td><td class="markdownTableBodyRight">1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST16   </td><td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">Application help   </td><td class="markdownTableBodyRight">0   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md459"></a>
+18. Test Oracle</h1>
+<p>The system test oracle is based on:</p>
+<ul>
+<li>Independent physical equations.</li>
+<li>Analytical landing calculations.</li>
+<li>Expected command-line output.</li>
+<li>Expected exception messages.</li>
+<li>Expected process exit status.</li>
+<li>Expected output-stream selection.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md460"></a>
+18.1 Successful Execution</h2>
+<p>A successful system test requires: </p><pre class="fragment">Actual exit status = 0
+Actual stdout = Expected output
+Actual stderr = Empty
+</pre> <h2><a class="anchor" id="autotoc_md461"></a>
+18.2 Unsuccessful Execution</h2>
+<p>An unsuccessful application scenario passes its system test when: </p><pre class="fragment">Actual exit status = 1
+Actual stderr = Expected error message
+Actual stdout = Empty
+</pre><p> An expected application error is therefore not a failed test.</p>
+<h2><a class="anchor" id="autotoc_md462"></a>
+18.3 Numerical Precision</h2>
+<p>The command-line interface formats numerical results to six decimal places.</p>
+<p>Unlike the unit tests, this system suite compares the formatted textual representation rather than applying EXPECT_NEAR.</p>
+<p>Leading and trailing whitespace is removed before comparison.</p>
+<p>Internal text, labels, numerical formatting and line ordering must match the expected output.</p>
+<h1><a class="anchor" id="autotoc_md463"></a>
+19. Automated Test Driver</h1>
+<p>The CMake test driver is responsible for:</p>
+<ol type="1">
+<li>Verifying that required test configuration exists.</li>
+<li>Reading the external test input file.</li>
+<li>Removing leading and trailing input whitespace.</li>
+<li>Separating the command-line arguments.</li>
+<li>Launching the real simulator executable.</li>
+<li>Capturing standard output and standard error.</li>
+<li>Capturing the process exit status.</li>
+<li>Comparing the exit status with the expectation.</li>
+<li>Selecting the appropriate output stream.</li>
+<li>Comparing the complete expected output.</li>
+<li>Failing the test when a mismatch occurs.</li>
+</ol>
+<p>The simulator process is executed using the CMake execute_process operation.</p>
+<p>The process timeout is five seconds.</p>
+<p>The registered CTest timeout is ten seconds.</p>
+<h1><a class="anchor" id="autotoc_md464"></a>
+20. External Test Data</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Input File    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST01   </td><td class="markdownTableBodyNone">inputs/ST01.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST02   </td><td class="markdownTableBodyNone">inputs/ST02.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST03   </td><td class="markdownTableBodyNone">inputs/ST03.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST04   </td><td class="markdownTableBodyNone">inputs/ST04.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST05   </td><td class="markdownTableBodyNone">inputs/ST05.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST06   </td><td class="markdownTableBodyNone">inputs/ST06.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST07   </td><td class="markdownTableBodyNone">inputs/ST07.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST08   </td><td class="markdownTableBodyNone">inputs/ST08.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST09   </td><td class="markdownTableBodyNone">inputs/ST09.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST10   </td><td class="markdownTableBodyNone">inputs/ST10.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST11   </td><td class="markdownTableBodyNone">inputs/ST11.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST12   </td><td class="markdownTableBodyNone">inputs/ST12.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST13   </td><td class="markdownTableBodyNone">inputs/ST13.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST14   </td><td class="markdownTableBodyNone">inputs/ST14.txt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ST15   </td><td class="markdownTableBodyNone">inputs/ST15.txt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ST16   </td><td class="markdownTableBodyNone">inputs/ST16.txt   </td></tr>
+</table>
+<p>Separating inputs from the execution driver improves readability and maintainability.</p>
+<p>Expected outputs and exit statuses are defined in CMakeLists.txt.</p>
+<h1><a class="anchor" id="autotoc_md465"></a>
+21. Requirements Traceability</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Requirement   </th><th class="markdownTableHeadNone">Use Case   </th><th class="markdownTableHeadNone">System Evidence    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">FR01   </td><td class="markdownTableBodyNone">UC01   </td><td class="markdownTableBodyNone">ST01, ST02, ST10, ST12, ST13    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FR02   </td><td class="markdownTableBodyNone">UC02   </td><td class="markdownTableBodyNone">ST03, ST04    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">FR03   </td><td class="markdownTableBodyNone">UC03   </td><td class="markdownTableBodyNone">ST05-ST07, ST11    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FR04   </td><td class="markdownTableBodyNone">UC04   </td><td class="markdownTableBodyNone">ST08, ST09, ST15    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">FR05   </td><td class="markdownTableBodyNone">UC05   </td><td class="markdownTableBodyNone">ST16    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FR06   </td><td class="markdownTableBodyNone">UC06   </td><td class="markdownTableBodyNone">Separate OOP system suite    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">FR07   </td><td class="markdownTableBodyNone">EUC01   </td><td class="markdownTableBodyNone">ST10-ST13, ST15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FR08   </td><td class="markdownTableBodyNone">EUC02   </td><td class="markdownTableBodyNone">ST05    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">FR09   </td><td class="markdownTableBodyNone">EUC03   </td><td class="markdownTableBodyNone">Separate OOP system suite    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">FR10   </td><td class="markdownTableBodyNone">EUC04   </td><td class="markdownTableBodyNone">Separate coverage testing   </td></tr>
+</table>
+<p>ST14 provides supplementary command-dispatch error-handling coverage.</p>
+<p>The complete requirements traceability matrix is maintained separately in <a class="el" href="traceability__matrix_8md.html">docs/traceability_matrix.md</a>.</p>
+<h1><a class="anchor" id="autotoc_md466"></a>
+22. Test Implementation</h1>
+<ul>
+<li><a href="system_test.cmake">System test driver</a></li>
+<li><a href="CMakeLists.txt">CTest registration</a></li>
+<li><a href="test_results.txt">Execution results</a></li>
+</ul>
+<p>CTest registers each test independently under the system label.</p>
+<p>The tests invoke the actual application rather than calling the internal C++ functions directly.</p>
+<h1><a class="anchor" id="autotoc_md467"></a>
+23. Test Execution</h1>
+<p>From the repository root: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+</pre><p> Execute the complete system test suite: </p><pre class="fragment">ctest --test-dir build -L "^system$" --output-on-failure
+</pre><p> Generate detailed execution evidence: </p><pre class="fragment">ctest --test-dir build -L "^system$" -V
+</pre><p> The verbose report records the supplied input, exit status and observed output for each successful test.</p>
+<h1><a class="anchor" id="autotoc_md468"></a>
+24. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Registered system test cases   </td><td class="markdownTableBodyRight">16    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Expected successful application scenarios   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Expected unsuccessful application scenarios   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Selected primary use cases   </td><td class="markdownTableBodyRight">5    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Immediate landing extension   </td><td class="markdownTableBodyRight">1 scenario    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Expected error scenarios   </td><td class="markdownTableBodyRight">6   </td></tr>
+</table>
+<p>The latest execution status is recorded in:</p>
+<ul>
+<li><a href="test_results.txt">System testing execution report</a></li>
+</ul>
+<p>The expected outcome is that all 16 tests pass.</p>
+<p>The execution report must be regenerated whenever observable application behaviour or expected output changes.</p>
+<h1><a class="anchor" id="autotoc_md469"></a>
+25. Coverage and Limitations</h1>
+<p>The selected system tests examine:</p>
+<ul>
+<li>Successful CLI operations.</li>
+<li>Input validation.</li>
+<li>Numerical result presentation.</li>
+<li>Immediate and repeated landing calculations.</li>
+<li>Signed aerodynamic drag.</li>
+<li>Integrated motion.</li>
+<li>Invalid arguments.</li>
+<li>Invalid commands.</li>
+<li>Exception reporting.</li>
+<li>Help instructions.</li>
+<li>Process termination behaviour.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Only selected use-case scenarios are executed.</li>
+<li>The suite does not exhaustively test all input values.</li>
+<li>Numerical integration is tested separately.</li>
+<li>No-argument help is examined separately.</li>
+<li>Internal execution paths are not directly measured by the system testing driver.</li>
+<li>Leading and trailing whitespace differences are ignored.</li>
+<li>Performance and load testing are outside this suite.</li>
+<li>The application has no graphical user interface.</li>
+<li>The simulator is not a complete aerodynamic solver.</li>
+</ul>
+<p>System Testing complements unit, integration, white-box and object-oriented testing.</p>
+<h1><a class="anchor" id="autotoc_md470"></a>
+26. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. System Testing and Use Case-Based Testing. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

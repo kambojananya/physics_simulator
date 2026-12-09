@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Physics Simulator: integration_testing</title>
+<title>Physics Simulator: Integration Testing</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -90,10 +90,664 @@ $(document).ready(function(){initNavTree('md_testing_2integration_2integration__
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">integration_testing</div></div>
+  <div class="headertitle"><div class="title">Integration Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<div class="textblock"><p><a class="anchor" id="autotoc_md185"></a> </p>
+<h1><a class="anchor" id="autotoc_md186"></a>
+1. Introduction</h1>
+<p>Integration Testing verifies interactions between individual software units after they are combined into larger functional components.</p>
+<p>Although individual units may pass their unit tests, defects can still occur when values are exchanged between components.</p>
+<p>Integration Testing examines:</p>
+<ul>
+<li>Component interfaces.</li>
+<li>Parameter passing.</li>
+<li>Intermediate result propagation.</li>
+<li>Dependencies between units.</li>
+<li>Exception propagation.</li>
+<li>Combined mathematical calculations.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md187"></a>
+2. Objectives</h1>
+<p>The objectives of this integration testing suite are to:</p>
+<ul>
+<li>Verify cannonball properties used in drag calculations.</li>
+<li>Verify the relationship between radius, area and drag.</li>
+<li>Verify propagation of drag into acceleration.</li>
+<li>Verify acceleration used in motion calculations.</li>
+<li>Verify correct drag direction.</li>
+<li>Verify propagation of invalid-input exceptions.</li>
+<li>Verify compatibility between component input domains.</li>
+<li>Verify consistency between motion and landing calculations.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md188"></a>
+3. Selected Integration Units</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Unit   </th><th class="markdownTableHeadNone">Responsibility    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">U01   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> constructor   </td><td class="markdownTableBodyNone">Initialize and validate mass and radius    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">U02   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html#af18ad804a1b4331c13119f80ec413fe4" title="Returns the cannonball mass.">Cannonball::getMass</a>   </td><td class="markdownTableBodyNone">Return stored mass    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">U03   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html#acee4f932161263367131ebe65f5d2acc" title="Calculates the cross-sectional area.">Cannonball::getArea</a>   </td><td class="markdownTableBodyNone">Calculate cross-sectional area    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">U04   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html#ab950e4582b4d088ce522b3cc55ab587d" title="Returns the contained cannonball.">Simulator::getCannonball</a>   </td><td class="markdownTableBodyNone">Provide access to contained cannonball    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">U05   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html#aa678233419994f936c19aafc536c9f97" title="Calculates the drag force.">Simulator::calculateDrag</a>   </td><td class="markdownTableBodyNone">Calculate signed aerodynamic drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">U06   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html#a1bd87ef3385ec58650b44809b721aa18" title="Calculates vertical acceleration.">Simulator::calculateAcceleration</a>   </td><td class="markdownTableBodyNone">Calculate vertical acceleration    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">U07   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html#a17cc1f979384e8e57447e4de53c8df4c" title="Calculates one integrated motion step.">Simulator::calculateMotionStep</a>   </td><td class="markdownTableBodyNone">Combine physics calculations    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">U08   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html#af8e92ae9ba6a8977178767726d5ee195" title="Simulates vertical cannonball motion.">Simulator::simulateLanding</a>   </td><td class="markdownTableBodyNone">Calculate landing results   </td></tr>
+</table>
+<p>The selected units form a subset of the simulator.</p>
+<p>Numerical integrator polymorphism is examined separately in Object-Oriented Testing.</p>
+<h2><a class="anchor" id="autotoc_md189"></a>
+Source Code</h2>
+<ul>
+<li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
+<li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md190"></a>
+4. Integration Testing Strategies</h1>
+<h2><a class="anchor" id="autotoc_md191"></a>
+4.1 Top-Down Integration</h2>
+<p>Testing begins with higher-level components and progressively integrates lower-level units.</p>
+<p>Stubs may be required to represent lower-level components that are not yet integrated.</p>
+<h2><a class="anchor" id="autotoc_md192"></a>
+4.2 Bottom-Up Integration</h2>
+<p>Testing begins with lower-level units and progressively combines them into higher-level functional components.</p>
+<p>Test drivers may be used to invoke the selected lower-level components.</p>
+<h2><a class="anchor" id="autotoc_md193"></a>
+4.3 Sandwich Integration</h2>
+<p>Combines top-down and bottom-up integration strategies.</p>
+<p>Higher-level and lower-level components are integrated toward an intermediate layer.</p>
+<h2><a class="anchor" id="autotoc_md194"></a>
+4.4 Big-Bang Integration</h2>
+<p>All selected components are combined before their interactions are tested.</p>
+<p>This approach may make interface failures more difficult to isolate.</p>
+<h2><a class="anchor" id="autotoc_md195"></a>
+4.5 Method Selection</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Strategy   </th><th class="markdownTableHeadNone">Main Benefit   </th><th class="markdownTableHeadNone">Main Limitation    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Top-down   </td><td class="markdownTableBodyNone">Early testing of high-level behaviour   </td><td class="markdownTableBodyNone">May require stubs    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Bottom-up   </td><td class="markdownTableBodyNone">Lower-level failures can be isolated   </td><td class="markdownTableBodyNone">May require drivers    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Sandwich   </td><td class="markdownTableBodyNone">Parallel integration opportunities   </td><td class="markdownTableBodyNone">Greater coordination    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Big-bang   </td><td class="markdownTableBodyNone">Simple initial integration arrangement   </td><td class="markdownTableBodyNone">Difficult fault isolation   </td></tr>
+</table>
+<p>A bottom-up-oriented integration test design was selected for the simulator.</p>
+<p>The tests progress conceptually from cannonball properties to drag, acceleration and integrated motion calculations.</p>
+<p>This hierarchy describes the test design. It does not establish a historical execution or development order for the tests.</p>
+<h1><a class="anchor" id="autotoc_md196"></a>
+5. Assumptions and Constraints</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Motion occurs in one vertical dimension.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Gravity is constant at -9.81 m/s^2.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">Positive velocity represents upward motion.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Negative velocity represents downward motion.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass must be finite and within [5, 50] kg.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Radius must be finite and within [0.05, 0.50] metres.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">Drag coefficient must be finite and within [0, 1].    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">Fluid density must be finite and positive.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Drag calculation velocity must be within [-100, 100] m/s.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">External force must be within [0, 1000] N.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Acceleration accepts signed drag within [-100, 100] N.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A12   </td><td class="markdownTableBodyNone">Motion position must be finite.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A13   </td><td class="markdownTableBodyNone">Motion time step must be finite and within (0, 1] seconds.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A14   </td><td class="markdownTableBodyNone">Acceleration is treated as constant during one motion step.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">Invalid inputs throw std::invalid_argument.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A16   </td><td class="markdownTableBodyNone">Real production components are used.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A17   </td><td class="markdownTableBodyNone">Google Test provides the test drivers.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A18   </td><td class="markdownTableBodyNone">Numerical comparisons use an absolute tolerance of 1e-8.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A19   </td><td class="markdownTableBodyNone">Landing simulation excludes aerodynamic drag.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A20   </td><td class="markdownTableBodyNone">Landing and motion comparisons use equivalent gravity-only conditions.   </td></tr>
+</table>
+<p>The numerical restrictions are simulator design constraints rather than universal physical limits.</p>
+<p>All stated numerical input intervals require finite values.</p>
+<h1><a class="anchor" id="autotoc_md197"></a>
+6. Component Interfaces</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Component   </th><th class="markdownTableHeadNone">Inputs   </th><th class="markdownTableHeadNone">Output    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> constructor   </td><td class="markdownTableBodyNone">Mass, radius   </td><td class="markdownTableBodyNone">Initialized object    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">getMass   </td><td class="markdownTableBodyNone">Stored cannonball properties   </td><td class="markdownTableBodyNone">Mass    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">getArea   </td><td class="markdownTableBodyNone">Stored radius   </td><td class="markdownTableBodyNone">Cross-sectional area    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">getCannonball   </td><td class="markdownTableBodyNone"><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> object   </td><td class="markdownTableBodyNone">Constant cannonball reference    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">calculateDrag   </td><td class="markdownTableBodyNone">Coefficient, density, velocity   </td><td class="markdownTableBodyNone">Signed drag force    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">calculateAcceleration   </td><td class="markdownTableBodyNone">Mass, external force, drag   </td><td class="markdownTableBodyNone">Vertical acceleration    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">calculateMotionStep   </td><td class="markdownTableBodyNone">Position, velocity, force, coefficient, density, dt   </td><td class="markdownTableBodyNone"><a class="el" href="structMotionStepResult.html" title="Stores the result of one physics simulation step.">MotionStepResult</a>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">simulateLanding   </td><td class="markdownTableBodyNone">Initial height, initial velocity   </td><td class="markdownTableBodyNone"><a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a>   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md198"></a>
+6.1 MotionStepResult</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Field   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">Updated vertical position    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Updated vertical velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">acceleration   </td><td class="markdownTableBodyNone">Calculated acceleration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">drag   </td><td class="markdownTableBodyNone">Calculated signed drag force   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md199"></a>
+6.2 LandingResult</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Field   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">time   </td><td class="markdownTableBodyNone">Total landing time    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">velocity   </td><td class="markdownTableBodyNone">Final landing velocity    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">position   </td><td class="markdownTableBodyNone">Final ground position    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">Number of simulation iterations   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md200"></a>
+7. Integration Hierarchy</h1>
+<h2><a class="anchor" id="autotoc_md201"></a>
+Level 1: Cannonball Properties</h2>
+<p>Foundation components: </p><pre class="fragment">Cannonball constructor
+getMass()
+getArea()
+getCannonball()
+</pre><p> These components provide the physical properties required by higher-level operations.</p>
+<h2><a class="anchor" id="autotoc_md202"></a>
+Level 2: Physics Calculations</h2>
+<pre class="fragment">calculateDrag()
+calculateAcceleration()
+</pre><p> These components transform physical properties and force inputs into intermediate results.</p>
+<h2><a class="anchor" id="autotoc_md203"></a>
+Level 3: Integrated Motion</h2>
+<pre class="fragment">calculateMotionStep()
+</pre><p> This function combines drag, stored mass, acceleration and kinematic equations.</p>
+<h2><a class="anchor" id="autotoc_md204"></a>
+Level 4: Cross-Function Consistency</h2>
+<pre class="fragment">calculateMotionStep()
+simulateLanding()
+</pre><p> These independently implemented functions are compared under equivalent gravity-only conditions.</p>
+<p>The consistency test does not imply that calculateMotionStep calls simulateLanding.</p>
+<h1><a class="anchor" id="autotoc_md205"></a>
+8. Component Interaction Graph</h1>
+<p><img src="../../docs/images/integration_graph.png" alt="Integration interaction graph" class="inline"/></p>
+<ul>
+<li><a href="../../docs/images/integration_graph.dot">Graphviz source</a></li>
+</ul>
+<p>Solid arrows represent function calls.</p>
+<p>Dashed arrows represent data dependencies, reference relationships or test comparisons.</p>
+<h1><a class="anchor" id="autotoc_md206"></a>
+9. Integration Interfaces Under Test</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Interface   </th><th class="markdownTableHeadNone">Producer   </th><th class="markdownTableHeadNone">Consumer   </th><th class="markdownTableHeadNone">Transferred Information    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I01   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties   </td><td class="markdownTableBodyNone">getArea   </td><td class="markdownTableBodyNone">Radius    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">I02   </td><td class="markdownTableBodyNone">getArea   </td><td class="markdownTableBodyNone">calculateDrag   </td><td class="markdownTableBodyNone">Cross-sectional area    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I03   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties   </td><td class="markdownTableBodyNone">getMass   </td><td class="markdownTableBodyNone">Stored mass    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">I04   </td><td class="markdownTableBodyNone">calculateDrag   </td><td class="markdownTableBodyNone">Acceleration calculation   </td><td class="markdownTableBodyNone">Signed drag force    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I05   </td><td class="markdownTableBodyNone">getMass   </td><td class="markdownTableBodyNone">Acceleration calculation   </td><td class="markdownTableBodyNone"><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> mass    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">I06   </td><td class="markdownTableBodyNone">calculateAcceleration   </td><td class="markdownTableBodyNone">Motion equations   </td><td class="markdownTableBodyNone">Vertical acceleration    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I07   </td><td class="markdownTableBodyNone">Motion equations   </td><td class="markdownTableBodyNone"><a class="el" href="structMotionStepResult.html" title="Stores the result of one physics simulation step.">MotionStepResult</a>   </td><td class="markdownTableBodyNone">Position and velocity    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">I08   </td><td class="markdownTableBodyNone">Validation and physics units   </td><td class="markdownTableBodyNone">Caller   </td><td class="markdownTableBodyNone">Invalid-input exceptions    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I09   </td><td class="markdownTableBodyNone">Motion and landing functions   </td><td class="markdownTableBodyNone">Test driver   </td><td class="markdownTableBodyNone">Comparable physical results   </td></tr>
+</table>
+<p>IT03 explicitly passes the drag and mass results into calculateAcceleration.</p>
+<p>IT04-IT08 exercise the production integration of these components through calculateMotionStep, subject to the path taken by each test.</p>
+<h1><a class="anchor" id="autotoc_md207"></a>
+10. Mathematical Specification</h1>
+<h2><a class="anchor" id="autotoc_md208"></a>
+10.1 Cross-Sectional Area</h2>
+<p>For a spherical cannonball: </p><pre class="fragment">A = pi * r^2
+</pre><p> Where: </p><pre class="fragment">A = Cross-sectional area in m^2
+r = Radius in metres
+</pre> <h2><a class="anchor" id="autotoc_md209"></a>
+10.2 Signed Aerodynamic Drag</h2>
+<pre class="fragment">Fd = -0.5 * C * rho * A * v * abs(v)
+</pre><p> Where: </p><pre class="fragment">Fd = Signed drag force in newtons
+C = Drag coefficient
+rho = Fluid density in kg/m^3
+A = Cross-sectional area in m^2
+v = Signed velocity in m/s
+</pre><p> Drag opposes the direction of motion.</p>
+<p>For upward motion: </p><pre class="fragment">v &gt; 0
+Fd &lt;= 0
+</pre><p> For downward motion: </p><pre class="fragment">v &lt; 0
+Fd &gt;= 0
+</pre><p> When the coefficient is zero, the drag force is zero.</p>
+<h2><a class="anchor" id="autotoc_md210"></a>
+10.3 Acceleration</h2>
+<p>Newton's second law: </p><pre class="fragment">ma = F + Fd + mg
+</pre><p> Therefore: </p><pre class="fragment">a = (F + Fd) / m - 9.81
+</pre> <h2><a class="anchor" id="autotoc_md211"></a>
+10.4 Updated Velocity</h2>
+<pre class="fragment">v_next = v + a * dt
+</pre> <h2><a class="anchor" id="autotoc_md212"></a>
+10.5 Updated Position</h2>
+<pre class="fragment">p_next = p + v * dt + 0.5 * a * dt^2
+</pre><p> The acceleration is assumed constant during the selected motion interval.</p>
+<p>The motion function represents one integrated physics step, rather than a complete continuously coupled aerodynamic trajectory solver.</p>
+<h1><a class="anchor" id="autotoc_md213"></a>
+11. Integration Test Groups</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Group   </th><th class="markdownTableHeadNone">Integrated Components   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G1   </td><td class="markdownTableBodyNone">Radius, area and drag   </td><td class="markdownTableBodyNone">IT01, IT02    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G2   </td><td class="markdownTableBodyNone">Mass, drag and acceleration   </td><td class="markdownTableBodyNone">IT03    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G3   </td><td class="markdownTableBodyNone">Drag, acceleration and motion   </td><td class="markdownTableBodyNone">IT04, IT05, IT06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">G4   </td><td class="markdownTableBodyNone">Validation and exception propagation   </td><td class="markdownTableBodyNone">IT07, IT08, IT09    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">G5   </td><td class="markdownTableBodyNone">Motion and landing consistency   </td><td class="markdownTableBodyNone">IT10   </td></tr>
+</table>
+<p>The groups establish increasing functional scope within the selected test design.</p>
+<h1><a class="anchor" id="autotoc_md214"></a>
+12. Complete Test Cases</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Test Scenario   </th><th class="markdownTableHeadNone">Expected Behaviour    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT01   </td><td class="markdownTableBodyNone">Radius and area used in drag   </td><td class="markdownTableBodyNone">Correct area and drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT02   </td><td class="markdownTableBodyNone">Radius doubled   </td><td class="markdownTableBodyNone">Drag magnitude increases by factor of four    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT03   </td><td class="markdownTableBodyNone">Drag and mass passed into acceleration   </td><td class="markdownTableBodyNone">Correct acceleration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT04   </td><td class="markdownTableBodyNone">Gravity-only motion   </td><td class="markdownTableBodyNone">Correct acceleration, velocity and position    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT05   </td><td class="markdownTableBodyNone">Upward motion with drag   </td><td class="markdownTableBodyNone">Correct signed drag and integrated motion    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT06   </td><td class="markdownTableBodyNone">Downward motion with drag   </td><td class="markdownTableBodyNone">Positive drag opposing downward motion    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT07   </td><td class="markdownTableBodyNone">Invalid external force   </td><td class="markdownTableBodyNone">Exception propagates through motion function    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT08   </td><td class="markdownTableBodyNone">Calculated drag outside acceleration domain   </td><td class="markdownTableBodyNone">Exception propagates from acceleration validation    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT09   </td><td class="markdownTableBodyNone">Invalid time step   </td><td class="markdownTableBodyNone">Motion interface rejects the input    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT10   </td><td class="markdownTableBodyNone">Gravity-only motion and landing comparison   </td><td class="markdownTableBodyNone">Consistent final position and velocity   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md215"></a>
+13. Detailed Test Case Derivation</h1>
+<h2><a class="anchor" id="autotoc_md216"></a>
+13.1 IT01: Area and Drag</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Coefficient = 0.47
+Density = 1.225 kg/m^3
+Velocity = 20 m/s
+</pre><p> Expected area: </p><pre class="fragment">A = pi * 0.10^2
+  = 0.01 * pi
+</pre><p> Expected drag: </p><pre class="fragment">Fd = -0.5 * 0.47 * 1.225
+     * 0.01 * pi * 400
+</pre><p> The test verifies the area calculation and its use in the aerodynamic drag calculation.</p>
+<h2><a class="anchor" id="autotoc_md217"></a>
+13.2 IT02: Radius and Drag Scaling</h2>
+<p>Inputs: </p><pre class="fragment">Small radius = 0.10 m
+Large radius = 0.20 m
+</pre><p> All other physical inputs remain unchanged.</p>
+<p>Since area is proportional to the square of the radius: </p><pre class="fragment">A_large / A_small
+    = (0.20 / 0.10)^2
+    = 4
+</pre><p> Since drag is proportional to area: </p><pre class="fragment">Fd_large = 4 * Fd_small
+</pre><p> The test also verifies that the drag for upward motion is negative.</p>
+<p>This is a metamorphic relationship used within the integration test design.</p>
+<h2><a class="anchor" id="autotoc_md218"></a>
+13.3 IT03: Drag and Acceleration</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+External force = 100 N
+Coefficient = 0.47
+Density = 1.225 kg/m^3
+Velocity = 20 m/s
+</pre><p> Expected drag: </p><pre class="fragment">Fd = -0.5 * 0.47 * 1.225
+     * pi * 0.01 * 400
+</pre><p> Expected acceleration: </p><pre class="fragment">a = (100 + Fd) / 10 - 9.81
+</pre><p> The test driver obtains the actual drag and stored mass before invoking the acceleration function.</p>
+<p>An independent mathematical expression provides the expected acceleration.</p>
+<h2><a class="anchor" id="autotoc_md219"></a>
+13.4 IT04: Gravity-Only Motion</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Position = 10 m
+Velocity = 0 m/s
+External force = 0 N
+Coefficient = 0
+Density = 1.225 kg/m^3
+dt = 0.1 seconds
+</pre><p> Expected drag: </p><pre class="fragment">Fd = 0 N
+</pre><p> Expected acceleration: </p><pre class="fragment">a = -9.81 m/s^2
+</pre><p> Expected velocity: </p><pre class="fragment">v_next = 0 - 9.81 * 0.1
+       = -0.981 m/s
+</pre><p> Expected position: </p><pre class="fragment">p_next = 10 + 0 - 0.5 * 9.81 * 0.1^2
+       = 9.95095 m
+</pre><p> All four returned motion fields are checked.</p>
+<h2><a class="anchor" id="autotoc_md220"></a>
+13.5 IT05: Upward Motion with Drag</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Position = 10 m
+Velocity = 20 m/s
+External force = 100 N
+Coefficient = 0.47
+Density = 1.225 kg/m^3
+dt = 0.1 seconds
+</pre><p> Expected drag: </p><pre class="fragment">Fd = -0.5 * 0.47 * 1.225
+     * pi * 0.01 * 400
+</pre><p> Expected acceleration: </p><pre class="fragment">a = (100 + Fd) / 10 - 9.81
+</pre><p> Expected velocity: </p><pre class="fragment">v_next = 20 + a * 0.1
+</pre><p> Expected position: </p><pre class="fragment">p_next = 12 + 0.005 * a
+</pre><p> The test verifies all four returned <a class="el" href="structMotionStepResult.html" title="Stores the result of one physics simulation step.">MotionStepResult</a> fields against the mathematical specification.</p>
+<h2><a class="anchor" id="autotoc_md221"></a>
+13.6 IT06: Downward Motion with Drag</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Position = 10 m
+Velocity = -20 m/s
+External force = 0 N
+Coefficient = 0.47
+Density = 1.225 kg/m^3
+dt = 0.1 seconds
+</pre><p> Expected drag: </p><pre class="fragment">Fd = 0.5 * 0.47 * 1.225
+     * pi * 0.01 * 400
+</pre><p> Expected acceleration: </p><pre class="fragment">a = Fd / 10 - 9.81
+</pre><p> Expected velocity: </p><pre class="fragment">v_next = -20 + a * 0.1
+</pre><p> Expected position: </p><pre class="fragment">p_next = 8 + 0.005 * a
+</pre><p> Additional expected relationships: </p><pre class="fragment">Fd &gt; 0
+a &gt; -9.81
+</pre><p> Positive aerodynamic drag opposes the downward velocity.</p>
+<p>For the selected inputs, acceleration remains downward but has a smaller magnitude than gravity alone.</p>
+<h2><a class="anchor" id="autotoc_md222"></a>
+13.7 IT07: Invalid Force Propagation</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Position = 10 m
+Velocity = 20 m/s
+External force = -1 N
+Coefficient = 0.47
+Density = 1.225 kg/m^3
+dt = 0.1 seconds
+</pre><p> The external force violates its permitted interval of [0, 1000] N.</p>
+<p>The motion function calculates drag and then invokes calculateAcceleration.</p>
+<p>The acceleration function rejects the invalid external force.</p>
+<p>Expected result: </p><pre class="fragment">std::invalid_argument
+</pre><p> The test verifies the exception type at the integrated motion interface.</p>
+<h2><a class="anchor" id="autotoc_md223"></a>
+13.8 IT08: Excessive Drag Propagation</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.50 m
+Position = 10 m
+Velocity = 100 m/s
+External force = 0 N
+Coefficient = 1.0
+Density = 1.225 kg/m^3
+dt = 0.1 seconds
+</pre><p> Expected area: </p><pre class="fragment">A = pi * 0.50^2
+  = 0.25 * pi
+</pre><p> Calculated drag: </p><pre class="fragment">Fd = -0.5 * 1.0 * 1.225
+     * 0.25 * pi * 10000
+</pre><p> The resulting drag is below -100 N.</p>
+<p>Although the individual drag inputs are valid, the calculated output falls outside the permitted acceleration input domain of [-100, 100] N.</p>
+<p>The test first verifies that the calculated drag is below -100 N.</p>
+<p>It then verifies that the integrated motion function rejects this value.</p>
+<p>Expected result: </p><pre class="fragment">std::invalid_argument
+</pre><p> This case exposes an interface domain restriction between two otherwise valid physics operations.</p>
+<p>It verifies the current rejection policy, rather than claiming that all valid drag inputs can be used in a motion calculation.</p>
+<h2><a class="anchor" id="autotoc_md224"></a>
+13.9 IT09: Invalid Time Step</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Position = 10 m
+Velocity = 0 m/s
+External force = 0 N
+Coefficient = 0
+Density = 1.225 kg/m^3
+dt = 0 seconds
+</pre><p> The time step must be strictly positive.</p>
+<p>Expected result: </p><pre class="fragment">std::invalid_argument
+</pre><p> This test verifies validation at the higher-level motion interface.</p>
+<p>The invalid time step is rejected before drag and acceleration calculations occur.</p>
+<h2><a class="anchor" id="autotoc_md225"></a>
+13.10 IT10: Motion and Landing Consistency</h2>
+<p>Inputs: </p><pre class="fragment">Mass = 10 kg
+Radius = 0.10 m
+Initial height = 0.0001 m
+Initial velocity = 0 m/s
+External force = 0 N
+Coefficient = 0
+Density = 1.225 kg/m^3
+</pre><p> Analytical landing time: </p><pre class="fragment">t = sqrt(2 * height / 9.81)
+  = sqrt(0.0002 / 9.81)
+</pre><p> The expected landing time is less than the standard landing time step of 0.01 seconds.</p>
+<p>The motion calculation uses the analytical landing time as its dt.</p>
+<p>Both functions operate under equivalent gravity-only conditions.</p>
+<p>Expected relationships: </p><pre class="fragment">landing.time = analytical landing time
+motion.position = landing.position
+motion.velocity = landing.velocity
+landing.steps = 1
+</pre><p> The test compares the two independent implementations of gravity-only motion.</p>
+<p>This is a cross-function consistency test, not a direct function-call integration between the two functions.</p>
+<h1><a class="anchor" id="autotoc_md226"></a>
+14. Interface Domain Compatibility</h1>
+<p>Integration can reveal failures that individual unit tests do not expose.</p>
+<p>The calculateDrag function accepts: </p><pre class="fragment">Radius: [0.05, 0.50]
+Coefficient: [0, 1]
+Velocity: [-100, 100]
+Density: finite and positive
+</pre><p> However, the calculateAcceleration function accepts drag only within: </p><pre class="fragment">[-100, 100] N
+</pre><p> Therefore, valid calculateDrag inputs can generate an output that is invalid for calculateAcceleration.</p>
+<p>IT08 specifically examines this interface domain mismatch.</p>
+<p>The current integrated behaviour is to reject the calculation through std::invalid_argument.</p>
+<p>This is a documented design limitation.</p>
+<h1><a class="anchor" id="autotoc_md227"></a>
+15. Interface Traceability Matrix</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Primary Interface or Behaviour    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT01   </td><td class="markdownTableBodyNone">I01, I02: Radius and area propagated into drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT02   </td><td class="markdownTableBodyNone">I01, I02: Radius-to-drag scaling relationship    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT03   </td><td class="markdownTableBodyNone">I02, I03, I04, I05: Area, mass and drag combined    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT04   </td><td class="markdownTableBodyNone">I01-I07: Gravity-only integrated motion    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT05   </td><td class="markdownTableBodyNone">I01-I07: Upward motion with aerodynamic drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT06   </td><td class="markdownTableBodyNone">I01-I07: Downward motion with aerodynamic drag    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT07   </td><td class="markdownTableBodyNone">I01-I05, I08: Invalid-force exception propagation    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT08   </td><td class="markdownTableBodyNone">I01-I05, I08: Drag-domain incompatibility    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">IT09   </td><td class="markdownTableBodyNone">I08: Higher-level time-step validation    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IT10   </td><td class="markdownTableBodyNone">I01-I07, I09: Motion and landing consistency   </td></tr>
+</table>
+<p>The matrix identifies interfaces and behaviours exercised by the test design.</p>
+<p>It is an analytical traceability matrix rather than an instrumented interface coverage measurement.</p>
+<h1><a class="anchor" id="autotoc_md228"></a>
+16. Test Drivers and Stubs</h1>
+<p>Google Test provides the test driver for each integration scenario.</p>
+<p>The driver:</p>
+<ul>
+<li>Constructs the simulator objects.</li>
+<li>Supplies selected physical inputs.</li>
+<li>Invokes the relevant production units.</li>
+<li>Calculates independent expected results.</li>
+<li>Verifies actual returned values.</li>
+<li>Verifies expected exceptions.</li>
+</ul>
+<p>No artificial physics stubs or mocks are used by this integration suite.</p>
+<p>All selected components are real production implementations.</p>
+<h1><a class="anchor" id="autotoc_md229"></a>
+17. Test Oracle</h1>
+<p>Expected values are calculated using physical equations and analytical relationships.</p>
+<p>The following oracle types are used:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Oracle Type   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Independent mathematical calculations   </td><td class="markdownTableBodyNone">IT01, IT03-IT06    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Metamorphic relationship   </td><td class="markdownTableBodyNone">IT02    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Exception oracle   </td><td class="markdownTableBodyNone">IT07-IT09    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Cross-function consistency and analytical time   </td><td class="markdownTableBodyNone">IT10   </td></tr>
+</table>
+<p>Google Test assertions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Assertion   </th><th class="markdownTableHeadNone">Purpose    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_NEAR   </td><td class="markdownTableBodyNone">Compare numerical results    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_DOUBLE_EQ   </td><td class="markdownTableBodyNone">Compare expected zero drag    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_LT   </td><td class="markdownTableBodyNone">Verify negative drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_GT   </td><td class="markdownTableBodyNone">Verify positive drag and acceleration relationship    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ASSERT_LT   </td><td class="markdownTableBodyNone">Confirm excessive calculated drag before integration    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">EXPECT_THROW   </td><td class="markdownTableBodyNone">Verify invalid-input exceptions    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EXPECT_EQ   </td><td class="markdownTableBodyNone">Verify exact landing iteration count   </td></tr>
+</table>
+<p>The absolute numerical tolerance used by the suite is: </p><pre class="fragment">1e-8
+</pre><p> Exception messages are not verified.</p>
+<h1><a class="anchor" id="autotoc_md230"></a>
+18. Test Implementation</h1>
+<p>The tests are implemented using Google Test.</p>
+<p>The integration executable links against: </p><pre class="fragment">PhysicsSimulatorCore
+GTest::gtest_main
+</pre><p> Compiler warnings are enabled using: </p><pre class="fragment">-Wall
+-Wextra
+-Wpedantic
+</pre><p> CTest discovers the individual Google Test cases using the integration label.</p>
+<p>Each registered test has a timeout of 10 seconds.</p>
+<h2><a class="anchor" id="autotoc_md231"></a>
+Implementation Files</h2>
+<ul>
+<li><a href="integration_testing.cpp">Integration test implementation</a></li>
+<li><a href="CMakeLists.txt">CMake configuration</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md232"></a>
+19. Test Execution</h1>
+<p>From the repository root, using the documented development environment: </p><pre class="fragment">cmake -S . -B build
+cmake --build build -j
+ctest --test-dir build -L "^integration$" --output-on-failure
+</pre><p> Alternatively, run the Google Test binary: </p><pre class="fragment">./build/testing/integration/integration_testing_test
+</pre> <h1><a class="anchor" id="autotoc_md233"></a>
+20. Test Results</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Planned test cases   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed test cases   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Successful calculation and consistency scenarios   </td><td class="markdownTableBodyRight">7    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Invalid-input and interface rejection scenarios   </td><td class="markdownTableBodyRight">3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100 percent   </td></tr>
+</table>
+<ul>
+<li><a href="test_results.txt">Execution results</a></li>
+</ul>
+<p>All ten integration tests passed according to the recorded execution report.</p>
+<h1><a class="anchor" id="autotoc_md234"></a>
+21. Coverage and Limitations</h1>
+<p>The integration suite examines:</p>
+<ul>
+<li><a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> properties and drag.</li>
+<li>Radius and drag scaling.</li>
+<li>Drag and acceleration.</li>
+<li>Acceleration and motion equations.</li>
+<li>Upward and downward motion.</li>
+<li>Interface validation.</li>
+<li>Exception propagation.</li>
+<li>Cross-function consistency.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Only a selected subset of units is tested.</li>
+<li>Interface input combinations are not exhaustive.</li>
+<li>Calculated drag may exceed the acceleration domain.</li>
+<li>Exception messages are not verified.</li>
+<li>Runtime call traces are not independently recorded.</li>
+<li>The motion function assumes constant acceleration during the selected interval.</li>
+<li>The landing function excludes aerodynamic drag.</li>
+<li>IT10 verifies only the selected gravity-only scenario.</li>
+<li>Multiple simultaneous interface failures are not exhaustively examined.</li>
+<li>Passing the suite does not prove that all possible component interactions are correct.</li>
+</ul>
+<p>The suite complements the unit, system and object-oriented testing activities.</p>
+<h1><a class="anchor" id="autotoc_md235"></a>
+22. References</h1>
+<ul>
+<li>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Integration Testing.</li>
+<li>Newton's second law of motion and constant-acceleration kinematic equations. </li>
+</ul>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <!-- start footer part -->

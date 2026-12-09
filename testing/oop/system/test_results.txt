@@ -19,7 +19,7 @@ test 148
 148: -- Output:
 148: Displacement: 2.000000
 148: -- System test PASSED
-1/6 Test #148: OOPSystemTesting.OS01 ............   Passed    0.01 sec
+1/6 Test #148: OOPSystemTesting.OS01 ............   Passed    0.03 sec
 test 149
     Start 149: OOPSystemTesting.OS02
 
@@ -31,7 +31,7 @@ test 149
 149: -- Output:
 149: Displacement: 4.000000
 149: -- System test PASSED
-2/6 Test #149: OOPSystemTesting.OS02 ............   Passed    0.01 sec
+2/6 Test #149: OOPSystemTesting.OS02 ............   Passed    0.03 sec
 test 150
     Start 150: OOPSystemTesting.OS03
 
@@ -43,7 +43,7 @@ test 150
 150: -- Output:
 150: Displacement: 2.666667
 150: -- System test PASSED
-3/6 Test #150: OOPSystemTesting.OS03 ............   Passed    0.01 sec
+3/6 Test #150: OOPSystemTesting.OS03 ............   Passed    0.03 sec
 test 151
     Start 151: OOPSystemTesting.OS04
 
@@ -55,7 +55,7 @@ test 151
 151: -- Output:
 151: Error: Unknown integration method
 151: -- System test PASSED
-4/6 Test #151: OOPSystemTesting.OS04 ............   Passed    0.01 sec
+4/6 Test #151: OOPSystemTesting.OS04 ............   Passed    0.03 sec
 test 152
     Start 152: OOPSystemTesting.OS05
 
@@ -67,7 +67,7 @@ test 152
 152: -- Output:
 152: Error: Invalid integration duration
 152: -- System test PASSED
-5/6 Test #152: OOPSystemTesting.OS05 ............   Passed    0.01 sec
+5/6 Test #152: OOPSystemTesting.OS05 ............   Passed    0.03 sec
 test 153
     Start 153: OOPSystemTesting.OS06
 
@@ -79,11 +79,11 @@ test 153
 153: -- Output:
 153: Error: Incorrect number of arguments
 153: -- System test PASSED
-6/6 Test #153: OOPSystemTesting.OS06 ............   Passed    0.01 sec
+6/6 Test #153: OOPSystemTesting.OS06 ............   Passed    0.03 sec
 
 100% tests passed, 0 tests failed out of 6
 
 Label Time Summary:
-oop-system    =   0.07 sec*proc (6 tests)
+oop-system    =   0.17 sec*proc (6 tests)
 
-Total Test time (real) =   0.08 sec
+Total Test time (real) =   0.20 sec

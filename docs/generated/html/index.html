@@ -94,11 +94,11 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_README"></a> </p>
-<h1><a class="anchor" id="autotoc_md409"></a>
+<h1><a class="anchor" id="autotoc_md641"></a>
 Overview</h1>
 <p>This project is a simple physics simulator designed to demonstrate rigid body kinematics and dynamics by simulating a cannon launching a ball across an empty field.</p>
 <p>The simulator considers projectile mass, initial velocity, applied force, aerodynamic drag, and gravity.</p>
-<h1><a class="anchor" id="autotoc_md410"></a>
+<h1><a class="anchor" id="autotoc_md642"></a>
 Development Tools</h1>
 <ul>
 <li>C++</li>
@@ -108,27 +108,27 @@ Development Tools</h1>
 <li>Doxygen</li>
 <li>GitLab CI/CD</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md411"></a>
+<h1><a class="anchor" id="autotoc_md643"></a>
 Installation</h1>
 <p>To be completed.</p>
-<h1><a class="anchor" id="autotoc_md412"></a>
+<h1><a class="anchor" id="autotoc_md644"></a>
 Build</h1>
 <p>To be completed.</p>
-<h1><a class="anchor" id="autotoc_md413"></a>
+<h1><a class="anchor" id="autotoc_md645"></a>
 Usage</h1>
 <p>To be completed.</p>
-<h1><a class="anchor" id="autotoc_md414"></a>
+<h1><a class="anchor" id="autotoc_md646"></a>
 Testing</h1>
 <p>See <a class="el" href="md_TESTING.html">TESTING.md</a> for the test plan and test cases.</p>
-<h1><a class="anchor" id="autotoc_md415"></a>
+<h1><a class="anchor" id="autotoc_md647"></a>
 Documentation</h1>
 <p>Source code documentation will be generated using Doxygen.</p>
-<h1><a class="anchor" id="autotoc_md416"></a>
+<h1><a class="anchor" id="autotoc_md648"></a>
 Author</h1>
 <p>Ananya Kamboj</p>
 <p>SENG 4110 - Software Testing</p>
 <p>Thompson Rivers University</p>
-<h2><a class="anchor" id="autotoc_md417"></a>
+<h2><a class="anchor" id="autotoc_md649"></a>
 Numerical Integration</h2>
 <p>The simulator supports three interchangeable numerical integration algorithms. </p><pre class="fragment">./build/simulator integrate midpoint 0 0 1 2
 ./build/simulator integrate trapezoid 0 0 1 2
@@ -142,7 +142,7 @@ Numerical Integration</h2>
 <li>simpson</li>
 </ul>
 <p>The integration duration must be within [0, 100] seconds. Numerical methods use a single interval.</p>
-<h1><a class="anchor" id="autotoc_md418"></a>
+<h1><a class="anchor" id="autotoc_md650"></a>
 Dependency Management</h1>
 <p>The project uses Docker and Ubuntu 24.04 to manage its development environment.</p>
 <p>All required build, testing, coverage, linting and documentation dependencies are installed through the Dockerfile.</p>
@@ -157,10 +157,10 @@ Dependency Management</h1>
     -v "$(pwd):/project" \
     seng4110:projectf \
     bash testing/dependency/check_dependencies.sh
-</pre> <h1><a class="anchor" id="autotoc_md419"></a>
+</pre> <h1><a class="anchor" id="autotoc_md651"></a>
 Software Architecture</h1>
 <p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> uses object-oriented composition and interchangeable numerical integration algorithms.</p>
-<h2><a class="anchor" id="autotoc_md420"></a>
+<h2><a class="anchor" id="autotoc_md652"></a>
 UML Class Diagram</h2>
 <div class="image">
 <img src="class_diagram.png" alt=""/>
@@ -168,14 +168,14 @@ UML Class Diagram</h2>
 Class Diagram</div></div>
     <p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object and uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface.</p>
 <p><a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>, <a class="el" href="classTrapezoidIntegrator.html" title="Implements the trapezoidal integration rule.">TrapezoidIntegrator</a> and <a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a> provide interchangeable numerical integration implementations.</p>
-<h2><a class="anchor" id="autotoc_md421"></a>
+<h2><a class="anchor" id="autotoc_md653"></a>
 Testing Architecture</h2>
 <div class="image">
 <img src="testing_architecture.png" alt=""/>
 <div class="caption">
 Testing Architecture</div></div>
     <p>The complete regression suite consists of 167 automated tests covering black-box, white-box, integration, system, object-oriented and coverage improvement testing.</p>
-<h1><a class="anchor" id="autotoc_md422"></a>
+<h1><a class="anchor" id="autotoc_md654"></a>
 Generated Documentation</h1>
 <p>The project uses Doxygen and Graphviz to generate source-code documentation and architectural diagrams.</p>
 <p>Generate the documentation using: </p><pre class="fragment">docker run --rm \
@@ -185,7 +185,7 @@ Generated Documentation</h1>
     bash docs/generate_docs.sh
 </pre><p> Open the generated documentation website: </p><pre class="fragment">docs/generated/html/index.html
 </pre><p> The website contains class documentation, source-code references, inheritance diagrams, collaboration graphs and function call graphs.</p>
-<h1><a class="anchor" id="autotoc_md423"></a>
+<h1><a class="anchor" id="autotoc_md655"></a>
 Functional Use Cases</h1>
 <p>The simulator provides six primary use cases and four documented conditional extensions.</p>
 <div class="image">
@@ -196,7 +196,7 @@ Use Case Diagram</div></div>
 <li><a class="el" href="md_docs_2use__cases.html">Extended Use Case Specifications</a></li>
 <li><a class="el" href="md_docs_2traceability__matrix.html">Requirements Traceability Matrix</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md424"></a>
+<h1><a class="anchor" id="autotoc_md656"></a>
 Software Packaging and Installation</h1>
 <p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> is distributed using CPack in Debian and TAR.GZ package formats.</p>
 <p>Generated packages are available in: </p><pre class="fragment">packaging/dist/
@@ -209,7 +209,7 @@ simulator integrate simpson 0 0 1 2
 <li><a class="el" href="md_packaging_2packaging.html">Software Packaging</a></li>
 <li><a href="packaging/reports/installation_results.txt">Package Verification</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md425"></a>
+<h1><a class="anchor" id="autotoc_md657"></a>
 GitLab CI/CD</h1>
 <p>The project uses an automated GitLab CI/CD pipeline for continuous integration and continuous delivery.</p>
 <p>Pipeline stages include:</p>
