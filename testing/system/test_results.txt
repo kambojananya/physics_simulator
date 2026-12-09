@@ -19,7 +19,7 @@ test 109
 109: -- Output:
 109: Acceleration: -9.810000
 109: -- System test PASSED
- 1/16 Test #109: SystemTesting.ST01 ...............   Passed    0.02 sec
+ 1/16 Test #109: SystemTesting.ST01 ...............   Passed    0.01 sec
 test 110
       Start 110: SystemTesting.ST02
 
@@ -181,7 +181,7 @@ test 120
 120: -- Output:
 120: Error: Invalid numeric input
 120: -- System test PASSED
-12/16 Test #120: SystemTesting.ST12 ...............   Passed    0.02 sec
+12/16 Test #120: SystemTesting.ST12 ...............   Passed    0.01 sec
 test 121
       Start 121: SystemTesting.ST13
 
@@ -227,6 +227,7 @@ acceleration mass force drag
 drag mass radius coefficient density velocity
 landing height velocity
 motion mass radius position velocity force coefficient density dt
+integrate method velocity acceleration quadratic duration
 help" "-P" "/project/testing/system/system_test.cmake"
 124: Working Directory: /project/build/testing/system
 124: Test timeout computed to be: 10
@@ -239,6 +240,7 @@ help" "-P" "/project/testing/system/system_test.cmake"
 124: drag mass radius coefficient density velocity
 124: landing height velocity
 124: motion mass radius position velocity force coefficient density dt
+124: integrate method velocity acceleration quadratic duration
 124: help
 124: -- System test PASSED
 16/16 Test #124: SystemTesting.ST16 ...............   Passed    0.01 sec
@@ -246,6 +248,6 @@ help" "-P" "/project/testing/system/system_test.cmake"
 100% tests passed, 0 tests failed out of 16
 
 Label Time Summary:
-system    =   0.22 sec*proc (16 tests)
+system    =   0.20 sec*proc (16 tests)
 
-Total Test time (real) =   0.24 sec
+Total Test time (real) =   0.21 sec

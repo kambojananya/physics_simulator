@@ -1,0 +1,82 @@
+digraph SystemTesting {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="System Testing Architecture",
+        fontname="Arial",
+        fontsize=18
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10
+    ];
+
+    Inputs [
+        label="External Test Inputs\nST01.txt - ST16.txt",
+        fillcolor="#DBEAFE"
+    ];
+
+    CTest [
+        label="CTest\nSystemTesting.ST01-ST16"
+    ];
+
+    Driver [
+        label="CMake Test Driver\nsystem_test.cmake",
+        fillcolor="#F3E8FF"
+    ];
+
+    CLI [
+        label="Simulator Executable\nmain.cpp",
+        fillcolor="#DBEAFE"
+    ];
+
+    Core [
+        label="PhysicsSimulatorCore\nProduction Components",
+        fillcolor="#CCFBF1"
+    ];
+
+    Output [
+        label="Process Results\nstdout, stderr, exit status"
+    ];
+
+    Oracle [
+        label="Expected Exit Status\nExpected Output\nCMakeLists.txt",
+        fillcolor="#FEF3C7"
+    ];
+
+    Compare [
+        shape=diamond,
+        label="Results match\nexpected behaviour?"
+    ];
+
+    Pass [
+        label="PASS",
+        fillcolor="#DCFCE7"
+    ];
+
+    Fail [
+        label="FAIL\nCMake FATAL_ERROR",
+        fillcolor="#FEE2E2"
+    ];
+
+    Inputs -> Driver [label="Read arguments"];
+    CTest -> Driver [label="Execute test"];
+    Driver -> CLI [label="Launch process"];
+    CLI -> Core [label="Physics operations"];
+    Core -> CLI [label="Results or exception"];
+    CLI -> Output [label="Observable behaviour"];
+    Output -> Compare;
+    Oracle -> Compare;
+    Compare -> Pass [label="Yes"];
+    Compare -> Fail [label="No"];
+}

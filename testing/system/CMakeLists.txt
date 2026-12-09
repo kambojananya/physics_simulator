@@ -55,7 +55,7 @@ add_system_case(ST08 0
 add_system_case(ST09 0
     "Position: 10.000000\nVelocity: 0.000000\nAcceleration: 0.000000\nDrag: 0.000000")
 
-# UC05: Error handling.
+# EUC01: Error handling and invalid requests.
 add_system_case(ST10 1
     "Error: Invalid external force")
 
@@ -74,6 +74,6 @@ add_system_case(ST14 1
 add_system_case(ST15 1
     "Error: Invalid drag force")
 
-# UC06: Help instructions.
+# UC05: Help instructions.
 add_system_case(ST16 0
     "Physics Simulator\nCommands:\nacceleration mass force drag\ndrag mass radius coefficient density velocity\nlanding height velocity\nmotion mass radius position velocity force coefficient density dt\nintegrate method velocity acceleration quadratic duration\nhelp")
