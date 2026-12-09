@@ -30,6 +30,9 @@ PASS: clang-tidy
 PASS: doxygen
 PASS: dot
 PASS: cpack
+PASS: python3
+PASS: file
+PASS: dpkg-shlibdeps
 ===== REQUIRED PACKAGES AND VERSIONS =====
 PASS: build-essential - 12.10ubuntu1
 PASS: cmake - 3.28.3-1build7
@@ -44,6 +47,9 @@ PASS: doxygen - 1.9.8+ds-2ubuntu0.1
 PASS: graphviz - 2.42.2-9ubuntu0.1
 PASS: lcov - 2.0-4ubuntu2
 PASS: gcovr - 7.0-1
+PASS: file - 1:5.45-3build1
+PASS: dpkg-dev - 1.22.6ubuntu6.6
+PASS: python3 - 3.12.3-0ubuntu2.1
 ===== GOOGLE TEST VERIFICATION =====
 PASS: Google Test development package installed
 ===== FINAL DEPENDENCY STATUS =====

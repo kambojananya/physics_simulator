@@ -35,6 +35,9 @@ TOOLS=(
     doxygen
     dot
     cpack
+    python3
+    file
+    dpkg-shlibdeps
 )
 
 for tool in "${TOOLS[@]}"; do
