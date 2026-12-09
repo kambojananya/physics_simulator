@@ -92,6 +92,7 @@ class Simulator {
    * @param duration Integration duration in seconds [0, 100].
    * @return Approximate displacement in metres.
    * @throws std::invalid_argument If inputs are invalid.
+   * @throws std::overflow_error If displacement is not finite.
    */
   static double integrateVelocity(const Integrator& integrator, double velocity,
                                   double acceleration, double quadratic,

@@ -1,0 +1,96 @@
+digraph OOPIntegration {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="Object-Oriented Integration Architecture",
+        fontname="Arial",
+        fontsize=18
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="white",
+        fontname="Arial",
+        fontsize=11
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    Driver [
+        label="Google Test Driver",
+        fillcolor="#F3E8FF"
+    ];
+
+    Motion [
+        label="Simulator::calculateMotionStep()",
+        fillcolor="#DBEAFE"
+    ];
+
+    Cannonball [
+        label="Cannonball\nEncapsulated mass and radius",
+        fillcolor="#FEF3C7"
+    ];
+
+    Integrate [
+        label="Simulator::integrateVelocity()\nValidate parameters\nCreate velocity callable",
+        fillcolor="#DBEAFE"
+    ];
+
+    Abstract [
+        label="Abstract Integrator\nvirtual integrate(function, a, b)",
+        fillcolor="#CCFBF1"
+    ];
+
+    Midpoint [label="MidpointIntegrator"];
+    Trapezoid [label="TrapezoidIntegrator"];
+    Simpson [label="SimpsonIntegrator"];
+
+    Recording [
+        label="RecordingIntegrator\nTest double",
+        fillcolor="#F3E8FF"
+    ];
+
+    Driver -> Motion [label="OI05"];
+    Motion -> Cannonball [label="Uses stored properties"];
+
+    Driver -> Integrate [label="OI01-OI08"];
+
+    Motion -> Integrate [
+        label="OI05: acceleration passed by driver",
+        style=dashed
+    ];
+
+    Integrate -> Abstract [
+        label="Virtual method invocation"
+    ];
+
+    Abstract -> Midpoint [
+        label="OI01, OI04, OI06",
+        style=dashed
+    ];
+
+    Abstract -> Trapezoid [
+        label="OI02, OI04, OI06",
+        style=dashed
+    ];
+
+    Abstract -> Simpson [
+        label="OI03-OI07",
+        style=dashed
+    ];
+
+    Abstract -> Recording [
+        label="OI08",
+        style=dashed
+    ];
+
+    Legend [
+        shape=note,
+        label="Solid: invocation or component use\nDashed: data transfer or possible concrete dispatch"
+    ];
+}
