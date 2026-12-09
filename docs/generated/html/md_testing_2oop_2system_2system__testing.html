@@ -93,14 +93,14 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2system_2system__testi
   <div class="headertitle"><div class="title">Object-Oriented System Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md305"></a> </p>
-<h1><a class="anchor" id="autotoc_md306"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md338"></a> </p>
+<h1><a class="anchor" id="autotoc_md339"></a>
 1. Introduction</h1>
 <p>Object-Oriented System Testing evaluates the observable behaviour of the complete application when object-oriented components collaborate to perform user-requested operations.</p>
 <p>This suite examines numerical integration through the complete Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> command-line application.</p>
 <p>Unlike OOP unit and integration testing, the system tests do not directly construct the production integrator objects.</p>
 <p>The application selects and constructs the appropriate concrete object at runtime.</p>
-<h1><a class="anchor" id="autotoc_md307"></a>
+<h1><a class="anchor" id="autotoc_md340"></a>
 2. Objectives</h1>
 <ul>
 <li>Verify user selection of numerical algorithms.</li>
@@ -112,7 +112,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2system_2system__testi
 <li>Verify application output and exit status.</li>
 <li>Establish traceability to extended use cases.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md308"></a>
+<h1><a class="anchor" id="autotoc_md341"></a>
 3. System Under Test</h1>
 <p>The complete simulator executable is tested.</p>
 <p>The relevant production components include:</p>
@@ -134,7 +134,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2system_2system__testi
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyNone">Simpson integration   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md309"></a>
+<h2><a class="anchor" id="autotoc_md342"></a>
 Source Code</h2>
 <ul>
 <li><a href="../../../main.cpp">CLI implementation</a></li>
@@ -142,7 +142,7 @@ Source Code</h2>
 <li><a href="../../../Integrator.hpp">Integrator header</a></li>
 <li><a href="../../../Integrator.cpp">Integrator implementation</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md310"></a>
+<h1><a class="anchor" id="autotoc_md343"></a>
 4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -188,7 +188,7 @@ Source Code</h2>
 </table>
 <p>The numerical model represents prescribed velocity as a function of time.</p>
 <p>It is not a complete continuously coupled aerodynamic trajectory solver.</p>
-<h1><a class="anchor" id="autotoc_md311"></a>
+<h1><a class="anchor" id="autotoc_md344"></a>
 5. Selected Testing Approach</h1>
 <p>A black-box, use-case-based system testing approach is selected.</p>
 <p>The actual executable is launched using external command-line test inputs.</p>
@@ -196,7 +196,7 @@ Source Code</h2>
 <p>No mocked application outputs or simulated production integration classes are used.</p>
 <p>Internal object creation and virtual dispatch are established through source inspection and supported by algorithm-specific output.</p>
 <p>These system tests do not independently instrument internal object creation or calls.</p>
-<h1><a class="anchor" id="autotoc_md312"></a>
+<h1><a class="anchor" id="autotoc_md345"></a>
 6. Object-Oriented System Architecture</h1>
 <p><img src="../../../docs/images/oop_system_graph.png" alt="OOP system testing architecture" class="inline"/></p>
 <ul>
@@ -205,7 +205,7 @@ Source Code</h2>
 </ul>
 <p>The application creates the selected concrete <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> using an owning base-class pointer.</p>
 <p><a class="el" href="classSimulator.html#a5172b3260a6fad4ad8506e67e67071a2" title="Calculates displacement using a numerical integrator.">Simulator::integrateVelocity</a> accepts the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> reference and delegates the numerical calculation through its virtual integration interface.</p>
-<h1><a class="anchor" id="autotoc_md313"></a>
+<h1><a class="anchor" id="autotoc_md346"></a>
 7. Command-Line Interface</h1>
 <p>The integration command has the following format: </p><pre class="fragment">simulator integrate method velocity acceleration quadratic duration
 </pre> <table class="markdownTable">
@@ -226,7 +226,7 @@ Source Code</h2>
 trapezoid
 simpson
 </pre><p> The application returns numerical displacement in metres.</p>
-<h1><a class="anchor" id="autotoc_md314"></a>
+<h1><a class="anchor" id="autotoc_md347"></a>
 8. Use Case Traceability</h1>
 <p>The authoritative use-case identifiers are defined in the extended use-case specification.</p>
 <ul>
@@ -251,23 +251,23 @@ simpson
 <td class="markdownTableBodyNone">OUC04: Missing arguments   </td><td class="markdownTableBodyNone">UC06   </td><td class="markdownTableBodyNone">EUC01   </td><td class="markdownTableBodyNone">OS06   </td></tr>
 </table>
 <p>Numerical overflow is described by EUC04 and is examined separately through coverage improvement testing.</p>
-<h1><a class="anchor" id="autotoc_md315"></a>
+<h1><a class="anchor" id="autotoc_md348"></a>
 9. UC06: Perform Numerical Integration</h1>
-<h2><a class="anchor" id="autotoc_md316"></a>
+<h2><a class="anchor" id="autotoc_md349"></a>
 9.1 Actor</h2>
 <p>User.</p>
 <p>The automated system test driver acts as a surrogate user.</p>
-<h2><a class="anchor" id="autotoc_md317"></a>
+<h2><a class="anchor" id="autotoc_md350"></a>
 9.2 Trigger</h2>
 <p>The user invokes the integrate command.</p>
-<h2><a class="anchor" id="autotoc_md318"></a>
+<h2><a class="anchor" id="autotoc_md351"></a>
 9.3 Preconditions</h2>
 <ul>
 <li>The application executable is available.</li>
 <li>The required integration components are available.</li>
 <li>The user can supply command-line arguments.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md319"></a>
+<h2><a class="anchor" id="autotoc_md352"></a>
 9.4 Main Success Scenario</h2>
 <ol type="1">
 <li>User selects the integrate command.</li>
@@ -282,7 +282,7 @@ simpson
 <li>Application displays the formatted displacement.</li>
 <li>Application terminates successfully.</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md320"></a>
+<h2><a class="anchor" id="autotoc_md353"></a>
 9.5 Alternative Successful Flows</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -294,7 +294,7 @@ simpson
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">C   </td><td class="markdownTableBodyNone">Simpson integration   </td><td class="markdownTableBodyNone">OS03   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md321"></a>
+<h2><a class="anchor" id="autotoc_md354"></a>
 9.6 Exceptional Flows</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -310,7 +310,7 @@ simpson
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Non-finite displacement   </td><td class="markdownTableBodyNone">Report invalid displacement   </td><td class="markdownTableBodyNone">Outside this suite   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md322"></a>
+<h2><a class="anchor" id="autotoc_md355"></a>
 9.7 Success Postconditions</h2>
 <ul>
 <li>The selected algorithm produces displacement.</li>
@@ -318,7 +318,7 @@ simpson
 <li>Standard error is empty.</li>
 <li>The process returns exit status 0.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md323"></a>
+<h2><a class="anchor" id="autotoc_md356"></a>
 9.8 Failure Postconditions</h2>
 <ul>
 <li>The invalid request is rejected.</li>
@@ -326,7 +326,7 @@ simpson
 <li>Standard output is empty.</li>
 <li>The process returns exit status 1.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md324"></a>
+<h1><a class="anchor" id="autotoc_md357"></a>
 10. Mathematical Specification</h1>
 <p>The velocity function is: </p><pre class="fragment">v(t) = v0 + a*t + q*t^2
 </pre><p> The analytical displacement is: </p><pre class="fragment">d = v0*T + a*T^2/2 + q*T^3/3
@@ -338,130 +338,130 @@ T = 2
 </pre><p> Therefore: </p><pre class="fragment">v(t) = t^2
 </pre><p> The exact mathematical displacement is: </p><pre class="fragment">d = 8 / 3 metres
 </pre><p> The three algorithms intentionally produce different single-interval approximations.</p>
-<h1><a class="anchor" id="autotoc_md325"></a>
+<h1><a class="anchor" id="autotoc_md358"></a>
 11. OS01: Midpoint Integration</h1>
-<h2><a class="anchor" id="autotoc_md326"></a>
+<h2><a class="anchor" id="autotoc_md359"></a>
 Input</h2>
 <pre class="fragment">integrate midpoint 0 0 1 2
-</pre> <h2><a class="anchor" id="autotoc_md327"></a>
+</pre> <h2><a class="anchor" id="autotoc_md360"></a>
 Expected Object Selection</h2>
 <pre class="fragment">MidpointIntegrator
-</pre> <h2><a class="anchor" id="autotoc_md328"></a>
+</pre> <h2><a class="anchor" id="autotoc_md361"></a>
 Mathematical Oracle</h2>
 <pre class="fragment">M = T * v(T/2)
 
 M = 2 * v(1)
   = 2 * 1
   = 2
-</pre> <h2><a class="anchor" id="autotoc_md329"></a>
+</pre> <h2><a class="anchor" id="autotoc_md362"></a>
 Expected Standard Output</h2>
 <pre class="fragment">Displacement: 2.000000
 </pre><p> Expected standard error: empty.</p>
 <p>Expected exit status: 0.</p>
-<h2><a class="anchor" id="autotoc_md330"></a>
+<h2><a class="anchor" id="autotoc_md363"></a>
 Justification</h2>
 <p>Verifies successful CLI algorithm selection and the midpoint-specific numerical result.</p>
-<h1><a class="anchor" id="autotoc_md331"></a>
+<h1><a class="anchor" id="autotoc_md364"></a>
 12. OS02: Trapezoidal Integration</h1>
-<h2><a class="anchor" id="autotoc_md332"></a>
+<h2><a class="anchor" id="autotoc_md365"></a>
 Input</h2>
 <pre class="fragment">integrate trapezoid 0 0 1 2
-</pre> <h2><a class="anchor" id="autotoc_md333"></a>
+</pre> <h2><a class="anchor" id="autotoc_md366"></a>
 Expected Object Selection</h2>
 <pre class="fragment">TrapezoidIntegrator
-</pre> <h2><a class="anchor" id="autotoc_md334"></a>
+</pre> <h2><a class="anchor" id="autotoc_md367"></a>
 Mathematical Oracle</h2>
 <pre class="fragment">R = T * (v(0) + v(T)) / 2
 
 R = 2 * (0 + 4) / 2
   = 4
-</pre> <h2><a class="anchor" id="autotoc_md335"></a>
+</pre> <h2><a class="anchor" id="autotoc_md368"></a>
 Expected Standard Output</h2>
 <pre class="fragment">Displacement: 4.000000
 </pre><p> Expected standard error: empty.</p>
 <p>Expected exit status: 0.</p>
-<h2><a class="anchor" id="autotoc_md336"></a>
+<h2><a class="anchor" id="autotoc_md369"></a>
 Justification</h2>
 <p>Verifies that selecting trapezoid produces the trapezoidal approximation rather than the midpoint or Simpson result.</p>
-<h1><a class="anchor" id="autotoc_md337"></a>
+<h1><a class="anchor" id="autotoc_md370"></a>
 13. OS03: Simpson Integration</h1>
-<h2><a class="anchor" id="autotoc_md338"></a>
+<h2><a class="anchor" id="autotoc_md371"></a>
 Input</h2>
 <pre class="fragment">integrate simpson 0 0 1 2
-</pre> <h2><a class="anchor" id="autotoc_md339"></a>
+</pre> <h2><a class="anchor" id="autotoc_md372"></a>
 Expected Object Selection</h2>
 <pre class="fragment">SimpsonIntegrator
-</pre> <h2><a class="anchor" id="autotoc_md340"></a>
+</pre> <h2><a class="anchor" id="autotoc_md373"></a>
 Mathematical Oracle</h2>
 <pre class="fragment">S = T * (v(0) + 4*v(T/2) + v(T)) / 6
 
 S = 2 * (0 + 4 + 4) / 6
   = 8 / 3
 </pre><p> Expected displacement before formatting: </p><pre class="fragment">2.666666666667 approximately
-</pre> <h2><a class="anchor" id="autotoc_md341"></a>
+</pre> <h2><a class="anchor" id="autotoc_md374"></a>
 Expected Standard Output</h2>
 <pre class="fragment">Displacement: 2.666667
 </pre><p> Expected standard error: empty.</p>
 <p>Expected exit status: 0.</p>
-<h2><a class="anchor" id="autotoc_md342"></a>
+<h2><a class="anchor" id="autotoc_md375"></a>
 Justification</h2>
 <p>Verifies Simpson integration and the six-decimal-place output representation.</p>
 <p>Simpson's rule is mathematically exact for the selected quadratic function, subject to floating-point rounding.</p>
-<h1><a class="anchor" id="autotoc_md343"></a>
+<h1><a class="anchor" id="autotoc_md376"></a>
 14. OS04: Unsupported Integration Method</h1>
-<h2><a class="anchor" id="autotoc_md344"></a>
+<h2><a class="anchor" id="autotoc_md377"></a>
 Input</h2>
 <pre class="fragment">integrate unknown 0 0 1 2
-</pre> <h2><a class="anchor" id="autotoc_md345"></a>
+</pre> <h2><a class="anchor" id="autotoc_md378"></a>
 Expected Behaviour</h2>
 <p>The method name is not recognized.</p>
 <p>The application rejects the request during integration algorithm selection.</p>
-<h2><a class="anchor" id="autotoc_md346"></a>
+<h2><a class="anchor" id="autotoc_md379"></a>
 Expected Standard Error</h2>
 <pre class="fragment">Error: Unknown integration method
 </pre><p> Expected standard output: empty.</p>
 <p>Expected exit status: 1.</p>
-<h2><a class="anchor" id="autotoc_md347"></a>
+<h2><a class="anchor" id="autotoc_md380"></a>
 Traceability</h2>
 <pre class="fragment">UC06
 EUC03
-</pre> <h1><a class="anchor" id="autotoc_md348"></a>
+</pre> <h1><a class="anchor" id="autotoc_md381"></a>
 15. OS05: Invalid Integration Duration</h1>
-<h2><a class="anchor" id="autotoc_md349"></a>
+<h2><a class="anchor" id="autotoc_md382"></a>
 Input</h2>
 <pre class="fragment">integrate simpson 0 0 1 -1
-</pre> <h2><a class="anchor" id="autotoc_md350"></a>
+</pre> <h2><a class="anchor" id="autotoc_md383"></a>
 Expected Behaviour</h2>
 <p>The duration is negative and therefore outside the permitted interval of [0, 100].</p>
 <p>The application rejects the integration parameters.</p>
-<h2><a class="anchor" id="autotoc_md351"></a>
+<h2><a class="anchor" id="autotoc_md384"></a>
 Expected Standard Error</h2>
 <pre class="fragment">Error: Invalid integration duration
 </pre><p> Expected standard output: empty.</p>
 <p>Expected exit status: 1.</p>
-<h2><a class="anchor" id="autotoc_md352"></a>
+<h2><a class="anchor" id="autotoc_md385"></a>
 Traceability</h2>
 <pre class="fragment">UC06
 EUC01
-</pre> <h1><a class="anchor" id="autotoc_md353"></a>
+</pre> <h1><a class="anchor" id="autotoc_md386"></a>
 16. OS06: Missing Arguments</h1>
-<h2><a class="anchor" id="autotoc_md354"></a>
+<h2><a class="anchor" id="autotoc_md387"></a>
 Input</h2>
 <pre class="fragment">integrate simpson 0 0 1
-</pre> <h2><a class="anchor" id="autotoc_md355"></a>
+</pre> <h2><a class="anchor" id="autotoc_md388"></a>
 Expected Behaviour</h2>
 <p>The required duration parameter is missing.</p>
 <p>The application rejects the request during argument-count validation.</p>
-<h2><a class="anchor" id="autotoc_md356"></a>
+<h2><a class="anchor" id="autotoc_md389"></a>
 Expected Standard Error</h2>
 <pre class="fragment">Error: Incorrect number of arguments
 </pre><p> Expected standard output: empty.</p>
 <p>Expected exit status: 1.</p>
-<h2><a class="anchor" id="autotoc_md357"></a>
+<h2><a class="anchor" id="autotoc_md390"></a>
 Traceability</h2>
 <pre class="fragment">UC06
 EUC01
-</pre> <h1><a class="anchor" id="autotoc_md358"></a>
+</pre> <h1><a class="anchor" id="autotoc_md391"></a>
 17. Complete Test Case Summary</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -481,7 +481,7 @@ EUC01
 </table>
 <p>The suite contains three successful calculation scenarios and three expected application-error scenarios.</p>
 <p>An expected application error is not a failed automated test.</p>
-<h1><a class="anchor" id="autotoc_md359"></a>
+<h1><a class="anchor" id="autotoc_md392"></a>
 18. Object-Oriented Behaviour Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -504,7 +504,7 @@ EUC01
 <p>The object-oriented concepts are supported indirectly through successful application execution and source-code inspection.</p>
 <p>The dedicated OOP unit and integration suites provide more direct evidence of inheritance, composition, encapsulation and virtual dispatch.</p>
 <p>The integrate command does not construct a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object and therefore does not directly exercise Simulator-Cannonball composition in these six cases.</p>
-<h1><a class="anchor" id="autotoc_md360"></a>
+<h1><a class="anchor" id="autotoc_md393"></a>
 19. Test Oracle</h1>
 <p>Successful scenarios are verified using algorithm-specific numerical expectations.</p>
 <p>The system driver compares the formatted output exactly after trimming leading and trailing whitespace.</p>
@@ -520,7 +520,7 @@ EUC01
 </table>
 <p>The system tests use exact output comparison rather than EXPECT_NEAR.</p>
 <p>The numerical approximation error of an algorithm is distinct from the output formatting requirement.</p>
-<h1><a class="anchor" id="autotoc_md361"></a>
+<h1><a class="anchor" id="autotoc_md394"></a>
 20. External Test Inputs</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -539,7 +539,7 @@ EUC01
 <td class="markdownTableBodyNone">OS06   </td><td class="markdownTableBodyNone">inputs/OS06.txt   </td></tr>
 </table>
 <p>Expected output and exit status are registered in the OOP CMake configuration.</p>
-<h1><a class="anchor" id="autotoc_md362"></a>
+<h1><a class="anchor" id="autotoc_md395"></a>
 21. Automated Test Driver</h1>
 <p>The existing system test driver is reused.</p>
 <p>It:</p>
@@ -554,21 +554,21 @@ EUC01
 <li>Compares the complete expected result.</li>
 <li>Reports success or failure.</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md363"></a>
+<h2><a class="anchor" id="autotoc_md396"></a>
 Implementation Files</h2>
 <ul>
 <li><a href="../../system/system_test.cmake">Shared test driver</a></li>
 <li><a href="../CMakeLists.txt">OOP CMake configuration</a></li>
 </ul>
 <p>CTest registers the individual cases using the oop-system label.</p>
-<h1><a class="anchor" id="autotoc_md364"></a>
+<h1><a class="anchor" id="autotoc_md397"></a>
 22. Test Execution</h1>
 <p>From the repository root: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
 </pre><p> Execute the OOP system tests: </p><pre class="fragment">ctest --test-dir build -L "^oop-system$" --output-on-failure
 </pre><p> Generate verbose execution evidence: </p><pre class="fragment">ctest --test-dir build -L "^oop-system$" -V
 </pre><p> Execute all object-oriented tests: </p><pre class="fragment">ctest --test-dir build -L "^oop-" --output-on-failure
-</pre> <h1><a class="anchor" id="autotoc_md365"></a>
+</pre> <h1><a class="anchor" id="autotoc_md398"></a>
 23. Test Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -593,7 +593,7 @@ cmake --build build -j
 <ul>
 <li><a href="test_results.txt">System execution results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md366"></a>
+<h1><a class="anchor" id="autotoc_md399"></a>
 24. Consolidated OOP Testing Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -611,7 +611,7 @@ cmake --build build -j
 <li><a href="../test_results.txt">Consolidated OOP results</a></li>
 </ul>
 <p>The recorded execution reports confirm that all 29 registered OOP tests passed.</p>
-<h1><a class="anchor" id="autotoc_md367"></a>
+<h1><a class="anchor" id="autotoc_md400"></a>
 25. Coverage and Limitations</h1>
 <p>The suite examines:</p>
 <ul>
@@ -637,7 +637,7 @@ cmake --build build -j
 <li>System testing provides behavioural rather than exhaustive structural coverage.</li>
 </ul>
 <p>The suite complements OOP unit and integration testing.</p>
-<h1><a class="anchor" id="autotoc_md368"></a>
+<h1><a class="anchor" id="autotoc_md401"></a>
 26. Related Documentation</h1>
 <ul>
 <li><a class="el" href="md_testing_2oop_2oop__testing.html">OOP overview</a></li>
@@ -645,7 +645,7 @@ cmake --build build -j
 <li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">OOP integration testing</a></li>
 <li><a class="el" href="md_testing_2system_2system__testing.html">General system testing</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md369"></a>
+<h1><a class="anchor" id="autotoc_md402"></a>
 27. Reference</h1>
 <p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Object-Oriented and System Testing. </p>
 </div></div><!-- contents -->

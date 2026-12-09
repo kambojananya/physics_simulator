@@ -93,12 +93,12 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
   <div class="headertitle"><div class="title">Object-Oriented Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md291"></a> </p>
-<h1><a class="anchor" id="autotoc_md292"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md324"></a> </p>
+<h1><a class="anchor" id="autotoc_md325"></a>
 1. Introduction</h1>
 <p>Object-Oriented Testing verifies class behaviour, object state, object relationships and interactions through unit, integration and system testing.</p>
 <p>The Physics <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> implements encapsulation, composition, abstraction, inheritance and runtime polymorphism.</p>
-<h1><a class="anchor" id="autotoc_md293"></a>
+<h1><a class="anchor" id="autotoc_md326"></a>
 2. Objectives</h1>
 <ul>
 <li>Verify correct object initialization.</li>
@@ -109,7 +109,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <li>Verify interactions between numerical algorithms and simulator operations.</li>
 <li>Verify complete application behaviour.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md294"></a>
+<h1><a class="anchor" id="autotoc_md327"></a>
 3. Class Architecture</h1>
 <p><img src="../../docs/images/oop_unit_uml.png" alt="Object-oriented class hierarchy" class="inline"/></p>
 <ul>
@@ -123,7 +123,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <li><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>.</li>
 </ul>
 <p>Each concrete class overrides the common integration operation.</p>
-<h1><a class="anchor" id="autotoc_md295"></a>
+<h1><a class="anchor" id="autotoc_md328"></a>
 4. Object-Oriented Concepts</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -143,7 +143,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Dependency injection   </td><td class="markdownTableBodyNone">Caller supplies the selected <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md296"></a>
+<h1><a class="anchor" id="autotoc_md329"></a>
 5. Testing Levels</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -157,14 +157,14 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyRight">29   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md297"></a>
+<h1><a class="anchor" id="autotoc_md330"></a>
 6. Unit Testing</h1>
 <p>Unit testing examines individual class responsibilities, object invariants, composition, inheritance and virtual dispatch.</p>
 <ul>
 <li><a class="el" href="md_testing_2oop_2unit_2unit__testing.html">Detailed unit testing</a></li>
 <li><a href="unit/test_results.txt">Unit execution results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md298"></a>
+<h1><a class="anchor" id="autotoc_md331"></a>
 7. Integration Testing</h1>
 <p>Integration testing examines interactions between <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and concrete numerical integration algorithms.</p>
 <p>It also verifies composition, runtime algorithm replacement and virtual invocation through a test double.</p>
@@ -173,7 +173,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">Detailed integration testing</a></li>
 <li><a href="integration/test_results.txt">Integration execution results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md299"></a>
+<h1><a class="anchor" id="autotoc_md332"></a>
 8. System Testing</h1>
 <p>System testing executes the compiled application through the integrate command.</p>
 <p>The selected scenarios examine different integration algorithms, unsupported methods and invalid command-line requests.</p>
@@ -181,13 +181,13 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <li><a class="el" href="md_testing_2oop_2system_2system__testing.html">Detailed system testing</a></li>
 <li><a href="system/test_results.txt">System execution results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md300"></a>
+<h1><a class="anchor" id="autotoc_md333"></a>
 9. Testing Strategy</h1>
 <p>The test design progresses from individual classes to integrated components and complete application behaviour.</p>
 <p>Google Test provides unit and integration test drivers.</p>
 <p>CTest and the shared CMake system test driver execute complete command-line scenarios.</p>
 <p>Production classes are used except where the integration suite intentionally supplies a recording test double.</p>
-<h1><a class="anchor" id="autotoc_md301"></a>
+<h1><a class="anchor" id="autotoc_md334"></a>
 10. Concept Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -208,7 +208,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2oop__testing.html',''
 <td class="markdownTableBodyNone">Interface validation   </td><td class="markdownTableBodyNone">OU13-OU14   </td><td class="markdownTableBodyNone">OI07   </td><td class="markdownTableBodyNone">Invalid requests   </td></tr>
 </table>
 <p>System tests verify externally observable behaviour rather than directly inspecting internal object relationships.</p>
-<h1><a class="anchor" id="autotoc_md302"></a>
+<h1><a class="anchor" id="autotoc_md335"></a>
 11. Execution</h1>
 <p>From the repository root: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
@@ -216,7 +216,7 @@ cmake --build build -j
 </pre><p> Execute individual testing levels: </p><pre class="fragment">ctest --test-dir build -L "^oop-unit$" --output-on-failure
 ctest --test-dir build -L "^oop-integration$" --output-on-failure
 ctest --test-dir build -L "^oop-system$" --output-on-failure
-</pre> <h1><a class="anchor" id="autotoc_md303"></a>
+</pre> <h1><a class="anchor" id="autotoc_md336"></a>
 12. Execution Evidence</h1>
 <ul>
 <li><a href="test_results.txt">Consolidated OOP results</a></li>
@@ -224,7 +224,7 @@ ctest --test-dir build -L "^oop-system$" --output-on-failure
 <li><a href="integration/test_results.txt">Integration results</a></li>
 <li><a href="system/test_results.txt">System results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md304"></a>
+<h1><a class="anchor" id="autotoc_md337"></a>
 13. Scope and Limitations</h1>
 <p>The OOP testing suites examine selected class properties, component interactions and user-visible scenarios.</p>
 <p>They do not exhaustively test all possible object states, numerical input combinations or execution sequences.</p>

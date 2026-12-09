@@ -93,23 +93,23 @@ $(document).ready(function(){initNavTree('md_testing_2white__box_2path__testing.
   <div class="headertitle"><div class="title">Basis Path Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md519"></a> </p>
-<h1><a class="anchor" id="autotoc_md520"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md552"></a> </p>
+<h1><a class="anchor" id="autotoc_md553"></a>
 1. Introduction</h1>
 <p>Basis Path Testing is a white-box testing technique that derives test cases from the internal control structure of a program.</p>
 <p>A Control Flow Graph (CFG) represents executable statements, decisions and possible transfers of control.</p>
 <p>Cyclomatic complexity determines the number of linearly independent paths in the selected graph.</p>
 <p>Unlike black-box testing, which derives tests from input specifications, Basis Path Testing examines the internal structure of the implementation.</p>
-<h1><a class="anchor" id="autotoc_md521"></a>
+<h1><a class="anchor" id="autotoc_md554"></a>
 2. Function Under Test</h1>
 <p><code>Simulator::simulateLanding(height, velocity)</code></p>
-<h2><a class="anchor" id="autotoc_md522"></a>
+<h2><a class="anchor" id="autotoc_md555"></a>
 Source Code</h2>
 <ul>
 <li><a href="../../Simulator.hpp">Simulator.hpp</a></li>
 <li><a href="../../Simulator.cpp">Simulator.cpp</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md523"></a>
+<h2><a class="anchor" id="autotoc_md556"></a>
 Function Selection</h2>
 <p>The landing simulation was selected because it contains:</p>
 <ul>
@@ -123,13 +123,13 @@ Function Selection</h2>
 <li>Mathematical calculations.</li>
 </ul>
 <p>These characteristics make it suitable for nontrivial structural testing.</p>
-<h1><a class="anchor" id="autotoc_md524"></a>
+<h1><a class="anchor" id="autotoc_md557"></a>
 3. Objective</h1>
 <p>Verify that the independent execution paths of the landing simulation are exercised and that each selected path produces its expected behaviour.</p>
 <p>Additional test cases examine alternative ground-level and upward-launch scenarios.</p>
-<h1><a class="anchor" id="autotoc_md525"></a>
+<h1><a class="anchor" id="autotoc_md558"></a>
 4. Input and Output Specification</h1>
-<h2><a class="anchor" id="autotoc_md526"></a>
+<h2><a class="anchor" id="autotoc_md559"></a>
 4.1 Inputs</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -140,7 +140,7 @@ Function Selection</h2>
 <td class="markdownTableBodyNone">Velocity   </td><td class="markdownTableBodyNone">double   </td><td class="markdownTableBodyNone">[-20, 20]   </td><td class="markdownTableBodyNone">m/s   </td></tr>
 </table>
 <p>Both inputs must be finite.</p>
-<h2><a class="anchor" id="autotoc_md527"></a>
+<h2><a class="anchor" id="autotoc_md560"></a>
 4.2 Outputs</h2>
 <p>The function returns a <a class="el" href="structLandingResult.html" title="Stores the results of a landing simulation.">LandingResult</a> structure.</p>
 <table class="markdownTable">
@@ -156,7 +156,7 @@ Function Selection</h2>
 <td class="markdownTableBodyNone">steps   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">Number of simulation iterations   </td></tr>
 </table>
 <p>Invalid inputs throw std::invalid_argument.</p>
-<h1><a class="anchor" id="autotoc_md528"></a>
+<h1><a class="anchor" id="autotoc_md561"></a>
 5. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -193,7 +193,7 @@ Function Selection</h2>
 <td class="markdownTableBodyNone">A15   </td><td class="markdownTableBodyNone">All returns and exceptions connect to a common exit node.   </td></tr>
 </table>
 <p>The input ranges and time-step selection are simulator design constraints.</p>
-<h1><a class="anchor" id="autotoc_md529"></a>
+<h1><a class="anchor" id="autotoc_md562"></a>
 6. Mathematical Specification</h1>
 <p>For constant gravitational acceleration: </p><pre class="fragment">p(t) = h + v0*t - 0.5*g*t^2
 
@@ -221,7 +221,7 @@ v(t) = v0 - g*t
 </pre><p> Equivalently: </p><pre class="fragment">vf = -sqrt(v0^2 + 2*g*h)
 </pre><p> These formulas apply to valid trajectories that proceed until the cannonball reaches the ground.</p>
 <p>The immediate-return condition at ground level is handled separately.</p>
-<h2><a class="anchor" id="autotoc_md530"></a>
+<h2><a class="anchor" id="autotoc_md563"></a>
 6.1 Iteration Equations</h2>
 <p>For a normal simulation step: </p><pre class="fragment">nextPosition = position
                + velocity*dt
@@ -236,7 +236,7 @@ nextSteps = steps + 1
              + sqrt(velocity^2 + 2*g*position))
              / g
 </pre><p> The final step updates time and velocity using the remaining duration instead of the full time step.</p>
-<h1><a class="anchor" id="autotoc_md531"></a>
+<h1><a class="anchor" id="autotoc_md564"></a>
 7. Numbered Source Code</h1>
 <p>The following node identifiers correspond to the numbered comments in <a class="el" href="Simulator_8cpp.html" title="Implementation of cannonball physics calculations.">Simulator.cpp</a>.</p>
 <table class="markdownTable">
@@ -274,7 +274,7 @@ nextSteps = steps + 1
 <td class="markdownTableBodyNone">N15   </td><td class="markdownTableBodyNone">Common artificial exit node   </td></tr>
 </table>
 <p>N15 is introduced for graph analysis. It is not an additional executable statement in the production source code.</p>
-<h1><a class="anchor" id="autotoc_md532"></a>
+<h1><a class="anchor" id="autotoc_md565"></a>
 8. Control Flow Graph</h1>
 <p><img src="../../docs/images/path_cfg.png" alt="Control Flow Graph of simulateLanding" class="inline"/></p>
 <ul>
@@ -285,7 +285,7 @@ nextSteps = steps + 1
 <p>Its internal short-circuit comparisons are not expanded into separate CFG nodes.</p>
 <p>The unconditional while loop does not have a separate false-condition exit.</p>
 <p>The loop terminates through the return statement following the landing decision.</p>
-<h1><a class="anchor" id="autotoc_md533"></a>
+<h1><a class="anchor" id="autotoc_md566"></a>
 9. Graph Edges</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -331,7 +331,7 @@ nextSteps = steps + 1
 </table>
 <p>Total nodes: 15.</p>
 <p>Total directed edges: 19.</p>
-<h1><a class="anchor" id="autotoc_md534"></a>
+<h1><a class="anchor" id="autotoc_md567"></a>
 10. Predicate Nodes</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -349,9 +349,9 @@ nextSteps = steps + 1
 </table>
 <p>Total predicate nodes: 5.</p>
 <p>The graph uses positive validity predicates for readability. The source implements the validation guards using negated validity conditions.</p>
-<h1><a class="anchor" id="autotoc_md535"></a>
+<h1><a class="anchor" id="autotoc_md568"></a>
 11. Cyclomatic Complexity</h1>
-<h2><a class="anchor" id="autotoc_md536"></a>
+<h2><a class="anchor" id="autotoc_md569"></a>
 11.1 Edge and Node Method</h2>
 <pre class="fragment">V(G) = E - N + 2P
 </pre><p> Where: </p><pre class="fragment">E = Number of edges = 19
@@ -359,7 +359,7 @@ N = Number of nodes = 15
 P = Connected components = 1
 </pre><p> Therefore: </p><pre class="fragment">V(G) = 19 - 15 + 2(1)
      = 6
-</pre> <h2><a class="anchor" id="autotoc_md537"></a>
+</pre> <h2><a class="anchor" id="autotoc_md570"></a>
 11.2 Predicate Method</h2>
 <pre class="fragment">V(G) = Number of binary predicates + 1
      = 5 + 1
@@ -367,23 +367,23 @@ P = Connected components = 1
 </pre><p> Both methods produce the same complexity.</p>
 <p>Six independent paths are selected for the defined function-level CFG.</p>
 <p>Cyclomatic complexity is not the total number of possible execution paths, because the simulation loop can repeat.</p>
-<h1><a class="anchor" id="autotoc_md538"></a>
+<h1><a class="anchor" id="autotoc_md571"></a>
 12. Independent Path Derivation</h1>
 <p>An independent path introduces at least one control-flow edge not exercised by the previously selected paths.</p>
-<h2><a class="anchor" id="autotoc_md539"></a>
+<h2><a class="anchor" id="autotoc_md572"></a>
 IP1: Invalid Height</h2>
 <pre class="fragment">N1 -&gt; N2 -&gt; N15
 </pre><p> Purpose:</p>
 <p>Verify rejection of an invalid initial height.</p>
 <p>Representative test: P01.</p>
-<h2><a class="anchor" id="autotoc_md540"></a>
+<h2><a class="anchor" id="autotoc_md573"></a>
 IP2: Invalid Velocity</h2>
 <pre class="fragment">N1 -&gt; N3 -&gt; N4 -&gt; N15
 </pre><p> Purpose:</p>
 <p>Verify rejection of an invalid velocity after successful height validation.</p>
 <p>Representative test: P02.</p>
 <p>New edge: N3 -&gt; N4.</p>
-<h2><a class="anchor" id="autotoc_md541"></a>
+<h2><a class="anchor" id="autotoc_md574"></a>
 IP3: Immediate Landing</h2>
 <pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6 -&gt; N7
    -&gt; N8 -&gt; N15
@@ -391,7 +391,7 @@ IP3: Immediate Landing</h2>
 <p>Verify immediate return when the ball starts at ground level without upward motion.</p>
 <p>Representative test: P03.</p>
 <p>New edge: N7 -&gt; N8.</p>
-<h2><a class="anchor" id="autotoc_md542"></a>
+<h2><a class="anchor" id="autotoc_md575"></a>
 IP4: Short Upward Launch</h2>
 <pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6 -&gt; N7
    -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N12
@@ -400,7 +400,7 @@ IP4: Short Upward Launch</h2>
 <p>Verify that a ball starting at ground level with positive velocity enters the loop and returns to the ground within one iteration.</p>
 <p>Representative test: P04.</p>
 <p>New edge: N7 -&gt; N9.</p>
-<h2><a class="anchor" id="autotoc_md543"></a>
+<h2><a class="anchor" id="autotoc_md576"></a>
 IP5: Single Iteration from Above Ground</h2>
 <pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6
    -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N12
@@ -409,7 +409,7 @@ IP5: Single Iteration from Above Ground</h2>
 <p>Verify the path that starts above ground and reaches ground within one iteration.</p>
 <p>Representative test: P05.</p>
 <p>New edge: N6 -&gt; N9.</p>
-<h2><a class="anchor" id="autotoc_md544"></a>
+<h2><a class="anchor" id="autotoc_md577"></a>
 IP6: Multiple Iterations</h2>
 <pre class="fragment">N1 -&gt; N3 -&gt; N5 -&gt; N6
    -&gt; N9 -&gt; N10 -&gt; N11 -&gt; N14
@@ -423,7 +423,7 @@ IP6: Multiple Iterations</h2>
 N14 -&gt; N9
 </pre><p> The ellipsis represents repeated normal simulation iterations.</p>
 <p>P06 executes 143 iterations, including 142 normal steps and one final landing step.</p>
-<h1><a class="anchor" id="autotoc_md545"></a>
+<h1><a class="anchor" id="autotoc_md578"></a>
 13. Feasibility Analysis</h1>
 <p>All six selected independent paths have feasible input combinations.</p>
 <p>Some arbitrary combinations of graph edges cannot occur in a valid execution.</p>
@@ -437,7 +437,7 @@ N14 -&gt; N9
 <li>The unconditional while loop has no false exit.</li>
 </ul>
 <p>The selected tests therefore represent feasible execution paths rather than arbitrary combinations of graph nodes.</p>
-<h1><a class="anchor" id="autotoc_md546"></a>
+<h1><a class="anchor" id="autotoc_md579"></a>
 14. Complete Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -459,7 +459,7 @@ N14 -&gt; N9
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">P08   </td><td class="markdownTableBodyRight">0.0   </td><td class="markdownTableBodyRight">10.0   </td><td class="markdownTableBodyNone">Normal upward launch   </td><td class="markdownTableBodyNone">204 iterations   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md547"></a>
+<h2><a class="anchor" id="autotoc_md580"></a>
 14.1 Basis and Supplementary Tests</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -484,20 +484,20 @@ N14 -&gt; N9
 <p>P07 verifies a different velocity value within the immediate-return path.</p>
 <p>P08 combines the ground-level upward launch path with repeated loop execution.</p>
 <p>Neither supplementary test introduces an additional independent graph edge.</p>
-<h1><a class="anchor" id="autotoc_md548"></a>
+<h1><a class="anchor" id="autotoc_md581"></a>
 15. Test Oracle</h1>
-<h2><a class="anchor" id="autotoc_md549"></a>
+<h2><a class="anchor" id="autotoc_md582"></a>
 15.1 P01: Invalid Height</h2>
 <pre class="fragment">Height = -1.0 m
 </pre><p> The height is below the permitted minimum.</p>
 <p>Expected result: </p><pre class="fragment">std::invalid_argument
-</pre> <h2><a class="anchor" id="autotoc_md550"></a>
+</pre> <h2><a class="anchor" id="autotoc_md583"></a>
 15.2 P02: Invalid Velocity</h2>
 <pre class="fragment">Height = 10.0 m
 Velocity = 21.0 m/s
 </pre><p> The height is valid but velocity exceeds the permitted maximum.</p>
 <p>Expected result: </p><pre class="fragment">std::invalid_argument
-</pre> <h2><a class="anchor" id="autotoc_md551"></a>
+</pre> <h2><a class="anchor" id="autotoc_md584"></a>
 15.3 P03: Immediate Landing</h2>
 <pre class="fragment">Height = 0
 Velocity = 0
@@ -505,7 +505,7 @@ Velocity = 0
 Velocity = 0
 Position = 0
 Steps = 0
-</pre> <h2><a class="anchor" id="autotoc_md552"></a>
+</pre> <h2><a class="anchor" id="autotoc_md585"></a>
 15.4 P04: Short Upward Launch</h2>
 <pre class="fragment">Height = 0
 Initial velocity = 0.01 m/s
@@ -517,7 +517,7 @@ Initial velocity = 0.01 m/s
 Velocity = -0.01
 Position = 0
 Steps = 1
-</pre> <h2><a class="anchor" id="autotoc_md553"></a>
+</pre> <h2><a class="anchor" id="autotoc_md586"></a>
 15.5 P05: Single Iteration</h2>
 <pre class="fragment">Height = 0.0001 m
 Initial velocity = 0
@@ -530,7 +530,7 @@ Initial velocity = 0
 Velocity = -sqrt(0.001962)
 Position = 0
 Steps = 1
-</pre> <h2><a class="anchor" id="autotoc_md554"></a>
+</pre> <h2><a class="anchor" id="autotoc_md587"></a>
 15.6 P06: Multiple Iterations</h2>
 <pre class="fragment">Height = 10 m
 Initial velocity = 0
@@ -542,7 +542,7 @@ Initial velocity = 0
 Velocity = -sqrt(196.2)
 Position = 0
 Steps = 143
-</pre> <h2><a class="anchor" id="autotoc_md555"></a>
+</pre> <h2><a class="anchor" id="autotoc_md588"></a>
 15.7 P07: Downward at Ground</h2>
 <pre class="fragment">Height = 0
 Initial velocity = -5 m/s
@@ -551,7 +551,7 @@ Initial velocity = -5 m/s
 Velocity = -5
 Position = 0
 Steps = 0
-</pre> <h2><a class="anchor" id="autotoc_md556"></a>
+</pre> <h2><a class="anchor" id="autotoc_md589"></a>
 15.8 P08: Normal Upward Launch</h2>
 <pre class="fragment">Height = 0
 Initial velocity = 10 m/s
@@ -566,7 +566,7 @@ Position = 0
 Steps = 204
 </pre><p> The ceiling calculation provides the expected step counts for these selected non-integer time-step ratios.</p>
 <p>Floating-point rounding near exact time-step multiples is a separate numerical consideration.</p>
-<h1><a class="anchor" id="autotoc_md557"></a>
+<h1><a class="anchor" id="autotoc_md590"></a>
 16. Complete Expected Output Table</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -588,7 +588,7 @@ Steps = 204
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">P08   </td><td class="markdownTableBodyNone">20/9.81   </td><td class="markdownTableBodyNone">-10   </td><td class="markdownTableBodyRight">0   </td><td class="markdownTableBodyRight">204   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md558"></a>
+<h1><a class="anchor" id="autotoc_md591"></a>
 17. Loop Testing</h1>
 <p>The path suite also examines zero, one and multiple loop iterations.</p>
 <table class="markdownTable">
@@ -608,7 +608,7 @@ Steps = 204
 <li>Another simulation step required.</li>
 </ul>
 <p>This is representative loop testing, not exhaustive testing of every possible iteration count.</p>
-<h1><a class="anchor" id="autotoc_md559"></a>
+<h1><a class="anchor" id="autotoc_md592"></a>
 18. Predicate Outcome Coverage</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -627,7 +627,7 @@ Steps = 204
 <p>Every predicate in the selected CFG has a test exercising each outcome.</p>
 <p>The path derivation also accounts for all 19 graph edges.</p>
 <p>This is analytical coverage of the selected function-level graph, not an independently instrumented edge coverage measurement.</p>
-<h1><a class="anchor" id="autotoc_md560"></a>
+<h1><a class="anchor" id="autotoc_md593"></a>
 19. Test Implementation</h1>
 <p>The tests are implemented using Google Test.</p>
 <ul>
@@ -647,19 +647,19 @@ Steps = 204
 </table>
 <p>The tolerance accommodates small floating-point arithmetic errors.</p>
 <p>CTest registers these cases under the path label with a timeout of 10 seconds per test.</p>
-<h2><a class="anchor" id="autotoc_md561"></a>
+<h2><a class="anchor" id="autotoc_md594"></a>
 Implementation Files</h2>
 <ul>
 <li><a href="path_testing.cpp">Path testing implementation</a></li>
 <li><a href="CMakeLists.txt">CMake configuration</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md562"></a>
+<h1><a class="anchor" id="autotoc_md595"></a>
 20. Test Execution</h1>
 <p>From the repository root: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build -L "^path$" --output-on-failure
 </pre><p> To execute the Google Test binary directly: </p><pre class="fragment">./build/testing/white_box/path_testing_test
-</pre> <h1><a class="anchor" id="autotoc_md563"></a>
+</pre> <h1><a class="anchor" id="autotoc_md596"></a>
 21. Test Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -692,7 +692,7 @@ ctest --test-dir build -L "^path$" --output-on-failure
 </ul>
 <p>The execution report confirms that all eight test assertions passed.</p>
 <p>Structural coverage claims in this document are derived by examining the source code and selected inputs.</p>
-<h1><a class="anchor" id="autotoc_md564"></a>
+<h1><a class="anchor" id="autotoc_md597"></a>
 22. Coverage and Limitations</h1>
 <p>The suite exercises six selected independent paths and two supplementary scenarios.</p>
 <p>It covers validation failures, immediate returns, single iterations and repeated simulation iterations.</p>
@@ -709,7 +709,7 @@ ctest --test-dir build -L "^path$" --output-on-failure
 <li>Structural path representation is not equivalent to exhaustive path coverage.</li>
 </ul>
 <p>The technique complements Dataflow Testing and Slice Testing of the same function.</p>
-<h1><a class="anchor" id="autotoc_md565"></a>
+<h1><a class="anchor" id="autotoc_md598"></a>
 23. Reference</h1>
 <p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Path Testing and Structural Testing. </p>
 </div></div><!-- contents -->

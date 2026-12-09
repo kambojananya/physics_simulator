@@ -95,36 +95,46 @@ $(document).ready(function(){initNavTree('md_testing_2coverage_2coverage__testin
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="autotoc_md158"></a> </p>
 <h1><a class="anchor" id="autotoc_md159"></a>
-Objective</h1>
-<p>Measure the effectiveness of the automated test suites by determining which production source-code statements, functions and branches are exercised during execution.</p>
+1. Introduction</h1>
+<p>Code coverage analysis measures which parts of the production source code are exercised during automated testing.</p>
+<p>Coverage measurements help identify untested statements, functions and recorded branch outcomes.</p>
+<p>Coverage analysis complements functional testing but does not independently establish correctness.</p>
 <h1><a class="anchor" id="autotoc_md160"></a>
-Coverage Tools</h1>
+2. Objectives</h1>
+<ul>
+<li>Measure production source-code coverage.</li>
+<li>Establish an initial coverage baseline.</li>
+<li>Identify meaningful uncovered behaviour.</li>
+<li>Design targeted coverage improvement tests.</li>
+<li>Execute the complete regression suite.</li>
+<li>Compare initial and improved coverage.</li>
+<li>Generate reproducible numerical and HTML reports.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md161"></a>
+3. Coverage Tools</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Tool   </th><th class="markdownTableHeadNone">Purpose    </th></tr>
+<th class="markdownTableHeadNone">Tool   </th><th class="markdownTableHeadNone">Responsibility    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GCC   </td><td class="markdownTableBodyNone">Coverage instrumentation    </td></tr>
+<td class="markdownTableBodyNone">GCC   </td><td class="markdownTableBodyNone">Compile instrumented production code    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">GCOV   </td><td class="markdownTableBodyNone">Collect source-code execution counts    </td></tr>
+<td class="markdownTableBodyNone">GCOV   </td><td class="markdownTableBodyNone">Collect source-level execution information    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GCOVR   </td><td class="markdownTableBodyNone">Generate numerical and HTML reports    </td></tr>
+<td class="markdownTableBodyNone">GCOVR   </td><td class="markdownTableBodyNone">Produce coverage summaries and HTML reports    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">LCOV   </td><td class="markdownTableBodyNone">Collect and organize coverage data    </td></tr>
+<td class="markdownTableBodyNone">LCOV   </td><td class="markdownTableBodyNone">Collect and organize coverage information    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GENHTML   </td><td class="markdownTableBodyNone">Generate interactive HTML reports    </td></tr>
+<td class="markdownTableBodyNone">GENHTML   </td><td class="markdownTableBodyNone">Generate detailed HTML coverage reports    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CTest   </td><td class="markdownTableBodyNone">Execute automated test suites    </td></tr>
+<td class="markdownTableBodyNone">CMake   </td><td class="markdownTableBodyNone">Configure and build the coverage environment    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Docker   </td><td class="markdownTableBodyNone">Provide reproducible execution   </td></tr>
+<td class="markdownTableBodyNone">CTest   </td><td class="markdownTableBodyNone">Execute registered automated tests    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Docker   </td><td class="markdownTableBodyNone">Provide a consistent execution environment   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md161"></a>
-Coverage Metrics</h1>
-<p>Line coverage measures the proportion of executable source-code lines exercised.</p>
-<p>Function coverage measures the proportion of functions executed during testing.</p>
-<p>Branch coverage measures the proportion of recorded decision outcomes exercised.</p>
 <h1><a class="anchor" id="autotoc_md162"></a>
-Coverage Scope</h1>
-<p>Production files:</p>
+4. Coverage Scope</h1>
+<p>The coverage analysis targets production files:</p>
 <ul>
 <li><a class="el" href="Simulator_8cpp.html" title="Implementation of cannonball physics calculations.">Simulator.cpp</a></li>
 <li><a class="el" href="Simulator_8hpp.html" title="Declaration of physics simulator classes.">Simulator.hpp</a></li>
@@ -132,55 +142,362 @@ Coverage Scope</h1>
 <li><a class="el" href="Integrator_8hpp.html" title="Numerical integration class hierarchy.">Integrator.hpp</a></li>
 <li><a class="el" href="main_8cpp.html" title="Command-line interface for the physics simulator.">main.cpp</a></li>
 </ul>
-<p>Test implementations and third-party libraries are excluded from the reports.</p>
+<p>Test implementations and third-party libraries are excluded from the reported production scope.</p>
+<p>A file without instrumented executable lines may not appear in every coverage report.</p>
 <h1><a class="anchor" id="autotoc_md163"></a>
-Proposed Coverage Targets</h1>
+5. Assumptions and Constraints</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Assumption or Constraint    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A01   </td><td class="markdownTableBodyNone">Coverage instrumentation uses the GCC toolchain.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A02   </td><td class="markdownTableBodyNone">Coverage is measured using a separate Debug build.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A03   </td><td class="markdownTableBodyNone">The production source files define the reporting scope.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A04   </td><td class="markdownTableBodyNone">Previous execution counters are reset before testing.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A05   </td><td class="markdownTableBodyNone">The complete registered regression suite is executed.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A06   </td><td class="markdownTableBodyNone">Expected application-error scenarios may pass their tests.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A07   </td><td class="markdownTableBodyNone">Different tools may count executable lines and functions differently.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A08   </td><td class="markdownTableBodyNone">Compiler-generated branches may influence branch coverage.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A09   </td><td class="markdownTableBodyNone">Adjusted metrics use additional documented exclusions.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A10   </td><td class="markdownTableBodyNone">High coverage does not establish exhaustive correctness.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A11   </td><td class="markdownTableBodyNone">Source formatting changes may affect executable line counts.   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md164"></a>
+6. Coverage Metrics</h1>
+<h2><a class="anchor" id="autotoc_md165"></a>
+6.1 Line Coverage</h2>
+<p>Line coverage measures the proportion of executable source-code lines exercised during testing. </p><pre class="fragment">Line coverage =
+    Executed lines / Total executable lines * 100
+</pre><p> Line coverage is distinct from statement coverage because a source line can contain multiple statements.</p>
+<h2><a class="anchor" id="autotoc_md166"></a>
+6.2 Function Coverage</h2>
+<p>Function coverage measures the proportion of recorded functions invoked during testing. </p><pre class="fragment">Function coverage =
+    Executed functions / Total recorded functions * 100
+</pre><p> Different tools may count generated functions, inline functions and other compiler-associated functions differently.</p>
+<h2><a class="anchor" id="autotoc_md167"></a>
+6.3 Branch Coverage</h2>
+<p>Branch coverage measures the proportion of recorded branch outcomes exercised during testing. </p><pre class="fragment">Branch coverage =
+    Executed branches / Total recorded branches * 100
+</pre><p> Recorded branches may include exception handling and compiler-generated control flow.</p>
+<h2><a class="anchor" id="autotoc_md168"></a>
+6.4 Path Coverage</h2>
+<p>Path coverage examines complete execution paths.</p>
+<p>Full line or branch coverage does not imply exhaustive execution-path coverage.</p>
+<p>Path Testing is documented separately.</p>
+<h1><a class="anchor" id="autotoc_md169"></a>
+7. Coverage Quality Targets</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Target    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Line coverage   </td><td class="markdownTableBodyRight">95% or higher    </td></tr>
+<td class="markdownTableBodyNone">Line coverage   </td><td class="markdownTableBodyRight">At least 95 percent    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Function coverage   </td><td class="markdownTableBodyRight">100%    </td></tr>
+<td class="markdownTableBodyNone">Function coverage   </td><td class="markdownTableBodyRight">100 percent    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">85% or higher   </td></tr>
+<td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">At least 85 percent   </td></tr>
 </table>
-<p>These are project quality objectives.</p>
-<h1><a class="anchor" id="autotoc_md164"></a>
-Methodology</h1>
+<p>These targets are project quality objectives.</p>
+<p>Target achievement is evaluated separately for each reporting configuration.</p>
+<p>Adjusted coverage results are not presented as unadjusted branch coverage.</p>
+<h1><a class="anchor" id="autotoc_md170"></a>
+8. Coverage Testing Architecture</h1>
+<p><img src="../../docs/images/coverage_workflow.png" alt="Coverage workflow" class="inline"/></p>
+<ul>
+<li><a href="../../docs/images/coverage_workflow.dot">Graphviz source</a></li>
+</ul>
+<p>Coverage instrumentation is enabled through the CMake ENABLE_COVERAGE option.</p>
+<p>The coverage build is separated from the ordinary development build.</p>
+<h1><a class="anchor" id="autotoc_md171"></a>
+9. Coverage Methodology</h1>
 <ol type="1">
-<li>Enable GCC coverage instrumentation.</li>
-<li>Configure a separate coverage build.</li>
-<li>Compile the simulator and test suites.</li>
-<li>Reset previous execution counters.</li>
-<li>Execute all automated tests.</li>
-<li>Collect coverage data.</li>
-<li>Generate numerical and HTML reports.</li>
-<li>Identify meaningful untested behaviour.</li>
-<li>Add targeted tests when necessary.</li>
-<li>Repeat coverage analysis.</li>
+<li>Configure a coverage-enabled Debug build.</li>
+<li>Compile the production code and tests.</li>
+<li>Remove previous GCDA execution counters.</li>
+<li>Execute the complete regression suite.</li>
+<li>Generate standard GCOVR reports.</li>
+<li>Generate adjusted GCOVR reports.</li>
+<li>Capture and filter LCOV coverage information.</li>
+<li>Generate detailed HTML reports.</li>
+<li>Examine meaningful uncovered behaviour.</li>
+<li>Design targeted additional tests.</li>
+<li>Repeat the measurement.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md165"></a>
-Execution</h1>
-<p>From the project root: </p><pre class="fragment">docker run --rm \
+<h1><a class="anchor" id="autotoc_md172"></a>
+10. Initial Regression Baseline</h1>
+<p>Before the coverage improvement tests were added, the regression suite contained 153 cases.</p>
+<p>The initial coverage reports are retained in the baseline directory.</p>
+<p>The initial regression count consists of:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Testing Category   </th><th class="markdownTableHeadRight">Cases    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initial unit testing   </td><td class="markdownTableBodyRight">11    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Black-box testing   </td><td class="markdownTableBodyRight">62    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">White-box testing   </td><td class="markdownTableBodyRight">25    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Integration testing   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">System testing   </td><td class="markdownTableBodyRight">16    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Object-oriented testing   </td><td class="markdownTableBodyRight">29    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">153   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md173"></a>
+11. Initial Unit Tests</h1>
+<p>The root test.cpp file verifies fundamental <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> and <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> functionality.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Local ID   </th><th class="markdownTableHeadNone">Test   </th><th class="markdownTableHeadNone">Expected Behaviour    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UT01   </td><td class="markdownTableBodyNone">ValidMass   </td><td class="markdownTableBodyNone">Mass equals 10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UT02   </td><td class="markdownTableBodyNone">ValidRadius   </td><td class="markdownTableBodyNone">Radius equals 0.10    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UT03   </td><td class="markdownTableBodyNone">CalculateArea   </td><td class="markdownTableBodyNone">Area approximately 0.0314159265    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UT04   </td><td class="markdownTableBodyNone">InvalidMass   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UT05   </td><td class="markdownTableBodyNone">InvalidRadius   </td><td class="markdownTableBodyNone">Invalid argument exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UT06   </td><td class="markdownTableBodyNone">GravityOnly   </td><td class="markdownTableBodyNone">Acceleration equals -9.81    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UT07   </td><td class="markdownTableBodyNone">AppliedForce   </td><td class="markdownTableBodyNone">Acceleration approximately 0.19    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UT08   </td><td class="markdownTableBodyNone">AppliedForceAndDrag   </td><td class="markdownTableBodyNone">Acceleration approximately -0.31    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UT09   </td><td class="markdownTableBodyNone">ZeroVelocity   </td><td class="markdownTableBodyNone">Zero drag    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UT10   </td><td class="markdownTableBodyNone">PositiveVelocity   </td><td class="markdownTableBodyNone">Negative drag    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UT11   </td><td class="markdownTableBodyNone">NegativeVelocity   </td><td class="markdownTableBodyNone">Positive drag   </td></tr>
+</table>
+<p>The UT identifiers are documentation identifiers, not the registered Google Test names.</p>
+<p>The initial tests provide fundamental regression coverage before considering the more specialized testing techniques.</p>
+<ul>
+<li><a href="../../test.cpp">Initial unit test implementation</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md174"></a>
+12. Coverage Improvement Strategy</h1>
+<p>Additional tests were selected to exercise meaningful validation and exception-handling behaviour that was not adequately exercised by the initial suite.</p>
+<p>The improvement suite contains:</p>
+<ul>
+<li>Eleven Google Test unit cases.</li>
+<li>Three command-line system cases.</li>
+</ul>
+<p>Total additional cases: 14.</p>
+<h1><a class="anchor" id="autotoc_md175"></a>
+13. Coverage Improvement Test Cases</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Target   </th><th class="markdownTableHeadNone">Selected Input   </th><th class="markdownTableHeadNone">Expected Behaviour    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV01   </td><td class="markdownTableBodyNone">Drag coefficient   </td><td class="markdownTableBodyNone">1.5   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV02   </td><td class="markdownTableBodyNone">Fluid density   </td><td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV03   </td><td class="markdownTableBodyNone">Fluid density   </td><td class="markdownTableBodyNone">Positive infinity   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV04   </td><td class="markdownTableBodyNone">Drag velocity   </td><td class="markdownTableBodyNone">101   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV05   </td><td class="markdownTableBodyNone">Motion position   </td><td class="markdownTableBodyNone">NaN   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV06   </td><td class="markdownTableBodyNone">Motion time step   </td><td class="markdownTableBodyNone">Positive infinity   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV07   </td><td class="markdownTableBodyNone">Motion time step   </td><td class="markdownTableBodyNone">1.1   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV08   </td><td class="markdownTableBodyNone">Integration velocity   </td><td class="markdownTableBodyNone">Positive infinity   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV09   </td><td class="markdownTableBodyNone">Integration acceleration   </td><td class="markdownTableBodyNone">Positive infinity   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV10   </td><td class="markdownTableBodyNone">Integration quadratic coefficient   </td><td class="markdownTableBodyNone">NaN   </td><td class="markdownTableBodyNone">Invalid argument    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV11   </td><td class="markdownTableBodyNone">Numerical displacement   </td><td class="markdownTableBodyNone">Maximum finite double velocity   </td><td class="markdownTableBodyNone">Overflow exception    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV12   </td><td class="markdownTableBodyNone">CLI numeric parsing   </td><td class="markdownTableBodyNone">acceleration 10abc 100 0   </td><td class="markdownTableBodyNone">Error and exit 1    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV13   </td><td class="markdownTableBodyNone">CLI numeric parsing   </td><td class="markdownTableBodyNone">acceleration nan 100 0   </td><td class="markdownTableBodyNone">Error and exit 1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV14   </td><td class="markdownTableBodyNone">CLI help behaviour   </td><td class="markdownTableBodyNone">No arguments   </td><td class="markdownTableBodyNone">Help text and exit 0   </td></tr>
+</table>
+<p>The precise CLI arguments are stored in the external input files.</p>
+<h1><a class="anchor" id="autotoc_md176"></a>
+14. Coverage Improvement Traceability</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Component   </th><th class="markdownTableHeadNone">Targeted Behaviour   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">calculateDrag   </td><td class="markdownTableBodyNone">Invalid coefficient, density and velocity   </td><td class="markdownTableBodyNone">CV01-CV04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">calculateMotionStep   </td><td class="markdownTableBodyNone">Invalid position and time step   </td><td class="markdownTableBodyNone">CV05-CV07    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">integrateVelocity   </td><td class="markdownTableBodyNone">Non-finite velocity parameters   </td><td class="markdownTableBodyNone">CV08-CV10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">integrateVelocity   </td><td class="markdownTableBodyNone">Non-finite displacement   </td><td class="markdownTableBodyNone">CV11    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CLI numeric parser   </td><td class="markdownTableBodyNone">Invalid numeric input   </td><td class="markdownTableBodyNone">CV12-CV13    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CLI help processing   </td><td class="markdownTableBodyNone">Successful help output   </td><td class="markdownTableBodyNone">CV14   </td></tr>
+</table>
+<p>The mapping identifies the intended behaviour of each targeted test.</p>
+<p>It is not an independently measured per-test branch coverage report.</p>
+<h1><a class="anchor" id="autotoc_md177"></a>
+15. Numerical Overflow Testing</h1>
+<p>CV11 provides a finite initial velocity equal to the maximum representable double value.</p>
+<p>The duration is 100 seconds.</p>
+<p>The mathematical displacement for constant velocity is: </p><pre class="fragment">displacement = velocity * duration
+</pre><p> The result exceeds the representable finite double range.</p>
+<p><a class="el" href="classSimulator.html#a5172b3260a6fad4ad8506e67e67071a2" title="Calculates displacement using a numerical integrator.">Simulator::integrateVelocity</a> checks whether the calculated displacement is finite.</p>
+<p>Expected exception: </p><pre class="fragment">std::overflow_error
+</pre><p> The test verifies controlled rejection of the non-finite numerical result.</p>
+<h1><a class="anchor" id="autotoc_md178"></a>
+16. Test Oracle</h1>
+<p>The coverage improvement suite uses:</p>
+<ul>
+<li>Expected invalid argument exceptions.</li>
+<li>Expected numerical overflow exceptions.</li>
+<li>Expected command-line error messages.</li>
+<li>Expected help output.</li>
+<li>Expected process exit statuses.</li>
+</ul>
+<p>The tests verify behaviour in addition to exercising previously uncovered code.</p>
+<h1><a class="anchor" id="autotoc_md179"></a>
+17. Coverage Reporting Configurations</h1>
+<h2><a class="anchor" id="autotoc_md180"></a>
+17.1 Standard GCOVR Report</h2>
+<p>The standard GCOVR configuration filters the selected production source files and excludes branches identified as unreachable by the tool.</p>
+<h2><a class="anchor" id="autotoc_md181"></a>
+17.2 Adjusted GCOVR Report</h2>
+<p>The adjusted GCOVR configuration additionally uses exclude-throw-branches.</p>
+<p>The resulting branch denominator may differ from the standard coverage configuration.</p>
+<p>The adjusted report is retained separately.</p>
+<h2><a class="anchor" id="autotoc_md182"></a>
+17.3 LCOV Report</h2>
+<p>LCOV captures coverage information from the production library and application targets.</p>
+<p>Only the selected production source files are extracted for the final report.</p>
+<p>GENHTML generates the detailed HTML report.</p>
+<p>The LCOV report uses its own recorded line, function and branch counts.</p>
+<h1><a class="anchor" id="autotoc_md183"></a>
+18. Coverage Tooling Limitations</h1>
+<p>The LCOV capture command uses a documented metadata mismatch workaround: </p><pre class="fragment">--ignore-errors mismatch
+</pre><p> The extraction command uses: </p><pre class="fragment">--ignore-errors unused
+</pre><p> The unused-pattern handling accommodates source files that may not contain recorded executable coverage data.</p>
+<p>These options are tooling compatibility measures.</p>
+<p>They do not establish that every reported coverage record is independently verified.</p>
+<p>GCOVR and LCOV measurements are retained separately for comparison and transparency.</p>
+<h1><a class="anchor" id="autotoc_md184"></a>
+19. Final Regression Suite</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Testing Category   </th><th class="markdownTableHeadRight">Registered Cases    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initial unit testing   </td><td class="markdownTableBodyRight">11    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Boundary value testing   </td><td class="markdownTableBodyRight">19    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Equivalence class testing   </td><td class="markdownTableBodyRight">27    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Decision table testing   </td><td class="markdownTableBodyRight">4    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Special case testing   </td><td class="markdownTableBodyRight">12    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Path testing   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Data-flow testing   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Slice testing   </td><td class="markdownTableBodyRight">9    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Integration testing   </td><td class="markdownTableBodyRight">10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">System testing   </td><td class="markdownTableBodyRight">16    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OOP unit testing   </td><td class="markdownTableBodyRight">15    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OOP integration testing   </td><td class="markdownTableBodyRight">8    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OOP system testing   </td><td class="markdownTableBodyRight">6    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Coverage improvement unit testing   </td><td class="markdownTableBodyRight">11    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Coverage improvement system testing   </td><td class="markdownTableBodyRight">3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">167   </td></tr>
+</table>
+<p>The package verification checks are separate from these 167 registered regression tests.</p>
+<h1><a class="anchor" id="autotoc_md185"></a>
+20. Test Implementation</h1>
+<ul>
+<li><a href="coverage_testing.cpp">Coverage improvement unit tests</a></li>
+<li><a href="CMakeLists.txt">CMake registration</a></li>
+<li><a href="run_coverage.sh">Coverage automation</a></li>
+<li><a href="../system/system_test.cmake">Shared system driver</a></li>
+</ul>
+<p>The coverage-specific cases use the coverage CTest label.</p>
+<h1><a class="anchor" id="autotoc_md186"></a>
+21. Execution</h1>
+<p>Execute the targeted coverage improvement tests: </p><pre class="fragment">ctest --test-dir build -L "^coverage$" --output-on-failure
+</pre><p> Execute complete coverage analysis from the repository root using Docker: </p><pre class="fragment">docker run --rm \
     --user "$(id -u):$(id -g)" \
     -v "$(pwd):/project" \
     seng4110:projectf \
     bash testing/coverage/run_coverage.sh
-</pre> <h1><a class="anchor" id="autotoc_md166"></a>
-Results</h1>
+</pre> <h1><a class="anchor" id="autotoc_md187"></a>
+22. Baseline Evidence</h1>
 <ul>
-<li><a href="coverage_summary.txt">Coverage summary</a></li>
-<li><a href="coverage_metrics.txt">Coverage metrics</a></li>
+<li><a href="baseline/coverage_metrics.txt">Baseline GCOVR metrics</a></li>
+<li><a href="baseline/adjusted_coverage_metrics.txt">Baseline adjusted metrics</a></li>
+<li><a href="baseline/coverage_summary.txt">Baseline coverage summary</a></li>
+<li><a href="baseline/lcov_summary.txt">Baseline LCOV summary</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md188"></a>
+23. Latest Coverage Evidence</h1>
+<ul>
+<li><a class="el" href="md_testing_2coverage_2final__results.html">Final results analysis</a></li>
+<li><a href="coverage_metrics.txt">Standard GCOVR metrics</a></li>
+<li><a href="adjusted_coverage_metrics.txt">Adjusted GCOVR metrics</a></li>
+<li><a href="coverage_summary.txt">GCOVR coverage summary</a></li>
 <li><a href="coverage.html">GCOVR HTML report</a></li>
 <li><a href="lcov_summary.txt">LCOV summary</a></li>
 <li><a href="lcov_report/index.html">LCOV HTML report</a></li>
-<li><a href="test_results.txt">Automated test results</a></li>
+<li><a href="test_results.txt">Full regression results</a></li>
+<li><a href="improvement_results.txt">Targeted improvement results</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md167"></a>
-Limitations</h1>
-<p>High coverage does not prove that the software is defect-free or that all possible inputs have been tested.</p>
-<p>Branch coverage can include compiler-generated branches associated with exception handling and other C++ implementation details. </p>
+<h1><a class="anchor" id="autotoc_md189"></a>
+24. Coverage Interpretation</h1>
+<p>Coverage improvement is evaluated using comparable reporting configurations.</p>
+<p>A change in source formatting may alter the number of recorded executable source lines.</p>
+<p>Historical and current counts must therefore be distinguished when source revisions differ.</p>
+<p>Function-count differences between GCOVR and LCOV are reported rather than concealed.</p>
+<p>Adjusted branch results must be interpreted according to their additional exclusions.</p>
+<h1><a class="anchor" id="autotoc_md190"></a>
+25. Limitations</h1>
+<ul>
+<li>Full line coverage does not imply full branch coverage.</li>
+<li>Full branch coverage does not imply full path coverage.</li>
+<li>High coverage does not prove absence of defects.</li>
+<li>Compiler-generated branches influence measurements.</li>
+<li>Different tools may report different denominators.</li>
+<li>Adjusted coverage is not directly equivalent to raw coverage.</li>
+<li>Coverage percentages do not measure assertion quality.</li>
+<li>Individual test contributions are not independently traced.</li>
+<li>Uncovered behaviour may include defensive code and exceptions.</li>
+</ul>
+<p>Coverage analysis is used together with systematic functional and structural testing techniques.</p>
+<h1><a class="anchor" id="autotoc_md191"></a>
+26. Reference</h1>
+<p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Structural Testing and Coverage Analysis. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

@@ -93,13 +93,13 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2unit_2unit__testing.h
   <div class="headertitle"><div class="title">Object-Oriented Unit Testing</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md370"></a> </p>
-<h1><a class="anchor" id="autotoc_md371"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md403"></a> </p>
+<h1><a class="anchor" id="autotoc_md404"></a>
 1. Introduction</h1>
 <p>Object-Oriented Unit Testing verifies individual classes, member functions, object state and object-oriented relationships.</p>
 <p>Unlike purely procedural unit testing, OOP testing also considers object invariants, encapsulation, composition, inheritance, abstraction, polymorphism and object lifetime.</p>
 <p>The selected classes are tested through their public interfaces and relevant type relationships.</p>
-<h1><a class="anchor" id="autotoc_md372"></a>
+<h1><a class="anchor" id="autotoc_md405"></a>
 2. Objectives</h1>
 <p>The objectives are to:</p>
 <ul>
@@ -115,7 +115,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2unit_2unit__testing.h
 <li>Verify invalid integration input handling.</li>
 <li>Verify polymorphic ownership and replacement.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md373"></a>
+<h1><a class="anchor" id="autotoc_md406"></a>
 3. Classes Under Test</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -133,7 +133,7 @@ $(document).ready(function(){initNavTree('md_testing_2oop_2unit_2unit__testing.h
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="classSimpsonIntegrator.html" title="Implements Simpson&#39;s integration rule.">SimpsonIntegrator</a>   </td><td class="markdownTableBodyNone">Implements Simpson's integration rule   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md374"></a>
+<h2><a class="anchor" id="autotoc_md407"></a>
 Source Code</h2>
 <ul>
 <li><a href="../../../Simulator.hpp">Simulator.hpp</a></li>
@@ -141,7 +141,7 @@ Source Code</h2>
 <li><a href="../../../Integrator.hpp">Integrator.hpp</a></li>
 <li><a href="../../../Integrator.cpp">Integrator.cpp</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md375"></a>
+<h1><a class="anchor" id="autotoc_md408"></a>
 4. Assumptions and Constraints</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -183,7 +183,7 @@ Source Code</h2>
 </table>
 <p>The numerical cannonball ranges are simulator design constraints.</p>
 <p>The <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface does not require the upper limit to be greater than the lower limit. The implementation validates finiteness and callable availability.</p>
-<h1><a class="anchor" id="autotoc_md376"></a>
+<h1><a class="anchor" id="autotoc_md409"></a>
 5. Object-Oriented Class Diagram</h1>
 <p><img src="../../../docs/images/oop_unit_uml.png" alt="Object-oriented class relationships" class="inline"/></p>
 <ul>
@@ -192,11 +192,11 @@ Source Code</h2>
 <p>The diagram illustrates composition between <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> and <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a>, and inheritance between <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> and its concrete subclasses.</p>
 <p><a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> also uses the abstract <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> interface for numerical displacement calculations.</p>
 <p>The diagram presents selected relationships and operations relevant to OOP testing.</p>
-<h1><a class="anchor" id="autotoc_md377"></a>
+<h1><a class="anchor" id="autotoc_md410"></a>
 6. Encapsulation Testing</h1>
 <p>Encapsulation protects object state by restricting direct access to internal attributes.</p>
 <p>The <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> class encapsulates its physical properties and provides public accessor methods.</p>
-<h2><a class="anchor" id="autotoc_md378"></a>
+<h2><a class="anchor" id="autotoc_md411"></a>
 6.1 Object Invariants</h2>
 <p>A class invariant is a condition that must remain satisfied for every successfully constructed object.</p>
 <table class="markdownTable">
@@ -208,7 +208,7 @@ Source Code</h2>
 <td class="markdownTableBodyNone">Radius   </td><td class="markdownTableBodyNone">Finite and within [0.05, 0.50] metres   </td></tr>
 </table>
 <p>The constructor rejects values that violate the permitted numerical intervals.</p>
-<h2><a class="anchor" id="autotoc_md379"></a>
+<h2><a class="anchor" id="autotoc_md412"></a>
 6.2 Selected Tests</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -226,11 +226,11 @@ Source Code</h2>
 <p>OU03 and OU04 verify rejection of selected invalid object states.</p>
 <p>The privacy of attributes is established through source-code inspection.</p>
 <p>The runtime tests verify observable behaviour associated with encapsulation rather than directly testing C++ access-control syntax.</p>
-<h1><a class="anchor" id="autotoc_md380"></a>
+<h1><a class="anchor" id="autotoc_md413"></a>
 7. Composition Testing</h1>
 <p>Composition represents a strong ownership relationship between objects.</p>
 <p>The <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> contains a <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object as part of its internal state.</p>
-<h2><a class="anchor" id="autotoc_md381"></a>
+<h2><a class="anchor" id="autotoc_md414"></a>
 7.1 Composition Relationship</h2>
 <pre class="fragment">Simulator
     |
@@ -238,14 +238,14 @@ Source Code</h2>
     v
 Cannonball
 </pre><p> The simulator provides controlled read access to the contained cannonball through getCannonball.</p>
-<h2><a class="anchor" id="autotoc_md382"></a>
+<h2><a class="anchor" id="autotoc_md415"></a>
 7.2 OU05: Contained Object</h2>
 <p>Input: </p><pre class="fragment">Simulator mass = 15 kg
 Simulator radius = 0.2 m
 </pre><p> Expected: </p><pre class="fragment">Contained cannonball mass = 15
 Contained cannonball radius = 0.2
 </pre><p> This test verifies that constructor parameters are correctly propagated into the contained <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> object.</p>
-<h2><a class="anchor" id="autotoc_md383"></a>
+<h2><a class="anchor" id="autotoc_md416"></a>
 7.3 OU06: Independent Objects</h2>
 <p>Two simulator objects are constructed: </p><pre class="fragment">First simulator: mass 10, radius 0.1
 Second simulator: mass 20, radius 0.2
@@ -254,7 +254,7 @@ Second stored mass = 20
 </pre><p> The addresses of the two contained <a class="el" href="classCannonball.html" title="Represents the physical properties of a cannonball.">Cannonball</a> objects must be different.</p>
 <p>This verifies independent object identity and selected stored properties.</p>
 <p>The test does not independently verify every aspect of object lifetime or copy semantics.</p>
-<h1><a class="anchor" id="autotoc_md384"></a>
+<h1><a class="anchor" id="autotoc_md417"></a>
 8. Abstraction Testing</h1>
 <p>Abstraction exposes essential operations through a common interface while allowing implementations to vary.</p>
 <p><a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> defines the following pure virtual operation: </p><pre class="fragment">integrate(function, a, b)
@@ -262,7 +262,7 @@ Second stored mass = 20
 <p>The concrete integration classes implement the common operation using different algorithms.</p>
 <p>The abstract nature of <a class="el" href="classIntegrator.html" title="Abstract base class for numerical integration.">Integrator</a> is established through inspection of its pure virtual method.</p>
 <p>OU10-OU12 and OU15 verify behaviour through the abstract interface.</p>
-<h1><a class="anchor" id="autotoc_md385"></a>
+<h1><a class="anchor" id="autotoc_md418"></a>
 9. Inheritance Testing</h1>
 <p>Inheritance allows concrete classes to implement the operations defined by a base class.</p>
 <p>The hierarchy is: </p><pre class="fragment">Integrator
@@ -285,7 +285,7 @@ Second stored mass = 20
 </table>
 <p>The type-trait assertions verify the existence of the base-class relationships.</p>
 <p>Public inheritance is additionally established by inspecting the declarations and successful base-reference conversions in the polymorphism tests.</p>
-<h1><a class="anchor" id="autotoc_md386"></a>
+<h1><a class="anchor" id="autotoc_md419"></a>
 10. Runtime Polymorphism</h1>
 <p>Polymorphism allows the same interface operation to execute different implementations according to the concrete object type.</p>
 <p>For example: </p><pre class="fragment">MidpointIntegrator midpoint;
@@ -304,7 +304,7 @@ const Integrator&amp; integrator = midpoint;
 </table>
 <p>All three tests use the same input function and integration interval.</p>
 <p>The expected outputs differ because the algorithms use different approximation rules.</p>
-<h1><a class="anchor" id="autotoc_md387"></a>
+<h1><a class="anchor" id="autotoc_md420"></a>
 11. Numerical Integration Specification</h1>
 <p>The selected mathematical test function is: </p><pre class="fragment">f(x) = x^2
 </pre><p> The integration interval is: </p><pre class="fragment">a = 0
@@ -313,9 +313,9 @@ b = 2
     = [x^3 / 3] from 0 to 2
     = 8 / 3
 </pre><p> The concrete implementations use different single-interval numerical integration rules.</p>
-<h1><a class="anchor" id="autotoc_md388"></a>
+<h1><a class="anchor" id="autotoc_md421"></a>
 12. Algorithm-Specific Test Oracles</h1>
-<h2><a class="anchor" id="autotoc_md389"></a>
+<h2><a class="anchor" id="autotoc_md422"></a>
 12.1 OU10: Midpoint Integration</h2>
 <p>Mathematical specification: </p><pre class="fragment">M = (b-a) * f((a+b)/2)
 </pre><p> Substitute the selected values: </p><pre class="fragment">M = (2-0) * f(1)
@@ -323,14 +323,14 @@ b = 2
   = 2
 </pre><p> Expected result: </p><pre class="fragment">2.0
 </pre><p> The midpoint rule underestimates the exact integral for this selected convex function.</p>
-<h2><a class="anchor" id="autotoc_md390"></a>
+<h2><a class="anchor" id="autotoc_md423"></a>
 12.2 OU11: Trapezoidal Integration</h2>
 <p>Mathematical specification: </p><pre class="fragment">T = (b-a) * (f(a)+f(b)) / 2
 </pre><p> Substitute the selected values: </p><pre class="fragment">T = 2 * (0+4) / 2
   = 4
 </pre><p> Expected result: </p><pre class="fragment">4.0
 </pre><p> The trapezoidal rule overestimates the exact integral for this selected convex function.</p>
-<h2><a class="anchor" id="autotoc_md391"></a>
+<h2><a class="anchor" id="autotoc_md424"></a>
 12.3 OU12: Simpson Integration</h2>
 <p>Mathematical specification: </p><pre class="fragment">S = (b-a) / 6
     * (f(a) + 4*f((a+b)/2) + f(b))
@@ -339,7 +339,7 @@ b = 2
   = 8 / 3
 </pre><p> Expected result: </p><pre class="fragment">8.0 / 3.0
 </pre><p> Simpson's rule integrates the selected quadratic function exactly in mathematical arithmetic, subject to floating-point rounding.</p>
-<h2><a class="anchor" id="autotoc_md392"></a>
+<h2><a class="anchor" id="autotoc_md425"></a>
 12.4 Algorithm Comparison</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -354,7 +354,7 @@ b = 2
 <p>The approximation error is not a test failure.</p>
 <p>Each algorithm must produce its own mathematically specified result.</p>
 <p>The test assertion tolerance is distinct from the numerical approximation error.</p>
-<h1><a class="anchor" id="autotoc_md393"></a>
+<h1><a class="anchor" id="autotoc_md426"></a>
 13. Invalid Integration Input Testing</h1>
 <p>The integration implementations share a validation helper.</p>
 <p>The helper verifies:</p>
@@ -363,7 +363,7 @@ b = 2
 <li>The lower integration limit is finite.</li>
 <li>The upper integration limit is finite.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md394"></a>
+<h2><a class="anchor" id="autotoc_md427"></a>
 13.1 OU13: Invalid Integration Limits</h2>
 <p>Concrete implementation: </p><pre class="fragment">SimpsonIntegrator
 </pre><p> Inputs: </p><pre class="fragment">Function = x^2
@@ -371,7 +371,7 @@ Lower limit = 0
 Upper limit = positive infinity
 </pre><p> Expected: </p><pre class="fragment">std::invalid_argument
 </pre><p> The upper limit violates the finite-number requirement.</p>
-<h2><a class="anchor" id="autotoc_md395"></a>
+<h2><a class="anchor" id="autotoc_md428"></a>
 13.2 OU14: Empty Callable</h2>
 <p>Concrete implementation: </p><pre class="fragment">MidpointIntegrator
 </pre><p> Inputs: </p><pre class="fragment">Function = empty std::function
@@ -381,9 +381,9 @@ Upper limit = 2
 </pre><p> An empty callable cannot provide values for the integration algorithm.</p>
 <p>The helper must reject it before evaluation.</p>
 <p>These cases verify selected validation behaviours through the concrete interfaces.</p>
-<h1><a class="anchor" id="autotoc_md396"></a>
+<h1><a class="anchor" id="autotoc_md429"></a>
 14. Polymorphic Ownership and Object Lifetime</h1>
-<h2><a class="anchor" id="autotoc_md397"></a>
+<h2><a class="anchor" id="autotoc_md430"></a>
 OU15: Runtime Algorithm Replacement</h2>
 <p>The test creates an owning base-class pointer: </p><pre class="fragment">std::unique_ptr&lt;Integrator&gt;
 </pre><p> The pointer initially owns a <a class="el" href="classMidpointIntegrator.html" title="Implements the midpoint integration rule.">MidpointIntegrator</a>.</p>
@@ -406,7 +406,7 @@ OU15: Runtime Algorithm Replacement</h2>
 <p>The unique_ptr manages ownership and destroys the previously owned object when replaced.</p>
 <p>The test verifies successful algorithm replacement, expected polymorphic results and the virtual-destructor type property.</p>
 <p>It does not independently measure memory leaks or record destructor invocations.</p>
-<h1><a class="anchor" id="autotoc_md398"></a>
+<h1><a class="anchor" id="autotoc_md431"></a>
 15. Complete Unit Test Cases</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -442,7 +442,7 @@ OU15: Runtime Algorithm Replacement</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">OU15   </td><td class="markdownTableBodyNone">Polymorphic ownership   </td><td class="markdownTableBodyNone">Replace concrete integrator objects   </td><td class="markdownTableBodyNone">Correct results and virtual destructor   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md399"></a>
+<h1><a class="anchor" id="autotoc_md432"></a>
 16. Test Case Derivation</h1>
 <p>The tests are derived from the responsibilities and relationships of the selected classes.</p>
 <table class="markdownTable">
@@ -465,7 +465,7 @@ OU15: Runtime Algorithm Replacement</h2>
 = 15 test cases
 </pre><p> This classification provides a non-overlapping count of the registered tests.</p>
 <p>Individual tests may support more than one object-oriented concept.</p>
-<h1><a class="anchor" id="autotoc_md400"></a>
+<h1><a class="anchor" id="autotoc_md433"></a>
 17. Object-Oriented Traceability</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -489,7 +489,7 @@ OU15: Runtime Algorithm Replacement</h2>
 </table>
 <p>The traceability matrix combines source-level evidence with automated behavioural tests.</p>
 <p>It does not claim that every language-level property is independently measured at runtime.</p>
-<h1><a class="anchor" id="autotoc_md401"></a>
+<h1><a class="anchor" id="autotoc_md434"></a>
 18. Test Oracle</h1>
 <p>The following oracle types are used:</p>
 <table class="markdownTable">
@@ -523,7 +523,7 @@ OU15: Runtime Algorithm Replacement</h2>
 </table>
 <p>Numerical comparison tolerance: </p><pre class="fragment">1e-9
 </pre><p> Exception messages are not checked.</p>
-<h1><a class="anchor" id="autotoc_md402"></a>
+<h1><a class="anchor" id="autotoc_md435"></a>
 19. Test Implementation</h1>
 <p>The tests are implemented using Google Test.</p>
 <p>The OOP unit executable links against: </p><pre class="fragment">PhysicsSimulatorCore
@@ -533,19 +533,19 @@ GTest::gtest_main
 -Wpedantic
 </pre><p> CTest discovers the individual Google Test cases and assigns the oop-unit label.</p>
 <p>Each test has a ten-second timeout.</p>
-<h2><a class="anchor" id="autotoc_md403"></a>
+<h2><a class="anchor" id="autotoc_md436"></a>
 Implementation Files</h2>
 <ul>
 <li><a href="test.cpp">Unit test implementation</a></li>
 <li><a href="../CMakeLists.txt">OOP CMake configuration</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md404"></a>
+<h1><a class="anchor" id="autotoc_md437"></a>
 20. Test Execution</h1>
 <p>From the repository root: </p><pre class="fragment">cmake -S . -B build
 cmake --build build -j
 </pre><p> Execute OOP unit tests: </p><pre class="fragment">ctest --test-dir build -L "^oop-unit$" --output-on-failure
 </pre><p> Alternatively, execute the Google Test binary: </p><pre class="fragment">./build/testing/oop/oop_unit_test
-</pre> <h1><a class="anchor" id="autotoc_md405"></a>
+</pre> <h1><a class="anchor" id="autotoc_md438"></a>
 21. Test Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -570,7 +570,7 @@ cmake --build build -j
 <li><a href="test_results.txt">Execution results</a></li>
 </ul>
 <p>All 15 implemented unit tests passed according to the recorded Google Test execution report.</p>
-<h1><a class="anchor" id="autotoc_md406"></a>
+<h1><a class="anchor" id="autotoc_md439"></a>
 22. Coverage and Limitations</h1>
 <p>The suite examines:</p>
 <ul>
@@ -601,14 +601,14 @@ cmake --build build -j
 </ul>
 <p>Interactions between the numerical integration hierarchy and <a class="el" href="classSimulator.html" title="Performs cannonball physics calculations.">Simulator</a> are examined separately through Object-Oriented Integration Testing.</p>
 <p>Complete command-line scenarios are examined through Object-Oriented System Testing.</p>
-<h1><a class="anchor" id="autotoc_md407"></a>
+<h1><a class="anchor" id="autotoc_md440"></a>
 23. Related Documentation</h1>
 <ul>
 <li><a class="el" href="md_testing_2oop_2oop__testing.html">OOP testing overview</a></li>
 <li><a class="el" href="md_testing_2oop_2integration_2integration__testing.html">OOP integration testing</a></li>
 <li><a class="el" href="md_testing_2oop_2system_2system__testing.html">OOP system testing</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md408"></a>
+<h1><a class="anchor" id="autotoc_md441"></a>
 24. Reference</h1>
 <p>Paul C. Jorgensen, Software Testing: A Craftsman's Approach, Fourth Edition, CRC Press, 2013. Object-Oriented Testing. </p>
 </div></div><!-- contents -->

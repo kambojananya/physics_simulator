@@ -93,24 +93,72 @@ $(document).ready(function(){initNavTree('md_testing_2coverage_2final__results.h
   <div class="headertitle"><div class="title">Final Code Coverage Results</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md168"></a> </p>
-<h1><a class="anchor" id="autotoc_md169"></a>
-Objective</h1>
-<p>Evaluate automated test effectiveness and improve coverage through targeted additional test cases.</p>
-<h1><a class="anchor" id="autotoc_md170"></a>
-Regression Testing</h1>
-<ul>
-<li>Initial test cases: 153</li>
-<li>Additional coverage tests: 14</li>
-<li>Final test cases: 167</li>
-<li>Passed: 167</li>
-<li>Failed: 0</li>
-</ul>
-<h1><a class="anchor" id="autotoc_md171"></a>
-LCOV Coverage Comparison</h1>
+<div class="textblock"><p><a class="anchor" id="autotoc_md192"></a> </p>
+<h1><a class="anchor" id="autotoc_md193"></a>
+1. Objective</h1>
+<p>Evaluate the effectiveness of the automated regression suite and improve production code coverage through targeted additional tests.</p>
+<h1><a class="anchor" id="autotoc_md194"></a>
+2. Regression Testing Results</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Initial   </th><th class="markdownTableHeadRight">Final    </th></tr>
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Result    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initial regression tests   </td><td class="markdownTableBodyRight">153    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Additional coverage tests   </td><td class="markdownTableBodyRight">14    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Final registered tests   </td><td class="markdownTableBodyRight">167    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Passed   </td><td class="markdownTableBodyRight">167    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Failed   </td><td class="markdownTableBodyRight">0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Pass rate   </td><td class="markdownTableBodyRight">100%    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Recorded execution time   </td><td class="markdownTableBodyRight">0.92 seconds   </td></tr>
+</table>
+<p>All 167 tests passed during the final local coverage execution on December 8, 2026.</p>
+<h1><a class="anchor" id="autotoc_md195"></a>
+3. Standard GCOVR Coverage Comparison</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Baseline   </th><th class="markdownTableHeadRight">Final   </th><th class="markdownTableHeadRight">Change    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Line coverage   </td><td class="markdownTableBodyRight">96.0%   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">+4.0 pp    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Function coverage   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">0 pp    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">59.6%   </td><td class="markdownTableBodyRight">67.3%   </td><td class="markdownTableBodyRight">+7.7 pp    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed lines   </td><td class="markdownTableBodyRight">215/224   </td><td class="markdownTableBodyRight">178/178   </td><td class="markdownTableBodyRight">Different source revision    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Executed functions   </td><td class="markdownTableBodyRight">24/24   </td><td class="markdownTableBodyRight">24/24   </td><td class="markdownTableBodyRight">Unchanged    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed branches   </td><td class="markdownTableBodyRight">193/324   </td><td class="markdownTableBodyRight">218/324   </td><td class="markdownTableBodyRight">+25   </td></tr>
+</table>
+<p>The standard GCOVR configuration excludes branches identified as unreachable by the tool.</p>
+<h1><a class="anchor" id="autotoc_md196"></a>
+4. Adjusted GCOVR Coverage Comparison</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Baseline   </th><th class="markdownTableHeadRight">Final   </th><th class="markdownTableHeadRight">Change    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Line coverage   </td><td class="markdownTableBodyRight">96.0%   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">+4.0 pp    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Function coverage   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">0 pp    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adjusted branch coverage   </td><td class="markdownTableBodyRight">86.4%   </td><td class="markdownTableBodyRight">98.1%   </td><td class="markdownTableBodyRight">+11.7 pp    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Executed branches   </td><td class="markdownTableBodyRight">184/213   </td><td class="markdownTableBodyRight">209/213   </td><td class="markdownTableBodyRight">+25   </td></tr>
+</table>
+<p>The adjusted configuration additionally uses: </p><pre class="fragment">--exclude-throw-branches
+</pre><p> Four recorded branch outcomes remain uncovered under the adjusted reporting configuration.</p>
+<p>Adjusted branch coverage must not be interpreted as unfiltered branch coverage.</p>
+<h1><a class="anchor" id="autotoc_md197"></a>
+5. LCOV Coverage Comparison</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Baseline   </th><th class="markdownTableHeadRight">Final    </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Line coverage   </td><td class="markdownTableBodyRight">96.0%   </td><td class="markdownTableBodyRight">100.0%    </td></tr>
 <tr class="markdownTableRowEven">
@@ -118,39 +166,146 @@ LCOV Coverage Comparison</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Branch coverage   </td><td class="markdownTableBodyRight">59.6%   </td><td class="markdownTableBodyRight">67.3%    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Executed lines   </td><td class="markdownTableBodyRight">215/224   </td><td class="markdownTableBodyRight">224/224    </td></tr>
+<td class="markdownTableBodyNone">Executed lines   </td><td class="markdownTableBodyRight">215/224   </td><td class="markdownTableBodyRight">178/178    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Executed functions   </td><td class="markdownTableBodyRight">24/25   </td><td class="markdownTableBodyRight">24/25    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Executed branches   </td><td class="markdownTableBodyRight">193/324   </td><td class="markdownTableBodyRight">218/324   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md172"></a>
-Analysis</h1>
-<p>The additional coverage tests successfully exercised all nine previously uncovered lines and 25 additional recorded branch outcomes.</p>
-<p>The additional tests targeted input validation, exception handling, numerical overflow and command-line interface behaviour.</p>
-<p>No production implementation changes were required to achieve full line coverage.</p>
-<h1><a class="anchor" id="autotoc_md173"></a>
-Limitations</h1>
-<p>Full line coverage does not guarantee that all possible execution paths or inputs have been tested.</p>
-<p>Branch coverage includes compiler-generated control flow and exception-related branches.</p>
-<p>GCOVR and LCOV may count functions differently. The original and adjusted coverage measurements are retained separately for transparency.</p>
-<p>The LCOV metadata mismatch workaround is documented as a tooling limitation.</p>
-<h1><a class="anchor" id="autotoc_md174"></a>
-Evidence</h1>
+<p>LCOV and GCOVR report different function counts.</p>
+<p>Both measurements are retained for transparency.</p>
+<h1><a class="anchor" id="autotoc_md198"></a>
+6. Final Coverage by Source File</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">File   </th><th class="markdownTableHeadRight">Executed Lines   </th><th class="markdownTableHeadRight">Line Coverage   </th><th class="markdownTableHeadRight">Executed Branches    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="Simulator_8cpp.html" title="Implementation of cannonball physics calculations.">Simulator.cpp</a>   </td><td class="markdownTableBodyRight">81/81   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">75/92    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="Integrator_8cpp.html" title="Implementation of numerical integration methods.">Integrator.cpp</a>   </td><td class="markdownTableBodyRight">16/16   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">9/12    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="Integrator_8hpp.html" title="Numerical integration class hierarchy.">Integrator.hpp</a>   </td><td class="markdownTableBodyRight">1/1   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">N/A    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="main_8cpp.html" title="Command-line interface for the physics simulator.">main.cpp</a>   </td><td class="markdownTableBodyRight">80/80   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">134/220    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">178/178   </td><td class="markdownTableBodyRight">100.0%   </td><td class="markdownTableBodyRight">218/324   </td></tr>
+</table>
+<p><a class="el" href="Simulator_8hpp.html" title="Declaration of physics simulator classes.">Simulator.hpp</a> does not appear as a separate executable coverage entry in the final reports.</p>
+<h1><a class="anchor" id="autotoc_md199"></a>
+7. Remaining Uncovered Branches</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">File   </th><th class="markdownTableHeadRight">Uncovered Recorded Branches    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="Simulator_8cpp.html" title="Implementation of cannonball physics calculations.">Simulator.cpp</a>   </td><td class="markdownTableBodyRight">17    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="Integrator_8cpp.html" title="Implementation of numerical integration methods.">Integrator.cpp</a>   </td><td class="markdownTableBodyRight">3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="main_8cpp.html" title="Command-line interface for the physics simulator.">main.cpp</a>   </td><td class="markdownTableBodyRight">86    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Total   </td><td class="markdownTableBodyRight">106   </td></tr>
+</table>
+<p>The standard branch measurements include compiler-generated and exception-related control flow.</p>
+<p>The adjusted configuration reports four remaining uncovered branch outcomes.</p>
+<p>Not every uncovered branch has been individually classified as feasible, infeasible or compiler-generated.</p>
+<h1><a class="anchor" id="autotoc_md200"></a>
+8. Coverage Target Evaluation</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadRight">Target   </th><th class="markdownTableHeadRight">Standard GCOVR   </th><th class="markdownTableHeadRight">Adjusted GCOVR   </th><th class="markdownTableHeadRight">LCOV    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Lines   </td><td class="markdownTableBodyRight">95%   </td><td class="markdownTableBodyRight">100% - Met   </td><td class="markdownTableBodyRight">100% - Met   </td><td class="markdownTableBodyRight">100% - Met    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Functions   </td><td class="markdownTableBodyRight">100%   </td><td class="markdownTableBodyRight">100% - Met   </td><td class="markdownTableBodyRight">100% - Met   </td><td class="markdownTableBodyRight">96% - Not met    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Branches   </td><td class="markdownTableBodyRight">85%   </td><td class="markdownTableBodyRight">67.3% - Not met   </td><td class="markdownTableBodyRight">98.1% - Met   </td><td class="markdownTableBodyRight">67.3% - Not met   </td></tr>
+</table>
+<p>All targets are achieved under the adjusted GCOVR reporting configuration.</p>
+<p>The standard branch target and the LCOV function target are not achieved.</p>
+<h1><a class="anchor" id="autotoc_md201"></a>
+9. Coverage Improvement Tests</h1>
+<p>Fourteen additional tests were introduced.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Category   </th><th class="markdownTableHeadNone">Tests    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Drag validation   </td><td class="markdownTableBodyNone">CV01-CV04    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Motion validation   </td><td class="markdownTableBodyNone">CV05-CV07    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Integration parameter validation   </td><td class="markdownTableBodyNone">CV08-CV10    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Numerical overflow   </td><td class="markdownTableBodyNone">CV11    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CLI numeric parsing   </td><td class="markdownTableBodyNone">CV12-CV13    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Default help behaviour   </td><td class="markdownTableBodyNone">CV14   </td></tr>
+</table>
+<p>All fourteen targeted tests passed.</p>
+<h2><a class="anchor" id="autotoc_md202"></a>
+CLI Improvement Scenarios</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Input   </th><th class="markdownTableHeadNone">Expected    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV12   </td><td class="markdownTableBodyNone">acceleration 10abc 100 0   </td><td class="markdownTableBodyNone">Invalid numeric input    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CV13   </td><td class="markdownTableBodyNone">acceleration nan 100 0   </td><td class="markdownTableBodyNone">Invalid numeric input    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CV14   </td><td class="markdownTableBodyNone">No arguments   </td><td class="markdownTableBodyNone">Display application help   </td></tr>
+</table>
+<p>CV14 uses an intentionally empty input file.</p>
+<h1><a class="anchor" id="autotoc_md203"></a>
+10. Analysis of Improvement</h1>
+<p>The additional tests exercise meaningful validation, exception-handling, numerical overflow and command-line behaviour.</p>
+<p>The baseline and final reports were collected at different source revisions.</p>
+<p>The number of executable lines changed from 224 to 178 following source formatting and documentation changes.</p>
+<p>Therefore, the historical and current line counts must not be directly subtracted to measure newly covered statements.</p>
+<p>The recorded branch denominators remain unchanged in their respective configurations.</p>
+<p>Both standard and adjusted branch reports record 25 more covered branch outcomes than their corresponding baseline reports.</p>
+<h1><a class="anchor" id="autotoc_md204"></a>
+11. Tooling Limitations</h1>
+<p>LCOV capture uses the compatibility option: </p><pre class="fragment">--ignore-errors mismatch
+</pre><p> LCOV extraction uses: </p><pre class="fragment">--ignore-errors unused
+</pre><p> The final execution reports an unused extraction pattern for <a class="el" href="Simulator_8hpp.html" title="Declaration of physics simulator classes.">Simulator.hpp</a>.</p>
+<p>The coverage generation process nevertheless completed successfully.</p>
+<p>These compatibility options and warnings are retained as documented tooling limitations.</p>
+<h1><a class="anchor" id="autotoc_md205"></a>
+12. Reproduction</h1>
+<p>From the repository root: </p><pre class="fragment">docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$(pwd):/project" \
+    seng4110:projectf \
+    bash testing/coverage/run_coverage.sh
+</pre><p> The automated script generates standard GCOVR, adjusted GCOVR and LCOV coverage reports.</p>
+<h1><a class="anchor" id="autotoc_md206"></a>
+13. Baseline Evidence</h1>
 <ul>
-<li><a href="coverage_metrics.txt">GCOVR metrics</a></li>
-<li><a href="adjusted_coverage_metrics.txt">Adjusted metrics</a></li>
+<li><a href="baseline/coverage_metrics.txt">Baseline GCOVR</a></li>
+<li><a href="baseline/adjusted_coverage_metrics.txt">Baseline adjusted GCOVR</a></li>
+<li><a href="baseline/lcov_summary.txt">Baseline LCOV</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md207"></a>
+14. Final Evidence</h1>
+<ul>
+<li><a href="coverage_metrics.txt">Standard GCOVR metrics</a></li>
+<li><a href="adjusted_coverage_metrics.txt">Adjusted GCOVR metrics</a></li>
 <li><a href="lcov_summary.txt">LCOV summary</a></li>
-<li><a href="coverage_testing.cpp">Coverage improvement tests</a></li>
-<li><a href="test_results.txt">Test execution results</a></li>
-<li><a href="improvement_results.txt">Coverage improvement results</a></li>
 <li><a href="coverage.html">GCOVR HTML report</a></li>
 <li><a href="lcov_report/index.html">LCOV HTML report</a></li>
+<li><a href="coverage_testing.cpp">Coverage improvement implementation</a></li>
+<li><a href="test_results.txt">Regression execution report</a></li>
+<li><a href="improvement_results.txt">Coverage improvement report</a></li>
+<li><a href="run_coverage.sh">Coverage automation</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md175"></a>
-Final Adjusted GCOVR Metrics</h1>
-<div class="fragment"><div class="line">lines: 100.0% (224 out of 224)</div>
-<div class="line">functions: 100.0% (24 out of 24)</div>
-<div class="line">branches: 98.1% (209 out of 213)</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+<h1><a class="anchor" id="autotoc_md208"></a>
+15. Conclusion</h1>
+<p>The final regression suite contains 167 tests, all of which passed during the recorded run.</p>
+<p>Production line coverage reached 100 percent.</p>
+<p>Standard branch coverage reached 67.3 percent, while adjusted branch coverage reached 98.1 percent.</p>
+<p>The results demonstrate improved test coverage and successful execution of the selected functional and structural testing objectives.</p>
+<p>High code coverage does not prove the absence of defects or exhaustive testing of every possible program execution. </p>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <!-- start footer part -->
